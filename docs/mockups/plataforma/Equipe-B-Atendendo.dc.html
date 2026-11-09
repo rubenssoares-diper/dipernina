@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Equipe B · Quem está atendendo agora</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f5f7fa}
+sc-if,sc-for{display:contents}
+/* =========================================================
+   Equipe B · "Quem está atendendo agora": à esquerda, a fila "Precisam de você" (quem espera a
+   equipe); à direita, um cartão por pessoa, com as conversas que estão com ela e os botões à vista.
+   O convite abre numa gaveta lateral (o Gaveta.module.css do código).
+   A casca é a de hoje no código (Plataforma.module.css e Layout.tsx), sem o "Ver como" no topo.
+   O "Ver como" daqui fica numa caixa tracejada no fim da página: só existe no protótipo.
+   ========================================================= */
+.app{
+  --sb-azul:#0b91f8; --sb-azul-texto:#0668b8; --sb-azul-claro:#e2f2fe; --sb-azul-nevoa:#f1f8ff;
+  --sb-navy:#0e1531; --sb-navy-2:#1c2750;
+  --sb-tinta:#0e1531; --sb-tinta-2:#5a6478; --sb-tinta-3:#687186;
+  --sb-canvas:#f5f7fa; --sb-linha:#e7eaf0; --sb-linha-forte:#d6dbe5; --sb-borda-campo:#8a93a6;
+  --sb-rosa:#fce4ef; --sb-menta:#dff5ea; --sb-areia:#fff2d9;
+  --sb-sucesso:#17845a; --sb-atencao:#8a5a00; --sb-erro:#b42318; --sb-erro-claro:#fef0ee;
+  --sb-fonte:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sb-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sh-card:0 1px 2px color-mix(in srgb, #0e1531 4%, transparent),0 10px 28px -22px color-mix(in srgb, #0e1531 22%, transparent);
+  --sh-flut:0 2px 6px color-mix(in srgb, #0e1531 6%, transparent),0 18px 40px -16px color-mix(in srgb, #0e1531 30%, transparent);
+  --sh-acao:0 12px 26px -16px color-mix(in srgb, #0e1531 80%, transparent);
+  --anel:0 0 0 2px #fff,0 0 0 4px #0b91f8;
+  --e-snap:cubic-bezier(.2,.7,.2,1); --e-out:cubic-bezier(0.16,1,0.3,1); --e-mola:cubic-bezier(.34,1.56,.64,1);
+  --e-via:cubic-bezier(0.32,0.08,0.24,1); --e-trav:cubic-bezier(0.65,0,0.35,1);
+  --t-state:140ms var(--e-snap); --t-touch:200ms var(--e-snap);
+  min-height:100vh;display:flex;flex-direction:column;
+  background:var(--sb-canvas);color:var(--sb-tinta);
+  font-family:var(--sb-fonte);font-size:.9375rem;line-height:1.6;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;
+}
+:where(.app) *,:where(.app) *::before,:where(.app) *::after{box-sizing:border-box}
+:where(.app) :where(p,h1,h2,h3,ul,ol,li){margin:0;padding:0}
+:where(.app) :where(ul,ol){list-style:none}
+:where(.app) button,:where(.app) input{font:inherit;color:inherit;letter-spacing:inherit}
+:where(.app) :focus-visible{outline:none;box-shadow:var(--anel)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ic{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-p{width:1rem;height:1rem;stroke-width:2}
+.meta{font-size:.78125rem;font-weight:500;line-height:1.4;letter-spacing:.01em;color:var(--sb-tinta-3)}
+.apoio{font-size:.84375rem;line-height:1.5;color:var(--sb-tinta-2);text-wrap:pretty}
+.h-cartao{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.012em;text-wrap:balance}
+
+/* ---------- botões (Botao do Subido): fundo escuro sempre com texto branco ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border:1px solid transparent;border-radius:999px;font-size:.9375rem;font-weight:600;line-height:1.4;text-align:center;white-space:nowrap;cursor:pointer;background:transparent;transition:background-color var(--t-state),border-color var(--t-state),color var(--t-state),transform var(--t-touch),box-shadow var(--t-state)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn-pri,.btn-pri:hover,.btn-pri:focus-visible{color:#fff}
+.btn-pri{background:var(--sb-navy);box-shadow:var(--sh-acao)}
+.btn-pri:hover{background:var(--sb-navy-2)}
+.btn-pri:focus-visible{box-shadow:var(--anel),var(--sh-acao)}
+.btn-cont{background:#fff;border-color:var(--sb-linha-forte);color:var(--sb-tinta)}
+.btn-cont:hover:not(:disabled){background:var(--sb-azul-nevoa)}
+.btn-disc{color:var(--sb-tinta-2)}
+.btn-disc:hover{background:var(--sb-canvas);color:var(--sb-tinta)}
+.btn-perigo{background:#fff;border-color:var(--sb-erro);color:var(--sb-erro)}
+.btn-perigo:hover:not(:disabled){background:var(--sb-erro-claro)}
+.btn-perigo-cheio,.btn-perigo-cheio:focus-visible{background:var(--sb-erro);color:#fff}
+.btn-perigo-cheio:hover{background:#8f1c13;color:#fff}
+.btn-c{min-height:40px;padding:6px 16px;font-size:.84375rem}
+.btn:disabled{border-color:transparent;background:var(--sb-canvas);box-shadow:none;color:var(--sb-tinta-3);cursor:not-allowed}
+.btn-icone{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sb-tinta-2);cursor:pointer;transition:background-color var(--t-state),color var(--t-state)}
+.btn-icone:hover{background:var(--sb-azul-nevoa);color:var(--sb-tinta)}
+
+/* ---------- o símbolo da Nina (arte do F e do NinaSimbolo) ---------- */
+.nina{position:relative;display:inline-grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--sb-navy)}
+.nina-v{width:46%;height:46%;border-radius:50% 50% 50% 0;background:var(--sb-azul)}
+.marca{display:block;flex:none}
+
+/* ---------- casca da plataforma (Plataforma.module.css) ---------- */
+.plat{position:relative;flex:none;display:grid;grid-template-columns:240px minmax(0,1fr);height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;overflow:hidden;background:linear-gradient(to right,#fff 240px,var(--sb-canvas) 240px)}
+.lado{display:flex;flex-direction:column;gap:16px;min-height:0;padding:16px 12px 84px;animation:aparece .5s var(--e-out) backwards}
+.lado-topo{display:flex;flex:none;align-items:center;gap:10px;height:40px;padding-left:12px}
+.lado-nome{font-size:1.0625rem;font-weight:600;letter-spacing:-.012em}
+.lado-nav{display:flex;flex-direction:column;gap:16px}
+.lado-grupo{display:flex;flex-direction:column;gap:8px}
+.lado-titulo{display:flex;align-items:center;height:36px;padding:0 12px;color:var(--sb-tinta-3);font-size:.78125rem;font-weight:500;letter-spacing:.01em}
+.lado-lista{display:flex;flex-direction:column;gap:2px}
+.item{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 12px;border:0;border-radius:16px;background:transparent;color:var(--sb-tinta-2);font-size:.9375rem;font-weight:500;line-height:1.4;text-align:left;white-space:nowrap;cursor:pointer;transition:background-color var(--t-state),color var(--t-state);animation:item-entra .32s var(--e-out) backwards}
+.item:hover{background:var(--sb-canvas);color:var(--sb-tinta)}
+.item-icone{display:inline-grid;place-items:center}
+.item .ic{width:22px;height:22px;stroke-width:1.5;color:var(--sb-tinta-3);transition:color var(--t-state)}
+.item[aria-current="page"]{color:var(--sb-tinta);font-weight:600}
+.item[aria-current="page"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--sb-azul-claro)}
+.item[aria-current="page"] .ic{color:var(--sb-azul)}
+.item[data-conta]::after{content:attr(data-conta);display:grid;place-items:center;min-width:22px;height:22px;margin-left:auto;padding:0 6px;border-radius:999px;background:var(--sb-navy);color:#fff;font-family:var(--sb-mono);font-size:.71875rem;font-weight:600;font-variant-numeric:tabular-nums}
+.lado-pe{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--sb-linha)}
+.lado-status{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--sb-tinta-2);font-size:.84375rem;font-weight:500;line-height:1.4}
+.lado-status .ic{width:16px;height:16px;color:var(--sb-sucesso)}
+.plat-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow-y:auto;scrollbar-gutter:stable}
+.plat-topo{position:sticky;top:0;z-index:3;display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:12px 16px;min-height:76px;padding:12px 32px;background:var(--sb-canvas)}
+.plat-topo-m{display:none}
+.trilha{display:flex;flex:1 1 auto;align-items:center;gap:6px;min-width:0;overflow:hidden;color:var(--sb-tinta-3);font-size:.875rem;line-height:1.4;white-space:nowrap}
+.trilha .ic{width:15px;height:15px;color:var(--sb-linha-forte)}
+.trilha b{color:var(--sb-tinta);font-weight:500}
+.topo-dir{display:flex;flex:none;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}
+.pilula{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--sb-linha);border-radius:999px;background:#fff;color:var(--sb-tinta);font-size:.9375rem;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color var(--t-state),border-color var(--t-state)}
+.pilula:hover{background:var(--sb-azul-nevoa);border-color:var(--sb-linha-forte)}
+.pilula .ic{color:var(--sb-azul)}
+.conta-topo{display:flex;align-items:center;gap:10px}
+.conta-topo-texto{display:flex;flex-direction:column;min-width:0;line-height:1.3;text-align:right}
+.conta-topo-nome{font-size:.9375rem;font-weight:600}
+.avatar-topo{display:grid;flex:none;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sb-navy);color:#fff;font-size:.84375rem;font-weight:600;letter-spacing:.02em}
+.sair{color:var(--sb-tinta-3)}
+.btn-borda{background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha);color:var(--sb-tinta)}
+.plat-conteudo{width:min(100%,1344px);margin:0 auto;padding:4px 32px 140px}
+@media (min-width:900px) and (max-width:1439px){
+  .pilula{position:relative;justify-content:center;width:44px;padding:0}
+  .pilula>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+@media (min-width:900px) and (max-width:1279px){.conta-topo-texto{display:none}}
+
+/* o botão da Nina, no canto */
+.gatilho{position:absolute;left:16px;bottom:16px;z-index:9;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.gatilho .nina{box-shadow:var(--sh-flut);transition:background-color var(--t-state)}
+.gatilho:hover .nina{background:var(--sb-navy-2)}
+.gatilho:focus-visible{box-shadow:none}
+.gatilho:focus-visible .nina{box-shadow:var(--anel),var(--sh-flut)}
+
+/* ---------- aviso, véu e diálogo (DialogoApagar.module.css) ---------- */
+.toast{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:12px;max-width:min(26rem,calc(100% - 48px));padding:12px 16px;border-radius:16px;background:var(--sb-navy);color:#fff;font-size:.875rem;line-height:1.4;box-shadow:var(--sh-flut);animation:toast-entra .42s var(--e-out) backwards}
+.toast .ic{color:var(--sb-azul)}
+.veu{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:color-mix(in srgb, var(--sb-navy) 48%, transparent);animation:aparece .24s var(--e-out) backwards}
+.dialogo{display:flex;flex-direction:column;gap:16px;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border-radius:24px;background:#fff;box-shadow:var(--sh-flut);animation:dialogo-entra .42s var(--e-out) backwards}
+.dialogo:focus-visible{box-shadow:var(--sh-flut)}
+.dlg-lista{display:flex;flex-direction:column;gap:10px}
+.dlg-item{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start;font-size:.9375rem;line-height:1.45}
+.dlg-item .ic{width:16px;height:16px;margin-top:3px;color:var(--sb-tinta-3)}
+.dlg-item b{font-weight:600}
+.dlg-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:4px}
+
+/* =========================================================
+   A tela: cabeçalho, a fila "Precisam de você" e os cartões de quem atende
+   ========================================================= */
+.eq{display:flex;flex-direction:column;gap:24px;min-width:0;animation:vista .45s var(--e-out) backwards}
+.eq-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;min-width:0}
+.eq-cab-txt{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:46rem}
+.eq-titulo{font-size:clamp(1.75rem,1.15rem + 1.6vw,2.5rem);font-weight:600;line-height:1.15;letter-spacing:-.022em;outline:none}
+.eq-desc{color:var(--sb-tinta-2);font-size:.9375rem;text-wrap:pretty}
+.eq-nota{display:flex;align-items:center;gap:8px;margin-top:-12px;color:var(--sb-tinta-2);font-size:.84375rem;line-height:1.45}
+.eq-nota .ic{width:16px;height:16px;color:var(--sb-tinta-3)}
+.b-grade{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+
+/* a fila de quem espera a equipe (o filtro "Precisam de você" do Chat) */
+.fila{display:flex;flex-direction:column;gap:4px;min-width:0;padding:20px 20px 12px;border-radius:24px;background:#fff;box-shadow:var(--sh-card)}
+.fila-cab{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--sb-linha)}
+.fila-titulo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fila-n{display:grid;flex:none;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--sb-navy);color:#fff;font-family:var(--sb-mono);font-size:.75rem;font-weight:600;font-variant-numeric:tabular-nums}
+.fila-n.zero{background:var(--sb-canvas);color:var(--sb-tinta-2)}
+.fila-item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 10px;align-items:center;padding:10px 0}
+.fila-item+.fila-item{border-top:1px solid var(--sb-linha)}
+.fila-item.chegou{animation:realce 2.6s var(--e-out) backwards}
+.fila-txt{display:flex;flex-direction:column;min-width:0}
+.fila-txt b{overflow:hidden;font-size:.875rem;font-weight:600;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.fila-meta{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;color:var(--sb-tinta-2);font-size:.78125rem;line-height:1.4;white-space:nowrap}
+.fila-meta span{overflow:hidden;text-overflow:ellipsis}
+.alerta{flex:none;width:7px;height:7px;border-radius:50%;background:var(--sb-atencao)}
+.alerta.longa{background:var(--sb-erro)}
+.fila-vazio{padding:16px 0 8px;color:var(--sb-tinta-2);font-size:.84375rem;line-height:1.5}
+
+/* os cartões de cada pessoa */
+.pessoas{min-width:0}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
+.pc{display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px;border-radius:24px;background:#fff;box-shadow:var(--sh-card);animation:sobe .4s var(--e-out) backwards}
+.pc.convite{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sb-linha-forte)}
+.pc.novo{animation:realce-cartao 2.6s var(--e-out) backwards}
+.pc.off .pc-cab{opacity:.75}
+.pc-cab{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;align-items:center}
+.av{display:inline-grid;flex:none;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sb-azul-claro);color:var(--sb-tinta);font-size:.9375rem;font-weight:600;line-height:1;letter-spacing:.02em}
+.av.eu{background:var(--sb-navy);color:#fff}
+.av.convite{background:#fff;color:var(--sb-tinta-3);box-shadow:inset 0 0 0 1.5px var(--sb-linha-forte)}
+.av.off{background:var(--sb-canvas);color:var(--sb-tinta-3)}
+.pc-id{display:flex;flex-direction:column;min-width:0}
+.pc-nome{overflow:hidden;font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.012em;text-overflow:ellipsis;white-space:nowrap}
+.pc-email{overflow:hidden;color:var(--sb-tinta-3);font-size:.78125rem;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.pc-selos{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:4px;font-size:.8125rem;line-height:1.4}
+.pc-papel{font-weight:500}
+.sit{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sit i{flex:none;width:7px;height:7px;border-radius:50%}
+.sit.ativo i{background:var(--sb-sucesso)}
+.sit.convite i{box-shadow:inset 0 0 0 1.5px var(--sb-tinta-3)}
+.sit.off{color:var(--sb-tinta-2)}
+.sit.off i{background:var(--sb-linha-forte)}
+.pc-conv{display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid var(--sb-linha)}
+.pc-rot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:4px;color:var(--sb-tinta-3);font-size:.78125rem;font-weight:500}
+.pc-rot b{color:var(--sb-tinta);font-family:var(--sb-mono);font-size:.875rem;font-weight:600}
+.pc-li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.pc-li-nome{overflow:hidden;font-size:.875rem;font-weight:500;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.etp{display:inline-flex;align-items:center;gap:6px;color:var(--sb-tinta-2);font-size:.78125rem;line-height:1.4;white-space:nowrap}
+.etp i{flex:none;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb, #0e1531 22%, transparent)}
+.pc-vazio{padding:4px 0;color:var(--sb-tinta-3);font-size:.84375rem}
+.pc-texto{color:var(--sb-tinta-2);font-size:.84375rem;line-height:1.5;text-wrap:pretty}
+.pc-acoes{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--sb-linha)}
+.pc.convite .pc-acoes{padding-top:0;border-top:0}
+.pc-nota{display:flex;align-items:flex-start;gap:8px;margin-top:-4px;color:var(--sb-tinta-2);font-size:.78125rem;line-height:1.5;text-wrap:pretty}
+.pc-nota .ic{width:14px;height:14px;margin-top:2px;color:var(--sb-tinta-3)}
+/* o avatar do lead (AvatarLead, 32 px), nas tintas de categoria */
+.avl{display:inline-grid;flex:none;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sb-azul-claro);color:var(--sb-tinta);font-size:.6875rem;font-weight:600;line-height:1;letter-spacing:.02em}
+.avl.menta{background:var(--sb-menta)}
+.avl.areia{background:var(--sb-areia)}
+.avl.rosa{background:var(--sb-rosa)}
+
+/* ---------- a gaveta do convite (Gaveta.module.css) ---------- */
+.gv{position:fixed;inset:0;z-index:50}
+.gv-veu{position:absolute;inset:0;background:color-mix(in srgb, var(--sb-navy) 48%, transparent);animation:aparece .2s var(--e-out) backwards}
+.gv-painel{position:absolute;top:12px;right:12px;bottom:12px;display:flex;flex-direction:column;width:min(440px,calc(100% - 24px));overflow:hidden;border-radius:28px;background:#fff;box-shadow:var(--sh-flut);animation:gv-entra .42s var(--e-out) backwards}
+.gv-painel:focus-visible{box-shadow:var(--sh-flut)}
+.gv-cab{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 16px 24px;border-bottom:1px solid var(--sb-linha)}
+.gv-cab-txt{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;padding-top:8px}
+.gv-cab h2{font-size:1.375rem;font-weight:600;line-height:1.25;letter-spacing:-.012em}
+.gv-corpo{display:flex;flex:1;flex-direction:column;gap:20px;min-height:0;overflow-y:auto;padding:20px 24px}
+.gv-pe{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px 20px;border-top:1px solid var(--sb-linha)}
+.gv-pe .btn-pri{flex:1 1 auto}
+.campo{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rotulo{font-size:.84375rem;font-weight:500;line-height:1.4;color:var(--sb-tinta)}
+.caixa{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border:1px solid var(--sb-borda-campo);border-radius:999px;background:#fff;transition:border-color var(--t-state),box-shadow var(--t-state)}
+.caixa:hover{border-color:var(--sb-tinta-3)}
+.caixa:focus-within{border-color:var(--sb-azul);box-shadow:var(--anel)}
+.caixa[data-invalido="true"]{border-color:var(--sb-erro)}
+.caixa[data-invalido="true"]:focus-within{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sb-erro)}
+.caixa .ic{color:var(--sb-tinta-3)}
+.caixa input{flex:1;min-width:0;height:46px;padding:0;border:0;background:transparent;font-size:1rem;color:var(--sb-tinta)}
+.caixa input:focus-visible{box-shadow:none}
+.caixa input::placeholder{color:var(--sb-tinta-3)}
+.erro{display:flex;align-items:flex-start;gap:6px;color:var(--sb-erro);font-size:.84375rem;line-height:1.45}
+.erro .ic{width:16px;height:16px;margin-top:2px}
+.papeis{display:flex;flex-direction:column;gap:8px}
+.pp{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 12px;align-items:start;padding:14px 16px;border:1px solid var(--sb-linha-forte);border-radius:16px;background:#fff;cursor:pointer;transition:border-color var(--t-state),box-shadow var(--t-state)}
+.pp:hover{border-color:var(--sb-tinta-3)}
+.pp:has(input:checked){border-color:var(--sb-navy);box-shadow:inset 0 0 0 1px var(--sb-navy)}
+.pp:has(input:focus-visible){box-shadow:inset 0 0 0 1px var(--sb-navy),var(--anel)}
+.pp input{grid-row:span 2;width:18px;height:18px;margin:3px 0 0;accent-color:var(--sb-navy);cursor:pointer}
+.pp input:focus-visible{box-shadow:none}
+.pp b{font-size:.9375rem;font-weight:600;line-height:1.5}
+.pp span{color:var(--sb-tinta-2);font-size:.84375rem;line-height:1.5;text-wrap:pretty}
+.gv-nota{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;background:var(--sb-canvas);color:var(--sb-tinta-2);font-size:.84375rem;line-height:1.5}
+.gv-nota .ic{width:16px;height:16px;margin-top:2px;color:var(--sb-tinta-3)}
+
+/* ---------- o "Ver como" do protótipo (não existe no app) ---------- */
+.proto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px 10px 16px;border:1.5px dashed var(--sb-linha-forte);border-radius:16px;color:var(--sb-tinta-2);font-size:.8125rem;line-height:1.4}
+.proto-rot{font-weight:600;color:var(--sb-tinta)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:.8125rem;font-weight:500;color:var(--sb-tinta-2);cursor:pointer;transition:background-color var(--t-state),color var(--t-state)}
+.seg button:hover:not(:disabled){color:var(--sb-tinta)}
+.seg button[aria-pressed="true"]{background:var(--sb-navy);color:#fff;font-weight:600}
+.seg button:disabled{color:var(--sb-tinta-3);cursor:not-allowed}
+.proto-link{min-height:38px;margin-left:auto;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--sb-azul-texto);font-size:.8125rem;font-weight:500;cursor:pointer}
+.proto-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- abaixo de 1100 px: a fila sobe para cima dos cartões ---------- */
+@media (max-width:1099px){
+  .b-grade{grid-template-columns:minmax(0,1fr)}
+  .fila-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));column-gap:24px}
+  .fila-item+.fila-item{border-top:0}
+  .fila-item{border-bottom:1px solid var(--sb-linha)}
+}
+
+/* ---------- celular (até 899 px): a casca vira topo + dock (Plataforma.module.css) ---------- */
+@media (max-width:899px){
+  .plat{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:100dvh;align-content:start;overflow:visible;background:var(--sb-canvas)}
+  .lado{display:block;padding:0;animation:none}
+  .lado-topo,.lado-pe,.lado-titulo{display:none}
+  .lado-nav{position:fixed;left:8px;right:8px;bottom:12px;z-index:10;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;padding:8px 4px;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha),var(--sh-flut)}
+  .lado-grupo,.lado-lista{display:contents}
+  .item{flex-direction:column;justify-content:center;gap:2px;min-width:0;height:auto;min-height:56px;padding:0;border-radius:20px;color:var(--sb-tinta-3);font-size:.625rem;letter-spacing:-.01em;line-height:1.2;animation:none}
+  .item:hover{background:transparent}
+  .item-icone{width:36px;height:30px;border-radius:999px;transition:background-color var(--t-state)}
+  .item .ic{width:20px;height:20px}
+  .item-nome{display:none}
+  .item::after,.item[data-conta]::after{content:attr(data-curto);display:block;min-width:0;max-width:100%;height:auto;margin:0;padding:0;overflow:hidden;border-radius:0;background:none;color:inherit;font-family:inherit;font-size:inherit;font-weight:inherit;text-overflow:ellipsis;white-space:nowrap}
+  .item[aria-current="page"]::before{display:none}
+  .item[aria-current="page"] .item-icone{background:var(--sb-azul-claro)}
+  .item[aria-current="page"] .ic{color:var(--sb-azul-texto)}
+  .plat-main{overflow:visible}
+  .plat-topo{display:none}
+  .plat-topo-m{display:flex;align-items:center;gap:10px;min-height:64px;padding:0 16px}
+  .plat-topo-m .lado-nome{font-size:.9375rem}
+  .plat-topo-m .emp{min-width:0;overflow:hidden;color:var(--sb-tinta-2);font-size:.84375rem;text-overflow:ellipsis;white-space:nowrap}
+  .topo-m-acoes{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .plat-conteudo{padding:4px 16px 200px}
+  .gatilho{position:fixed;left:16px;bottom:100px}
+  .toast{right:12px;bottom:96px;left:12px;max-width:none}
+  .dialogo{padding:20px}
+  .dlg-acoes>*{flex:1 1 auto}
+  .eq{gap:16px}
+  .eq-nota{margin-top:-4px}
+  .fila,.pc{padding:16px;border-radius:20px}
+  .fila-lista{display:flex;flex-direction:column}
+  .fila-item{border-bottom:0}
+  .fila-item+.fila-item{border-top:1px solid var(--sb-linha)}
+  .gv-painel{inset:0;width:auto;border-radius:0;box-shadow:none;animation-duration:.32s}
+  .gv-cab{padding:12px 8px 12px 16px}
+  .gv-corpo{padding:16px}
+  .gv-pe{padding:12px 16px 16px}
+  .gv-pe .btn{flex:1 1 auto}
+  .proto .seg{flex-wrap:wrap}
+}
+@media (max-width:599px){
+  .eq-cab>.btn{width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  .app *,.app *::before,.app *::after{animation-duration:1ms !important;animation-delay:0s !important;transition-duration:1ms !important}
+}
+
+/* ---------- keyframes ---------- */
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes vista{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes item-entra{from{opacity:0;transform:translateY(-8px)}}
+@keyframes toast-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dialogo-entra{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes gv-entra{from{opacity:0;transform:translateX(24px)}}
+@keyframes realce{0%,35%{background:var(--sb-azul-nevoa)}100%{background:transparent}}
+@keyframes realce-cartao{0%,35%{box-shadow:var(--sh-card),0 0 0 3px var(--sb-azul-claro),0 0 0 5px var(--sb-azul)}100%{box-shadow:var(--sh-card)}}
+</style>
+</helmet>
+<div class="app">
+  <div class="plat">
+    <aside class="lado" aria-label="Menu" aria-hidden="{{ fundoOculto }}">
+      <div class="lado-topo">
+        <svg class="marca" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0e1531"></circle><path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" fill="#0b91f8"></path></svg>
+        <span class="lado-nome">Nina</span>
+      </div>
+      <nav class="lado-nav" aria-label="Áreas da plataforma">
+        <div class="lado-grupo">
+          <p class="lado-titulo" id="g-atend">Atendimento</p>
+          <ul class="lado-lista" aria-labelledby="g-atend">
+            <sc-for list="{{ areasAtend }}" as="a" hint-placeholder-count="5">
+              <li><button type="button" class="item" style="{{ a.estilo }}" aria-current="{{ a.atual }}" aria-label="{{ a.nome }}" data-curto="{{ a.curto }}" data-conta="{{ a.conta }}" onClick="{{ a.pick }}"><span class="item-icone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.icone }}"></path></svg></span><span class="item-nome">{{ a.nome }}</span></button></li>
+            </sc-for>
+          </ul>
+        </div>
+        <div class="lado-grupo">
+          <p class="lado-titulo" id="g-nina">Sua Nina</p>
+          <ul class="lado-lista" aria-labelledby="g-nina">
+            <sc-for list="{{ areasNina }}" as="a" hint-placeholder-count="2">
+              <li><button type="button" class="item" style="{{ a.estilo }}" aria-current="{{ a.atual }}" aria-label="{{ a.nome }}" data-curto="{{ a.curto }}" onClick="{{ a.pick }}"><span class="item-icone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.icone }}"></path></svg></span><span class="item-nome">{{ a.nome }}</span></button></li>
+            </sc-for>
+          </ul>
+        </div>
+      </nav>
+      <div class="lado-pe">
+        <p class="lado-status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 12l2 2 4-4"></path></svg><span>WhatsApp conectado</span></p>
+      </div>
+    </aside>
+
+    <main class="plat-main" aria-hidden="{{ fundoOculto }}">
+      <div class="plat-topo">
+        <p class="trilha"><span>Empresa Exemplo</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><b>Equipe</b></p>
+        <div class="topo-dir">
+          <button type="button" class="pilula" title="Ver o tour de novo" onClick="{{ foraDoProto }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>Ver o tour de novo</span></button>
+          <div class="conta-topo">
+            <div class="conta-topo-texto"><span class="conta-topo-nome">{{ contaNome }}</span><span class="meta">{{ contaPapel }}</span></div>
+            <span class="avatar-topo" aria-hidden="true">{{ contaIni }}</span>
+            <button type="button" class="btn-icone sair" aria-label="Sair" onClick="{{ foraDoProto }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="plat-topo-m">
+        <svg class="marca" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0e1531"></circle><path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" fill="#0b91f8"></path></svg>
+        <span class="lado-nome">Nina</span>
+        <span class="emp">Empresa Exemplo</span>
+        <div class="topo-m-acoes">
+          <button type="button" class="btn-icone btn-borda" aria-label="Ver o tour de novo" onClick="{{ foraDoProto }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></button>
+          <button type="button" class="btn-icone sair" aria-label="Sair" onClick="{{ foraDoProto }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></button>
+        </div>
+      </div>
+
+      <div class="plat-conteudo">
+        <section class="eq" aria-labelledby="eq-titulo">
+          <div class="eq-cab">
+            <div class="eq-cab-txt">
+              <h1 class="eq-titulo" id="eq-titulo" tabIndex="-1">Equipe</h1>
+              <p class="eq-desc">Quem recebe os leads quando a Nina passa a vez.</p>
+            </div>
+            <sc-if value="{{ podeGerenciar }}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="btn btn-pri" id="eq-convidar" aria-haspopup="dialog" onClick="{{ abrirConvite }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Convidar pessoa</button>
+            </sc-if>
+          </div>
+          <sc-if value="{{ notaAtendente }}" hint-placeholder-val="{{ false }}">
+            <p class="eq-nota"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 16v-4M12 8h.01"></path></svg><span>Só um admin convida pessoas, troca o papel e desativa.</span></p>
+          </sc-if>
+
+          <div class="b-grade">
+            <section class="fila" aria-labelledby="fila-t">
+              <div class="fila-cab">
+                <h2 class="fila-titulo h-cartao" id="fila-t"><span>Precisam de você</span><span class="fila-n {{ filaNClasse }}" aria-label="{{ filaNAria }}">{{ filaN }}</span></h2>
+                <p class="apoio">A Nina passou estas conversas para a equipe e ninguém assumiu ainda.</p>
+              </div>
+              <ul class="fila-lista">
+                <sc-for list="{{ fila }}" as="f" hint-placeholder-count="4">
+                  <li class="fila-item {{ f.classe }}">
+                    <span class="avl {{ f.cor }}" aria-hidden="true">{{ f.ini }}</span>
+                    <span class="fila-txt"><b>{{ f.nome }}</b><span class="fila-meta"><i class="alerta {{ f.alerta }}" aria-hidden="true"></i><span>{{ f.meta }}</span></span></span>
+                  </li>
+                </sc-for>
+              </ul>
+              <sc-if value="{{ filaVazia }}" hint-placeholder-val="{{ false }}">
+                <p class="fila-vazio">Ninguém esperando. A Nina está dando conta de todas as conversas agora.</p>
+              </sc-if>
+            </section>
+
+            <section class="pessoas" aria-labelledby="pes-t">
+              <h2 class="sr" id="pes-t">Quem atende</h2>
+              <div class="cartoes">
+                <sc-for list="{{ cartoes }}" as="c" hint-placeholder-count="3">
+                  <article class="pc {{ c.classe }}" id="{{ c.idCartao }}" aria-labelledby="{{ c.idNome }}">
+                    <div class="pc-cab">
+                      <sc-if value="{{ c.ehConvite }}" hint-placeholder-val="{{ false }}">
+                        <span class="av convite" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg></span>
+                      </sc-if>
+                      <sc-if value="{{ c.temIniciais }}" hint-placeholder-val="{{ true }}">
+                        <span class="av {{ c.avClasse }}" aria-hidden="true">{{ c.ini }}</span>
+                      </sc-if>
+                      <div class="pc-id">
+                        <h3 class="pc-nome" id="{{ c.idNome }}">{{ c.nome }}</h3>
+                        <p class="pc-email">{{ c.linha2 }}</p>
+                        <p class="pc-selos"><span class="pc-papel">{{ c.papelNome }}</span><span class="sit {{ c.sitClasse }}"><i aria-hidden="true"></i>{{ c.sitNome }}</span></p>
+                      </div>
+                    </div>
+                    <sc-if value="{{ c.mostraConversas }}" hint-placeholder-val="{{ true }}">
+                      <div class="pc-conv">
+                        <p class="pc-rot"><span>Conversas agora</span><b>{{ c.nConv }}</b></p>
+                        <ul class="pc-lista">
+                          <sc-for list="{{ c.conversas }}" as="v" hint-placeholder-count="2">
+                            <li class="pc-li"><span class="avl {{ v.cor }}" aria-hidden="true">{{ v.ini }}</span><span class="pc-li-nome">{{ v.nome }}</span><span class="etp"><i style="{{ v.corEstilo }}" aria-hidden="true"></i>{{ v.etapa }}</span></li>
+                          </sc-for>
+                        </ul>
+                        <sc-if value="{{ c.semConversas }}" hint-placeholder-val="{{ false }}">
+                          <p class="pc-vazio">Nenhuma conversa agora.</p>
+                        </sc-if>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ c.temTexto }}" hint-placeholder-val="{{ false }}">
+                      <p class="pc-texto">{{ c.texto }}</p>
+                    </sc-if>
+                    <sc-if value="{{ c.temAcoes }}" hint-placeholder-val="{{ true }}">
+                      <div class="pc-acoes">
+                        <sc-for list="{{ c.acoes }}" as="b" hint-placeholder-count="2">
+                          <button type="button" class="btn btn-c {{ b.classe }}" id="{{ b.id }}" disabled="{{ b.desab }}" aria-describedby="{{ b.desc }}" onClick="{{ b.pick }}"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ b.icone }}"></path></svg>{{ b.texto }}</button>
+                        </sc-for>
+                      </div>
+                      <sc-if value="{{ c.temNota }}" hint-placeholder-val="{{ false }}">
+                        <p class="pc-nota" id="{{ c.idNota }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 16v-4M12 8h.01"></path></svg><span>{{ c.nota }}</span></p>
+                      </sc-if>
+                    </sc-if>
+                  </article>
+                </sc-for>
+              </div>
+            </section>
+          </div>
+
+          <aside class="proto" aria-label="Só no protótipo">
+            <span class="proto-rot">Só no protótipo</span>
+            <span id="proto-ver">Ver como</span>
+            <div class="seg" role="group" aria-labelledby="proto-ver">
+              <button type="button" aria-pressed="{{ verAdminAtivo }}" disabled="{{ verAdminDesab }}" onClick="{{ verAdmin }}">{{ rotuloVerAdmin }}</button>
+              <button type="button" aria-pressed="{{ verMarinaAtivo }}" disabled="{{ verMarinaDesab }}" title="{{ verMarinaDica }}" onClick="{{ verMarina }}">{{ rotuloVerMarina }}</button>
+            </div>
+            <button type="button" class="proto-link" onClick="{{ recomecar }}">Recomeçar o exemplo</button>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <button type="button" class="gatilho" aria-label="Fale com a Nina" aria-hidden="{{ fundoOculto }}" onClick="{{ foraDoProto }}"><span class="nina" aria-hidden="true"><span class="nina-v"></span></span></button>
+  </div>
+
+  <sc-if value="{{ convidarAberto }}" hint-placeholder-val="{{ false }}">
+    <div class="gv">
+      <div class="gv-veu" aria-hidden="true" onClick="{{ fecharConvite }}"></div>
+      <section class="gv-painel" id="gv" role="dialog" aria-modal="true" aria-labelledby="gv-t" aria-describedby="gv-d" tabIndex="-1" onKeyDown="{{ teclaGaveta }}">
+        <div class="gv-cab">
+          <div class="gv-cab-txt">
+            <h2 id="gv-t">Convidar pessoa</h2>
+            <p class="apoio" id="gv-d">A pessoa recebe um link por e-mail para criar a senha e entrar na plataforma.</p>
+          </div>
+          <button type="button" class="btn-icone" id="gv-fechar" aria-label="Fechar" onClick="{{ fecharConvite }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        </div>
+        <div class="gv-corpo">
+          <div class="campo">
+            <label class="rotulo" for="cv-email">E-mail</label>
+            <div class="caixa" data-invalido="{{ emailInvalido }}">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg>
+              <input id="cv-email" type="email" inputMode="email" autoComplete="off" spellCheck="false" autoCapitalize="off" placeholder="nome@empresa.com.br" value="{{ email }}" onChange="{{ digitarEmail }}" onKeyDown="{{ teclaEmail }}" aria-invalid="{{ emailInvalido }}" aria-describedby="{{ emailDescrito }}" />
+            </div>
+            <sc-if value="{{ temErro }}" hint-placeholder-val="{{ false }}">
+              <p class="erro" id="cv-erro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"></path></svg><span>{{ erro }}</span></p>
+            </sc-if>
+          </div>
+          <div class="campo">
+            <span class="rotulo" id="gv-papel-rot">Papel</span>
+            <div class="papeis" role="radiogroup" aria-labelledby="gv-papel-rot">
+              <label class="pp"><input type="radio" name="gv-papel" value="atendente" checked="{{ papelAtendente }}" onChange="{{ escolherAtendente }}" /><b>Atendente</b><span>Atende as conversas que a Nina passa para a equipe, responde e move os leads. Não vê a Configuração.</span></label>
+              <label class="pp"><input type="radio" name="gv-papel" value="admin" checked="{{ papelAdmin }}" onChange="{{ escolherAdmin }}" /><b>Admin</b><span>Atende como todo mundo e também convida e desativa pessoas, troca papéis e mexe na Configuração.</span></label>
+            </div>
+          </div>
+          <p class="gv-nota"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 16v-4M12 8h.01"></path></svg><span>Até criar a senha, a pessoa aparece aqui como “Convite enviado”, com Reenviar e Cancelar. Ela só recebe conversas depois de entrar.</span></p>
+        </div>
+        <div class="gv-pe">
+          <button type="button" class="btn btn-pri" id="cv-enviar" onClick="{{ enviarConvite }}">Enviar convite</button>
+          <button type="button" class="btn btn-disc" id="gv-cancelar" onClick="{{ fecharConvite }}">Cancelar</button>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ temToast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 12l2 2 4-4"></path></svg><span>{{ toast }}</span></div>
+  </sc-if>
+
+  <sc-if value="{{ temDialogo }}" hint-placeholder-val="{{ false }}">
+    <div class="veu" onClick="{{ cliqueVeu }}">
+      <div class="dialogo" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d" tabIndex="-1" onKeyDown="{{ teclaDialogo }}">
+        <h2 class="h-cartao" id="dlg-t">{{ dlg.titulo }}</h2>
+        <p class="apoio" id="dlg-d">{{ dlg.texto }}</p>
+        <sc-if value="{{ dlg.temLista }}" hint-placeholder-val="{{ false }}">
+          <ul class="dlg-lista">
+            <sc-for list="{{ dlg.itens }}" as="d" hint-placeholder-count="3">
+              <li class="dlg-item"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d.icone }}"></path></svg><span><b>{{ d.forte }}</b>{{ d.texto }}</span></li>
+            </sc-for>
+          </ul>
+        </sc-if>
+        <div class="dlg-acoes">
+          <button type="button" class="btn btn-cont" id="dlg-cancelar" onClick="{{ fecharDialogo }}">{{ dlg.cancelar }}</button>
+          <button type="button" class="btn {{ dlg.classe }}" id="dlg-confirmar" onClick="{{ confirmarDialogo }}">{{ dlg.confirmar }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+/* ===== Dados de exemplo (fictícios), os mesmos de src/features/plataforma/exemplo/dados.ts ===== */
+const IC = {
+  chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM13 8H7M17 12H7',
+  contatos: 'M7 8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M20 21a8 8 0 0 0-16 0',
+  kanban: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7v7M12 7v4M16 7v9',
+  dashboard: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+  equipe: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  contexto: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20M8 7h6M8 11h8',
+  configuracao: 'M20 7h-9M14 17H5M14 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M4 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+  admin: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  atendente: 'M7 8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M20 21a8 8 0 0 0-16 0',
+  desativar: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M17 8l5 5M22 8l-5 5',
+  reativar: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M16 11l2 2 4-4',
+  reenviar: 'M22 2 11 13M22 2l-7 20-4-9-9-4z',
+  cancelar: 'M18 6 6 18M6 6l12 12',
+  conversa: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  historico: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2',
+  voltar: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5'
+};
+const AREAS = [
+  { id: 'chat', nome: 'Chat', curto: 'Chat', grupo: 'atend' },
+  { id: 'contatos', nome: 'Contatos', curto: 'Contatos', grupo: 'atend' },
+  { id: 'kanban', nome: 'Kanban', curto: 'Kanban', grupo: 'atend' },
+  { id: 'dashboard', nome: 'Dashboard', curto: 'Dash.', grupo: 'atend' },
+  { id: 'equipe', nome: 'Equipe', curto: 'Equipe', grupo: 'atend' },
+  { id: 'contexto', nome: 'Contexto', curto: 'Contexto', grupo: 'nina' },
+  { id: 'configuracao', nome: 'Configuração', curto: 'Config.', grupo: 'nina' }
+];
+/* as etapas do exemplo e a cor da bolinha (contatos/pecas.tsx, COR_PADRAO) */
+const ETAPAS = {
+  novo: ['Novo', '#e7eaf0'], em_qualificacao: ['Em qualificação', '#e2f2fe'], qualificado: ['Qualificado', '#dff5ea'],
+  em_negociacao: ['Em negociação', '#fce4ef'], ganho: ['Ganho', '#dff5ea'], perdido: ['Perdido', '#e7eaf0']
+};
+/* os leads que estão com alguém ou esperando (cor = corDoContato do exemplo; minutos de espera = os da tela de Contatos) */
+const LEADS = {
+  sergio: { nome: 'Sérgio Ramos', ini: 'SR', cor: 'azul', etapa: 'em_negociacao' },
+  vinicius: { nome: 'Vinícius Castro', ini: 'VC', cor: 'areia', etapa: 'ganho' },
+  patricia: { nome: 'Patrícia Nogueira', ini: 'PN', cor: 'rosa', etapa: 'em_negociacao' },
+  fernanda: { nome: 'Fernanda Rocha', ini: 'FR', cor: 'areia', etapa: 'ganho' },
+  helena: { nome: 'Helena Barros', ini: 'HB', cor: 'rosa', etapa: 'perdido' },
+  juliana: { nome: 'Juliana Prado', ini: 'JP', cor: 'areia', etapa: 'em_qualificacao', motivo: 'Sem crédito de IA', min: 4 },
+  ricardo: { nome: 'Ricardo Menezes', ini: 'RM', cor: 'azul', etapa: 'qualificado', motivo: 'A Nina pediu ajuda', min: 13 },
+  rafael: { nome: 'Rafael Albuquerque', ini: 'RA', cor: 'areia', etapa: 'qualificado', motivo: 'A Nina pediu ajuda', min: 24 },
+  thiago: { nome: 'Thiago Nunes', ini: 'TN', cor: 'areia', etapa: 'novo', motivo: 'Sem crédito de IA', min: 38 }
+};
+/* membros (tabela membros): o admin aparece como "Você" para quem é ele; para a Marina, é "Admin" */
+const MEMBROS = [
+  { id: 'mb-voce', nome: 'Admin', ini: 'AD', email: 'admin@empresa.exemplo', papel: 'admin', situacao: 'ativo' },
+  { id: 'mb-marina', nome: 'Marina', ini: 'MA', email: 'marina@empresa.exemplo', papel: 'atendente', situacao: 'ativo' },
+  { id: 'cv-rodrigo', nome: '', ini: '', email: 'rodrigo@empresa.exemplo', papel: 'atendente', situacao: 'convite' }
+];
+const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function copiaInicial() {
+  return {
+    membros: MEMBROS.map((m) => Object.assign({}, m)),
+    conversas: { 'mb-voce': ['sergio', 'vinicius'], 'mb-marina': ['patricia', 'fernanda', 'helena'] },
+    /* quem espera: { lead, de } (de = o nome de quem estava com a conversa, quando ela voltou de alguém desativado) */
+    esperando: ['juliana', 'ricardo', 'rafael', 'thiago'].map((l) => ({ lead: l, de: '' }))
+  };
+}
+function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign(copiaInicial(), {
+      eu: 'mb-voce', convidarAberto: false, email: '', papelNovo: 'atendente', erro: '',
+      dialogo: null, toast: '', novo: null, chegaram: []
+    });
+    this.timers = [];
+    this.toastT = null;
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); this.timers = []; }
+  later(fn, ms) {
+    const t = setTimeout(() => { this.timers = this.timers.filter((x) => x !== t); fn(); }, ms);
+    this.timers.push(t);
+    return t;
+  }
+  focar(id, ms) { this.later(() => { const el = document.getElementById(id); if (el && !el.disabled) el.focus(); }, ms || 40); }
+  avisar(txt) {
+    if (this.toastT) clearTimeout(this.toastT);
+    this.setState({ toast: txt });
+    this.toastT = this.later(() => this.setState({ toast: '' }), 4600);
+  }
+
+  /* ---------- leituras ---------- */
+  membro(id) { return this.state.membros.find((m) => m.id === id) || null; }
+  admins() { return this.state.membros.filter((m) => m.situacao === 'ativo' && m.papel === 'admin'); }
+  ehAdminEu() { const m = this.membro(this.state.eu); return !!m && m.situacao === 'ativo' && m.papel === 'admin'; }
+  nomeDe(m) { return m.id === this.state.eu ? 'Você' : (m.nome || m.email); }
+  nConversas(id) { return (this.state.conversas[id] || []).length; }
+
+  /* ---------- convite (gaveta) ---------- */
+  abrirConvite() { this.setState({ convidarAberto: true, erro: '' }); this.focar('cv-email', 80); }
+  fecharConvite() { this.setState({ convidarAberto: false, email: '', erro: '', papelNovo: 'atendente' }); this.focar('eq-convidar'); }
+  enviarConvite() {
+    const s = this.state;
+    const email = s.email.trim().toLowerCase();
+    let erro = '';
+    if (!email) erro = 'Escreva o e-mail da pessoa.';
+    else if (!RE_EMAIL.test(email)) erro = 'Esse e-mail parece incompleto. Confira se tem @ e o domínio.';
+    else {
+      const ja = s.membros.find((m) => m.email === email);
+      if (ja && ja.situacao === 'convite') erro = 'Já existe um convite para esse e-mail. Para mandar de novo, use Reenviar no cartão do convite.';
+      else if (ja) erro = (ja.id === s.eu ? 'Esse é o seu e-mail.' : (ja.nome || email) + ' já está na equipe' + (ja.situacao === 'desativado' ? ', desativado. Para trazer de volta, use Reativar no cartão.' : '.'));
+    }
+    if (erro) { this.setState({ erro: erro }); this.focar('cv-email', 30); return; }
+    const id = 'cv-' + Date.now();
+    this.setState({
+      membros: s.membros.concat([{ id: id, nome: '', ini: '', email: email, papel: s.papelNovo, situacao: 'convite' }]),
+      convidarAberto: false, email: '', erro: '', papelNovo: 'atendente', novo: id
+    });
+    this.later(() => { if (this.state.novo === id) this.setState({ novo: null }); }, 2800);
+    this.avisar('Convite enviado para ' + email + '. A pessoa recebe o link para criar a senha.');
+    this.focar('eq-convidar');
+  }
+  teclaGaveta(ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); this.fecharConvite(); return; }
+    if (ev.key !== 'Tab') return;
+    const at = document.activeElement ? document.activeElement.id : '';
+    if (ev.shiftKey && (at === 'gv-fechar' || at === 'gv')) { ev.preventDefault(); this.focar('gv-cancelar', 0); }
+    else if (!ev.shiftKey && at === 'gv-cancelar') { ev.preventDefault(); this.focar('gv-fechar', 0); }
+  }
+
+  /* ---------- os botões de cada cartão ---------- */
+  acoesDo(m) {
+    const s = this.state;
+    const nome = this.nomeDe(m);
+    const unicoAdmin = m.papel === 'admin' && this.admins().length === 1;
+    const abrir = (tipo, origem) => () => { this.setState({ dialogo: { tipo: tipo, id: m.id, origem: origem } }); this.focar('dlg-cancelar', 60); };
+    const idb = (k) => 'bt-' + k + '-' + m.id;
+    if (m.situacao === 'convite') {
+      return {
+        acoes: [
+          { id: idb('reenviar'), texto: 'Reenviar', icone: IC.reenviar, classe: 'btn-cont', desab: false, pick: () => this.avisar('Convite reenviado para ' + m.email + '.') },
+          { id: idb('cancelar'), texto: 'Cancelar convite', icone: IC.cancelar, classe: 'btn-perigo', desab: false, pick: abrir('cancelar', idb('cancelar')) }
+        ],
+        nota: ''
+      };
+    }
+    if (m.situacao === 'desativado') {
+      return { acoes: [{ id: idb('reativar'), texto: 'Reativar', icone: IC.reativar, classe: 'btn-cont', desab: false, pick: () => this.reativar(m.id, idb('reativar')) }], nota: '' };
+    }
+    const proprio = m.id === s.eu;
+    let nota = '';
+    if (unicoAdmin) nota = (proprio ? 'Você é o único admin' : nome + ' é o único admin') + '. A equipe precisa de pelo menos um: torne outra pessoa admin antes.';
+    else if (proprio) nota = 'Para mudar o seu papel ou desativar a sua conta, peça a outro admin.';
+    const desc = nota ? 'nt-' + m.id : undefined;
+    const trocar = m.papel === 'admin'
+      ? { id: idb('papel'), texto: 'Tornar atendente', icone: IC.atendente, classe: 'btn-cont', desab: proprio || unicoAdmin, desc: desc, pick: abrir('atendente', idb('papel')) }
+      : { id: idb('papel'), texto: 'Tornar admin', icone: IC.admin, classe: 'btn-cont', desab: proprio, desc: desc, pick: abrir('admin', idb('papel')) };
+    const desativar = { id: idb('desativar'), texto: 'Desativar', icone: IC.desativar, classe: 'btn-perigo', desab: proprio || unicoAdmin, desc: desc, pick: abrir('desativar', idb('desativar')) };
+    return { acoes: [trocar, desativar], nota: nota };
+  }
+
+  /* ---------- as ações que mudam a equipe ---------- */
+  trocarPapel(id, papel) {
+    const s = this.state;
+    const m = this.membro(id);
+    this.setState({ membros: s.membros.map((x) => (x.id === id ? Object.assign({}, x, { papel: papel }) : x)) });
+    this.avisar(this.nomeDe(m) + ' agora é ' + (papel === 'admin' ? 'admin' : 'atendente') + '.');
+  }
+  desativar(id) {
+    const s = this.state;
+    const m = this.membro(id);
+    const n = this.nConversas(id);
+    const conv = Object.assign({}, s.conversas);
+    const voltam = (conv[id] || []).map((l) => ({ lead: l, de: m.nome || m.email }));
+    conv[id] = [];
+    this.setState({
+      membros: s.membros.map((x) => (x.id === id ? Object.assign({}, x, { situacao: 'desativado' }) : x)),
+      conversas: conv, esperando: s.esperando.concat(voltam), chegaram: voltam.map((v) => v.lead)
+    });
+    this.later(() => this.setState({ chegaram: [] }), 2800);
+    this.avisar(this.nomeDe(m) + ' não entra mais na plataforma.' + (n ? ' ' + (n === 1 ? '1 conversa voltou' : n + ' conversas voltaram') + ' para “Precisam de você”.' : ''));
+  }
+  reativar(id, origem) {
+    const s = this.state;
+    const m = this.membro(id);
+    this.setState({ membros: s.membros.map((x) => (x.id === id ? Object.assign({}, x, { situacao: 'ativo' }) : x)) });
+    this.avisar(this.nomeDe(m) + ' pode entrar de novo na plataforma.');
+    this.focar('bt-papel-' + id);
+  }
+  cancelarConvite(id) {
+    const m = this.membro(id);
+    this.setState({ membros: this.state.membros.filter((x) => x.id !== id) });
+    this.avisar('Convite para ' + m.email + ' cancelado. O link do e-mail não funciona mais.');
+    this.focar('eq-titulo');
+  }
+
+  /* ---------- diálogo de confirmação ---------- */
+  dialogoAtual() {
+    const d = this.state.dialogo;
+    if (!d) return null;
+    const m = this.membro(d.id);
+    if (!m) return null;
+    const nome = this.nomeDe(m);
+    if (d.tipo === 'desativar') {
+      const n = this.nConversas(m.id);
+      const itens = [
+        n
+          ? { icone: IC.conversa, forte: (n === 1 ? 'A conversa' : 'As ' + n + ' conversas') + ' com ' + nome, texto: (n === 1 ? ' volta' : ' voltam') + ' para “Precisam de você”, para alguém da equipe assumir.' }
+          : { icone: IC.conversa, forte: '', texto: 'Nenhuma conversa está com ' + nome + ' agora.' },
+        { icone: IC.historico, forte: '', texto: 'As mensagens que ' + nome + ' já mandou continuam nas conversas.' },
+        { icone: IC.voltar, forte: '', texto: 'Dá para reativar depois, aqui na Equipe.' }
+      ];
+      return { titulo: 'Desativar ' + nome + '?', texto: nome + ' não vai mais conseguir entrar na plataforma.', temLista: true, itens: itens, cancelar: 'Cancelar', confirmar: 'Desativar ' + nome, classe: 'btn-perigo-cheio' };
+    }
+    if (d.tipo === 'admin') {
+      return { titulo: 'Tornar ' + nome + ' admin?', texto: nome + ' vai poder convidar e desativar pessoas, trocar papéis e mexer na Configuração (WhatsApp, cérebro e chaves).', temLista: false, itens: [], cancelar: 'Cancelar', confirmar: 'Tornar admin', classe: 'btn-pri' };
+    }
+    if (d.tipo === 'atendente') {
+      return { titulo: 'Tornar ' + nome + ' atendente?', texto: nome + ' deixa de convidar e desativar pessoas, de trocar papéis e de ver a Configuração. Continua atendendo as conversas.', temLista: false, itens: [], cancelar: 'Cancelar', confirmar: 'Tornar atendente', classe: 'btn-pri' };
+    }
+    return { titulo: 'Cancelar o convite de ' + m.email + '?', texto: 'O link que a pessoa recebeu por e-mail deixa de funcionar. Dá para convidar de novo depois.', temLista: false, itens: [], cancelar: 'Voltar', confirmar: 'Cancelar convite', classe: 'btn-perigo-cheio' };
+  }
+  fecharDialogo() {
+    const d = this.state.dialogo;
+    this.setState({ dialogo: null });
+    if (d) this.focar(d.origem);
+  }
+  confirmarDialogo() {
+    const d = this.state.dialogo;
+    if (!d) return;
+    this.setState({ dialogo: null });
+    if (d.tipo === 'desativar') { this.desativar(d.id); this.focar('bt-reativar-' + d.id); }
+    else if (d.tipo === 'admin' || d.tipo === 'atendente') { this.trocarPapel(d.id, d.tipo); this.focar(d.origem); }
+    else this.cancelarConvite(d.id);
+  }
+  teclaDialogo(ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); this.fecharDialogo(); return; }
+    if (ev.key !== 'Tab') return;
+    const at = document.activeElement ? document.activeElement.id : '';
+    if (ev.shiftKey && (at === 'dlg-cancelar' || at === 'dlg')) { ev.preventDefault(); this.focar('dlg-confirmar', 0); }
+    else if (!ev.shiftKey && at === 'dlg-confirmar') { ev.preventDefault(); this.focar('dlg-cancelar', 0); }
+  }
+
+  /* ---------- ver como (só no protótipo) ---------- */
+  verComo(id) {
+    const m = this.membro(id);
+    if (!m || m.situacao !== 'ativo') return;
+    this.setState({ eu: id, convidarAberto: false, email: '', erro: '' });
+  }
+
+  /* ---------- tudo o que a marcação lê ---------- */
+  renderVals() {
+    const s = this.state;
+    const eu = this.membro(s.eu) || this.membro('mb-voce');
+    const podeGerenciar = this.ehAdminEu();
+    const marina = this.membro('mb-marina');
+    const admin = this.membro('mb-voce');
+    const contaIni = s.eu === 'mb-voce' ? 'VC' : 'MA';
+
+    const area = (a) => ({
+      nome: a.nome, curto: a.curto, icone: IC[a.id], atual: a.id === 'equipe' ? 'page' : 'false',
+      conta: a.id === 'chat' && s.esperando.length ? String(s.esperando.length) : undefined,
+      estilo: 'animation-delay:' + (140 + AREAS.indexOf(a) * 35) + 'ms',
+      pick: () => { if (a.id !== 'equipe') this.avisar('No protótipo, só a Equipe está desenhada.'); }
+    });
+    const areasVisiveis = AREAS.filter((a) => podeGerenciar || a.id !== 'configuracao');
+
+    /* a fila: quem espera há mais tempo em cima; as que acabaram de voltar de alguém, embaixo */
+    const fila = s.esperando.slice()
+      .sort((a, b) => (b.de ? -1 : LEADS[b.lead].min) - (a.de ? -1 : LEADS[a.lead].min))
+      .map((e) => {
+        const l = LEADS[e.lead];
+        const min = e.de ? 0 : l.min;
+        return {
+          nome: l.nome, ini: l.ini, cor: l.cor,
+          meta: (e.de ? 'Estava com ' + e.de : l.motivo) + ' · ' + (min ? min + ' min' : 'agora'),
+          alerta: min >= 10 ? 'longa' : '',
+          classe: s.chegaram.indexOf(e.lead) >= 0 ? 'chegou' : ''
+        };
+      });
+
+    /* os cartões: você, as outras pessoas ativas, os convites e quem está desativado */
+    const peso = (m) => (m.id === s.eu ? 0 : m.situacao === 'ativo' ? 1 : m.situacao === 'convite' ? 2 : 3);
+    const cartoes = s.membros
+      .filter((m) => podeGerenciar || m.situacao !== 'convite')
+      .slice().sort((a, b) => peso(a) - peso(b))
+      .map((m) => {
+        const convite = m.situacao === 'convite';
+        const off = m.situacao === 'desativado';
+        const ids = s.conversas[m.id] || [];
+        const ac = podeGerenciar ? this.acoesDo(m) : { acoes: [], nota: '' };
+        return {
+          idCartao: 'pc-' + m.id, idNome: 'pn-' + m.id, idNota: 'nt-' + m.id,
+          classe: [convite ? 'convite' : '', off ? 'off' : '', s.novo === m.id ? 'novo' : ''].join(' ').trim(),
+          ehConvite: convite, temIniciais: !convite,
+          ini: m.id === s.eu ? contaIni : m.ini,
+          avClasse: m.id === s.eu ? 'eu' : off ? 'off' : '',
+          nome: convite ? m.email : this.nomeDe(m),
+          linha2: convite ? 'Convidado para entrar na equipe' : m.email,
+          papelNome: m.papel === 'admin' ? 'Admin' : 'Atendente',
+          sitNome: convite ? 'Convite enviado' : off ? 'Desativado' : 'Ativo',
+          sitClasse: convite ? 'convite' : off ? 'off' : 'ativo',
+          mostraConversas: !convite && !off,
+          nConv: String(ids.length),
+          semConversas: ids.length === 0,
+          conversas: ids.map((l) => {
+            const v = LEADS[l];
+            return { nome: v.nome, ini: v.ini, cor: v.cor, etapa: ETAPAS[v.etapa][0], corEstilo: 'background:' + ETAPAS[v.etapa][1] };
+          }),
+          temTexto: convite || off,
+          texto: convite
+            ? 'Ainda não criou a senha. Começa a receber conversas depois de entrar.'
+            : 'Não entra mais na plataforma. As conversas que eram dessa pessoa voltaram para “Precisam de você”.',
+          temAcoes: podeGerenciar && ac.acoes.length > 0,
+          acoes: ac.acoes, temNota: !!ac.nota, nota: ac.nota
+        };
+      });
+
+    const dlg = this.dialogoAtual();
+    const papelNovo = s.papelNovo;
+    const verMarinaDesab = !marina || marina.situacao !== 'ativo';
+
+    return {
+      fundoOculto: dlg || s.convidarAberto ? 'true' : 'false',
+      areasAtend: areasVisiveis.filter((a) => a.grupo === 'atend').map(area),
+      areasNina: areasVisiveis.filter((a) => a.grupo === 'nina').map(area),
+      contaNome: s.eu === 'mb-voce' ? 'Você' : 'Marina',
+      contaPapel: (eu.papel === 'admin' ? 'Admin' : 'Atendente') + ' · Empresa Exemplo',
+      contaIni: contaIni,
+      foraDoProto: () => this.avisar('Esta parte fica fora do protótipo da Equipe.'),
+
+      podeGerenciar: podeGerenciar,
+      notaAtendente: !podeGerenciar,
+      abrirConvite: () => this.abrirConvite(),
+
+      fila: fila, filaN: String(fila.length), filaVazia: fila.length === 0,
+      filaNClasse: fila.length ? '' : 'zero',
+      filaNAria: plural(fila.length, 'conversa esperando', 'conversas esperando'),
+      cartoes: cartoes,
+
+      convidarAberto: s.convidarAberto,
+      fecharConvite: () => this.fecharConvite(),
+      teclaGaveta: (ev) => this.teclaGaveta(ev),
+      email: s.email,
+      digitarEmail: (ev) => this.setState({ email: ev.target.value, erro: '' }),
+      teclaEmail: (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); this.enviarConvite(); } },
+      emailInvalido: s.erro ? 'true' : 'false',
+      emailDescrito: s.erro ? 'cv-erro' : undefined,
+      temErro: !!s.erro, erro: s.erro,
+      papelAtendente: papelNovo === 'atendente', papelAdmin: papelNovo === 'admin',
+      escolherAtendente: () => this.setState({ papelNovo: 'atendente' }),
+      escolherAdmin: () => this.setState({ papelNovo: 'admin' }),
+      enviarConvite: () => this.enviarConvite(),
+
+      verAdminAtivo: s.eu === 'mb-voce', verMarinaAtivo: s.eu === 'mb-marina',
+      rotuloVerAdmin: 'Você (' + (admin.papel === 'admin' ? 'admin' : 'atendente') + ')',
+      rotuloVerMarina: 'Marina (' + (marina && marina.papel === 'admin' ? 'admin' : 'atendente') + ')',
+      verAdminDesab: admin.situacao !== 'ativo',
+      verMarinaDesab: verMarinaDesab,
+      verMarinaDica: verMarinaDesab ? 'Marina está desativada: reative para ver como ela.' : 'Ver a tela como a Marina vê',
+      verAdmin: () => this.verComo('mb-voce'),
+      verMarina: () => this.verComo('mb-marina'),
+      recomecar: () => { this.setState(Object.assign(copiaInicial(), { eu: 'mb-voce', convidarAberto: false, email: '', erro: '', papelNovo: 'atendente', dialogo: null, novo: null, chegaram: [] })); this.avisar('O exemplo voltou ao começo.'); },
+
+      temToast: !!s.toast, toast: s.toast,
+      temDialogo: !!dlg,
+      dlg: dlg || { titulo: '', texto: '', temLista: false, itens: [], cancelar: '', confirmar: '', classe: '' },
+      cliqueVeu: (ev) => { if (ev.target === ev.currentTarget) this.fecharDialogo(); },
+      fecharDialogo: () => this.fecharDialogo(),
+      confirmarDialogo: () => this.confirmarDialogo(),
+      teclaDialogo: (ev) => this.teclaDialogo(ev)
+    };
+  }
+}
+</script>
+</body>
+</html>

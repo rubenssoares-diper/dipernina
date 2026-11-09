@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Login A · Presença</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<style>
+html{background:#f5f7fa}
+body{margin:0;background:#f5f7fa}
+sc-if,sc-for{display:contents}
+/* =============================================================================
+   Proposta A · Presença: a Nina como cenário.
+   O símbolo deixa de ser um ícone em cima do cartão e vira o cenário: um disco enorme,
+   dormindo, com o cartão no lugar do ponto de fala dela.
+   Tokens copiados de src/styles/subido.css; forma e estados do símbolo copiados de
+   src/components/nina/NinaSimbolo.module.css. Identidade Subido (tokens --sb-*).
+   ============================================================================= */
+.app{
+  /* Curvas e tempos (ponte da camada antiga). */
+  --via-ease:cubic-bezier(0.32, 0.08, 0.24, 1);
+  --via-ease-out:cubic-bezier(0.16, 1, 0.3, 1);
+  --via-ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
+  --via-ease-snap:cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sb-ease-travessia:cubic-bezier(0.65, 0, 0.35, 1);
+  --app-t-state:140ms var(--via-ease-snap);
+  /* Cor. */
+  --sb-azul:#0b91f8; --sb-azul-texto:#0668b8; --sb-azul-claro:#e2f2fe; --sb-azul-nevoa:#f1f8ff;
+  --sb-navy:#0e1531; --sb-navy-2:#1c2750;
+  --sb-tinta:#0e1531; --sb-tinta-2:#5a6478; --sb-tinta-3:#687186; --sb-tinta-inversa:#ffffff;
+  --sb-canvas:#f5f7fa; --sb-branco:#ffffff; --sb-linha:#e7eaf0; --sb-linha-forte:#d6dbe5; --sb-borda-campo:#8a93a6;
+  --sb-sucesso:#17845a; --sb-erro:#b42318; --sb-erro-claro:#fef0ee;
+  /* Tipografia. */
+  --sb-fonte:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sb-fs-destaque:clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  --sb-fs-corpo:0.9375rem; --sb-fs-apoio:0.84375rem; --sb-fs-meta:0.78125rem; --sb-fs-campo:1rem;
+  --sb-peso-medio:500; --sb-peso-forte:600;
+  --sb-lh-titulo:1.15; --sb-lh-ui:1.4; --sb-lh-corpo:1.6;
+  --sb-ls-pagina:-0.022em; --sb-ls-corpo:-0.003em;
+  /* Forma e controle. */
+  --sb-r-painel:28px; --sb-r-chip:8px; --sb-r-pilula:999px;
+  --sb-controle:44px; --sb-controle-campo:48px; --sb-controle-principal:50px;
+  /* Elevação e foco. */
+  --sb-sombra-acao:0 12px 26px -16px color-mix(in srgb, var(--sb-navy) 80%, transparent);
+  --sb-anel:0 0 0 2px var(--sb-branco), 0 0 0 4px var(--sb-azul);
+  /* Da proposta: a Nina dormindo é o disco cinza com o ponto mais escuro (estado `dormindo`). */
+  --a-disco:var(--sb-linha-forte);
+  --a-ponto:var(--sb-borda-campo);
+
+  min-height:100vh;
+  background:var(--sb-canvas);
+  color:var(--sb-tinta);
+  font-family:var(--sb-fonte);
+  font-size:var(--sb-fs-corpo);
+  line-height:var(--sb-lh-corpo);
+  letter-spacing:var(--sb-ls-corpo);
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  caret-color:var(--sb-azul);
+}
+.app,.app *,.app *::before,.app *::after{box-sizing:border-box}
+.app [hidden]{display:none !important}
+/* O fim da passagem trava a rolagem da página, como no protótipo. */
+html:has(.app.com-fim){overflow:hidden}
+.app ::selection{background:var(--sb-azul-claro);color:var(--sb-tinta)}
+.app button,.app input{font:inherit;letter-spacing:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- A cena: o cartão no meio, o disco gigante concêntrico a ele ---------- */
+.cena{
+  /* Lado do disco: 86% da altura no desktop (774 px em 1440x900), nunca menor que o cartão.
+     O JS grava o valor exato em --d: max(86% da altura, diagonal do cartão + 96 px), com teto de
+     150vw (200vw no celular). Este valor é só o de partida, sem JS. */
+  --d:max(min(86vh, 960px, 150vw), 48rem);
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0;
+  padding:40px 16px;
+  overflow:hidden;
+  overflow:clip;
+}
+@media (max-width: 599px){
+  /* Celular: maior que a largura (741 px em 390), saindo pelas bordas. */
+  .cena{--d:max(min(92vh, 200vw), 44rem);padding:24px 16px}
+}
+.palco{position:relative;width:min(100%, 26.5rem)}
+/* A Nina gigante: decorativa, atrás do cartão, centrada nele (rola junto, nunca sai de trás). */
+.gigante{
+  position:absolute;z-index:0;left:50%;top:50%;
+  width:var(--d);height:var(--d);
+  margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  perspective:1800px;pointer-events:none;
+}
+.disco-pos,.disco{width:100%;height:100%}
+/* Recebe a leve inclinação com o cursor e o tremor (JS). Fora disso, o disco fica parado:
+   sem respiração e sem luz. */
+.disco-pos{will-change:transform}
+/* O disco (`.nina` dormindo): cresce na entrada e se contrai na passagem (WAAPI).
+   Profundidade: a borda escurece um pouco e uma sombra larga e macia o descola do fundo. */
+.disco{
+  position:relative;border-radius:50%;
+  background:
+    radial-gradient(closest-side, rgb(14 21 49 / 0) 64%, rgb(14 21 49 / 0.05) 88%, rgb(14 21 49 / 0.1) 100%),
+    var(--a-disco);
+  box-shadow:0 2px 6px rgb(14 21 49 / 0.04), 0 64px 110px -64px rgb(14 21 49 / 0.34);
+  overflow:hidden;isolation:isolate;will-change:transform;
+}
+/* A noite: o navy do `carregando`, por cima do cinza, que só aparece no fim da passagem. */
+.noite{position:absolute;inset:0;border-radius:50%;background:var(--sb-navy);opacity:0}
+/* O ponto de fala (`.ponto`): círculo com o canto de baixo à esquerda reto. Some quando vira o cartão.
+   Parado no meio do sono (0,88), sem respirar. */
+.ponto{
+  position:absolute;left:27%;top:27%;width:46%;height:46%;
+  border-radius:50% 50% 50% 0;background:var(--a-ponto);opacity:0;
+  transform:scale(0.88);
+}
+/* O azul do ponto no `carregando`, por cima do cinza (anima só a opacidade). */
+.ponto-azul{position:absolute;inset:0;border-radius:inherit;background:var(--sb-azul);opacity:0}
+
+/* ---------- O cartão: o ponto de fala dela, aberto ---------- */
+/* A sombra segue a forma do cartão. Enquanto o cartão se recorta (`data-plano`), o filtro sai na hora. */
+.sombra{
+  position:relative;z-index:1;
+  filter:drop-shadow(0 1px 2px rgb(14 21 49 / 0.06)) drop-shadow(0 24px 40px rgb(14 21 49 / 0.13));
+  transition:filter 0.3s var(--via-ease-out);
+}
+.sombra[data-plano]{filter:none;transition:none}
+/* Três cantos grandes e o de baixo à esquerda reto (0), igual ao `50% 50% 50% 0` do ponto do símbolo. */
+.cartao{position:relative;padding:40px 32px 32px;border-radius:28px 28px 28px 0;background:var(--sb-branco)}
+/* O véu: o cinza do ponto por cima do cartão enquanto ele abre e fecha (anima só a opacidade). */
+.veu{position:absolute;z-index:2;inset:0;border-radius:inherit;background:var(--a-ponto);opacity:0;pointer-events:none}
+/* O nome dela, pequeno, em cima do título. */
+.nome{margin:0;color:var(--sb-tinta);font-size:var(--sb-fs-apoio);font-weight:var(--sb-peso-forte);line-height:1.2}
+.cena[data-fase='entrada'] .sombra,
+.cena[data-fase='absorvido'] .sombra,
+.cena[data-fase='fim'] .sombra,
+.cena[data-fase='fim'] .gigante,
+.app.com-fim .sombra,
+.app.com-fim .gigante{visibility:hidden}
+.tela{display:flex;flex-direction:column;gap:20px}
+.cab{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:4px;text-align:center}
+.titulo{margin:0;font-size:var(--sb-fs-destaque);font-weight:var(--sb-peso-forte);line-height:var(--sb-lh-titulo);letter-spacing:var(--sb-ls-pagina);text-wrap:balance;outline:none}
+.sub{max-width:32ch;margin:0;color:var(--sb-tinta-2);font-size:var(--sb-fs-corpo);text-wrap:pretty}
+.form{display:flex;flex-direction:column;gap:20px;margin:0}
+
+/* ---------- Campo (Campo.module.css) ---------- */
+.campo{display:grid;grid-template-columns:minmax(0, 1fr);gap:8px}
+.topo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.rotulo{color:var(--sb-tinta);font-size:var(--sb-fs-apoio);font-weight:var(--sb-peso-medio);line-height:var(--sb-lh-ui)}
+.caixa{
+  display:flex;align-items:center;min-height:var(--sb-controle-campo);padding:0 20px;
+  border:1px solid var(--sb-borda-campo);border-radius:var(--sb-r-pilula);background:var(--sb-branco);
+  transition:border-color var(--app-t-state), box-shadow var(--app-t-state);
+}
+.caixa[data-com-sufixo]{padding-right:1px}
+.caixa:hover{border-color:var(--sb-tinta-3)}
+.caixa:focus-within{border-color:var(--sb-azul);box-shadow:var(--sb-anel)}
+.campo[data-invalido] .caixa{border-color:var(--sb-erro)}
+.campo[data-invalido] .caixa:focus-within{box-shadow:0 0 0 2px var(--sb-branco), 0 0 0 4px var(--sb-erro)}
+.entrada{flex:1;min-width:0;height:calc(var(--sb-controle-campo) - 2px);padding:0;border:0;background:transparent;color:var(--sb-tinta);font-size:var(--sb-fs-campo)}
+.entrada:focus-visible{outline:none;box-shadow:none}
+.entrada::placeholder{color:var(--sb-tinta-3);opacity:1}
+.entrada:-webkit-autofill{box-shadow:0 0 0 100px var(--sb-branco) inset;-webkit-text-fill-color:var(--sb-tinta)}
+.erro{
+  display:flex;align-items:flex-start;gap:8px;margin:0;color:var(--sb-erro);
+  font-size:var(--sb-fs-apoio);font-weight:var(--sb-peso-medio);line-height:var(--sb-lh-ui);
+  animation:erro-entra 0.24s var(--via-ease-out);
+}
+.erro svg{flex:none;margin-top:2px}
+.ic-erro{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Mostrar / Ocultar, em texto. */
+.olhar{
+  flex:none;min-height:44px;margin-right:1px;padding:0 14px;border:0;border-radius:var(--sb-r-pilula);
+  background:transparent;color:var(--sb-tinta-2);font-size:var(--sb-fs-apoio);font-weight:var(--sb-peso-medio);cursor:pointer;
+  transition:background-color var(--app-t-state), color var(--app-t-state);
+}
+.olhar:hover{background:var(--sb-canvas);color:var(--sb-tinta)}
+.olhar:focus-visible{outline:none;box-shadow:var(--sb-anel)}
+/* A medida da senha, na linha do rótulo. */
+.medida{display:inline-flex;align-items:center;gap:6px;color:var(--sb-tinta-3);font-size:var(--sb-fs-meta);font-weight:var(--sb-peso-medio);transition:color 0.3s}
+.medida[data-ok]{color:var(--sb-sucesso)}
+.medida-ponto{width:8px;height:8px;border-radius:50%;background:var(--sb-linha-forte);transition:background-color 0.3s, transform 0.45s var(--via-ease-spring)}
+.medida[data-ok] .medida-ponto{background:var(--sb-sucesso);transform:scale(1.15)}
+
+/* ---------- Botão principal (Botao.module.css, grande e largo) ---------- */
+.botao{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:var(--sb-controle-principal);padding:8px 24px;border:1px solid transparent;border-radius:var(--sb-r-pilula);
+  background:var(--sb-navy);color:var(--sb-tinta-inversa);font-size:var(--sb-fs-corpo);font-weight:var(--sb-peso-forte);
+  line-height:var(--sb-lh-ui);box-shadow:var(--sb-sombra-acao);cursor:pointer;
+  transition:background-color var(--app-t-state), color var(--app-t-state);
+}
+.botao:hover:not(:disabled),.botao:active:not(:disabled){background:var(--sb-navy-2)}
+.botao:focus-visible{outline:none;box-shadow:var(--sb-anel), var(--sb-sombra-acao)}
+.botao:disabled:not([aria-busy]){border-color:transparent;background:var(--sb-canvas);box-shadow:none;color:var(--sb-tinta-3);cursor:not-allowed}
+.botao[aria-busy]{cursor:progress}
+.giro{
+  display:none;flex:none;width:18px;height:18px;border:2px solid rgb(255 255 255 / 0.3);
+  border-top-color:var(--sb-branco);border-radius:50%;animation:gira 0.8s linear infinite;
+}
+.botao[aria-busy] .giro{display:inline-block}
+.rodape{margin:-4px 0 0;color:var(--sb-tinta-2);font-size:var(--sb-fs-apoio);line-height:var(--sb-lh-ui);text-align:center}
+.link{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;color:var(--sb-azul-texto);font-weight:var(--sb-peso-medio);text-decoration:none}
+.link:hover{text-decoration:underline;text-underline-offset:0.25em}
+.link:focus-visible{outline:none;box-shadow:var(--sb-anel)}
+
+/* ---------- O fim da passagem: o `carregando` de 96 px no centro da tela ---------- */
+.fim{position:fixed;z-index:5;inset:0;outline:none;pointer-events:none}
+.nina96{
+  position:absolute;left:50%;top:50%;display:grid;place-items:center;width:96px;height:96px;margin:-48px 0 0 -48px;
+  border-radius:50%;background:var(--sb-navy);box-shadow:0 22px 36px -22px rgb(14 21 49 / 0.6);
+  animation:sombra-entra 0.5s var(--via-ease-out) backwards;
+}
+.ponto96{width:46%;height:46%;border-radius:50% 50% 50% 0;background:var(--sb-azul);animation:carrega 1.15s var(--via-ease) infinite}
+/* "Preparando o seu espaço": 20 px abaixo do disco, como no VooNina. */
+.legenda{
+  position:absolute;left:50%;top:calc(50% + 68px);display:flex;flex-direction:column;align-items:center;gap:4px;
+  width:min(24rem, calc(100vw - 32px));margin:0;text-align:center;transform:translateX(-50%);
+  animation:legenda-entra 0.45s var(--via-ease-out) 0.12s backwards;
+}
+.legenda b{color:var(--sb-tinta);font-size:1.0625rem;font-weight:var(--sb-peso-forte);line-height:1.3}
+.legenda span{color:var(--sb-tinta-2);font-size:var(--sb-fs-apoio);line-height:1.45}
+
+/* ---------- Celular ---------- */
+@media (max-width: 599px){
+  .cartao{padding:28px 20px 24px}
+}
+
+/* ---------- Keyframes (os do símbolo e os da proposta) ---------- */
+@keyframes carrega{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(0.86)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes sombra-entra{from{box-shadow:0 22px 36px -22px transparent}}
+@keyframes legenda-entra{from{opacity:0;transform:translate(-50%, 6px)}}
+@keyframes erro-entra{from{opacity:0;transform:translateY(-4px)}}
+
+/* ---------- Aba escondida: os laços param ---------- */
+.app.pausado .ponto96,.app.pausado .giro{animation-play-state:paused}
+
+/* ---------- Movimento reduzido: tudo parado ou instantâneo ---------- */
+@media (prefers-reduced-motion: reduce){
+  .ponto96,.giro,.nina96,.legenda,.erro{animation:none !important}
+  .ponto96{transform:rotate(90deg) scale(0.86);opacity:0.7}
+  .sombra,.caixa,.olhar,.medida,.medida-ponto,.botao{transition:none !important}
+}
+.app.reduzido .ponto96,.app.reduzido .giro,
+.app.reduzido .nina96,.app.reduzido .legenda,.app.reduzido .erro{animation:none !important}
+.app.reduzido .ponto96{transform:rotate(90deg) scale(0.86);opacity:0.7}
+.app.reduzido .sombra,.app.reduzido .caixa,.app.reduzido .olhar,.app.reduzido .medida,
+.app.reduzido .medida-ponto,.app.reduzido .botao{transition:none !important}
+</style>
+</helmet>
+<div class="app {{ raizClasse }}" onPointerMove="{{ moverCursor }}" onMouseLeave="{{ sairDaJanela }}">
+  <main id="cena" class="cena">
+    <p id="anuncio" class="sr" role="status" aria-live="polite">{{ anuncio }}</p>
+
+    <div id="palco" class="palco">
+      <!-- A Nina, dormindo, do tamanho da tela. Decoração: o leitor de tela não a vê. -->
+      <div id="gigante" class="gigante" aria-hidden="true">
+        <div id="disco-pos" class="disco-pos">
+          <div id="disco" class="disco">
+            <div id="noite" class="noite"></div>
+            <div id="ponto" class="ponto"><span id="ponto-azul" class="ponto-azul"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sombra" class="sombra">
+        <div id="cartao" class="cartao" onFocus="{{ focoEntrou }}">
+
+          <sc-if value="{{ telaEntrar }}" hint-placeholder-val="{{ true }}">
+            <section id="sec-entrar" class="tela" aria-labelledby="t-entrar">
+              <div class="cab" data-bloco="0">
+                <p class="nome">Nina</p>
+                <h1 id="t-entrar" class="titulo" tabIndex="-1">Entre na sua conta</h1>
+                <p class="sub">Use o e-mail e a senha que você cadastrou.</p>
+              </div>
+              <form id="tela-entrar" class="form" noValidate="" onSubmit="{{ submeterEntrar }}">
+                <div class="campo" data-bloco="1" data-invalido="{{ eEmailInvalido }}">
+                  <div class="topo">
+                    <label class="rotulo" for="e-email">E-mail de trabalho</label>
+                  </div>
+                  <div class="caixa">
+                    <input id="e-email" class="entrada" type="email" inputMode="email" autoComplete="email" placeholder="voce@empresa.com.br" spellCheck="false" autoCapitalize="off" value="{{ eEmail }}" onChange="{{ digitarEEmail }}" onKeyDown="{{ teclaEntrar }}" onBlur="{{ sairEEmail }}" aria-invalid="{{ eEmailAriaInvalido }}" aria-describedby="{{ eEmailDescrito }}" />
+                  </div>
+                  <sc-if value="{{ eEmailTemErro }}" hint-placeholder-val="{{ false }}">
+                    <p id="e-email-erro" class="erro"><svg class="ic-erro" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"></path></svg><span>{{ erroEmail }}</span></p>
+                  </sc-if>
+                </div>
+                <div class="campo" data-bloco="1" data-invalido="{{ eSenhaInvalido }}">
+                  <div class="topo">
+                    <label class="rotulo" for="e-senha">Senha</label>
+                  </div>
+                  <div class="caixa" data-com-sufixo="">
+                    <input id="e-senha" class="entrada" type="{{ eSenhaTipo }}" autoComplete="current-password" placeholder="Sua senha" value="{{ eSenha }}" onChange="{{ digitarESenha }}" onKeyDown="{{ teclaEntrar }}" aria-invalid="{{ eSenhaAriaInvalido }}" aria-describedby="{{ eSenhaDescrito }}" />
+                    <button type="button" class="olhar" aria-controls="e-senha" aria-pressed="{{ eOlharPressionado }}" aria-label="{{ eOlharRotulo }}" onClick="{{ alternarEOlhar }}">{{ eOlharTexto }}</button>
+                  </div>
+                  <sc-if value="{{ eSenhaTemErro }}" hint-placeholder-val="{{ false }}">
+                    <p id="e-senha-erro" class="erro"><svg class="ic-erro" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"></path></svg><span>{{ eSenhaErro }}</span></p>
+                  </sc-if>
+                </div>
+                <button id="e-enviar" class="botao" type="button" onClick="{{ submeterEntrar }}" data-bloco="2" disabled="{{ eBotaoDesligado }}" aria-busy="{{ eBotaoOcupado }}">
+                  <span class="giro" aria-hidden="true"></span>
+                  <span class="rotulo-botao">{{ eBotaoRotulo }}</span>
+                </button>
+              </form>
+              <p class="rodape" data-bloco="3">Ainda não tem conta? <a id="ir-criar" class="link" href="#tela-criar" onClick="{{ irCriar }}">Criar conta</a></p>
+            </section>
+          </sc-if>
+
+          <sc-if value="{{ telaCriar }}" hint-placeholder-val="{{ false }}">
+            <section id="sec-criar" class="tela" aria-labelledby="t-criar">
+              <div class="cab" data-bloco="0">
+                <p class="nome">Nina</p>
+                <h1 id="t-criar" class="titulo" tabIndex="-1">Crie sua conta</h1>
+                <p class="sub">Depois você conecta o WhatsApp e acorda a Nina, a vendedora que vai atender os seus leads.</p>
+              </div>
+              <form id="tela-criar" class="form" noValidate="" onSubmit="{{ submeterCriar }}">
+                <div class="campo" data-bloco="1">
+                  <div class="topo">
+                    <label class="rotulo" for="c-nome">Seu nome</label>
+                  </div>
+                  <div class="caixa">
+                    <input id="c-nome" class="entrada" type="text" autoComplete="name" placeholder="Como você quer ser chamado" value="{{ cNome }}" onChange="{{ digitarCNome }}" onKeyDown="{{ teclaCriar }}" />
+                  </div>
+                </div>
+                <div class="campo" data-bloco="1" data-invalido="{{ cEmailInvalido }}">
+                  <div class="topo">
+                    <label class="rotulo" for="c-email">E-mail de trabalho</label>
+                  </div>
+                  <div class="caixa">
+                    <input id="c-email" class="entrada" type="email" inputMode="email" autoComplete="email" placeholder="voce@empresa.com.br" spellCheck="false" autoCapitalize="off" value="{{ cEmail }}" onChange="{{ digitarCEmail }}" onKeyDown="{{ teclaCriar }}" onBlur="{{ sairCEmail }}" aria-invalid="{{ cEmailAriaInvalido }}" aria-describedby="{{ cEmailDescrito }}" />
+                  </div>
+                  <sc-if value="{{ cEmailTemErro }}" hint-placeholder-val="{{ false }}">
+                    <p id="c-email-erro" class="erro"><svg class="ic-erro" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"></path></svg><span>{{ erroEmail }}</span></p>
+                  </sc-if>
+                </div>
+                <div class="campo" data-bloco="1">
+                  <div class="topo">
+                    <label class="rotulo" for="c-senha">Senha</label>
+                    <span id="c-senha-d" class="medida" data-ok="{{ medidaOk }}">
+                      <span class="medida-ponto" aria-hidden="true"></span>
+                      <span class="medida-texto">{{ medidaTexto }}</span>
+                    </span>
+                  </div>
+                  <div class="caixa" data-com-sufixo="">
+                    <input id="c-senha" class="entrada" type="{{ cSenhaTipo }}" autoComplete="new-password" placeholder="Crie uma senha" value="{{ cSenha }}" onChange="{{ digitarCSenha }}" onKeyDown="{{ teclaCriar }}" aria-describedby="c-senha-d" />
+                    <button type="button" class="olhar" aria-controls="c-senha" aria-pressed="{{ cOlharPressionado }}" aria-label="{{ cOlharRotulo }}" onClick="{{ alternarCOlhar }}">{{ cOlharTexto }}</button>
+                  </div>
+                </div>
+                <button id="c-enviar" class="botao" type="button" onClick="{{ submeterCriar }}" data-bloco="2" disabled="{{ cBotaoDesligado }}" aria-busy="{{ cBotaoOcupado }}">
+                  <span class="giro" aria-hidden="true"></span>
+                  <span class="rotulo-botao">{{ cBotaoRotulo }}</span>
+                </button>
+              </form>
+              <p class="rodape" data-bloco="3">Já tem conta? <a id="ir-entrar" class="link" href="#tela-entrar" onClick="{{ irEntrar }}">Entrar</a></p>
+            </section>
+          </sc-if>
+
+          <div id="veu" class="veu" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- O fim da passagem: o símbolo `carregando` de 96 px no centro da tela. -->
+  <sc-if value="{{ fimVisivel }}" hint-placeholder-val="{{ false }}">
+    <div id="fim" class="fim" role="group" tabIndex="-1" aria-labelledby="{{ fimRotulos }}">
+      <span id="fim-rotulo" class="sr">Nina, carregando</span>
+      <span class="nina96" aria-hidden="true"><span class="ponto96"></span></span>
+      <sc-if value="{{ fimComLegenda }}" hint-placeholder-val="{{ true }}">
+        <p id="fim-legenda" class="legenda">
+          <b>Preparando o seu espaço</b>
+          <span id="fim-detalhe">{{ fimDetalhe }}</span>
+        </p>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900},"reduzirMovimento":false}'>
+/* ---------- Constantes ---------- */
+
+/* O cartão aberto: o mesmo raio do `.cartao` (o canto de baixo à esquerda é o reto do balão). */
+const CLIP_CHEIO = 'inset(0px 0px 0px 0px round 28px 28px 28px 0px)';
+/* A curva com que o ponto se abre no cartão. */
+const CURVA_ABRE = 'cubic-bezier(0.45, 0, 0.1, 1)';
+/* O tamanho do símbolo no primeiro quadro (o mesmo do fim da passagem). */
+const TAMANHO_INICIO = 96;
+/* O disco nunca fica menor que a diagonal do cartão mais esta folga (48 px de cada lado). */
+const FOLGA_DISCO = 96;
+const ERRO_EMAIL = 'Confira o e-mail. Falta algo como @empresa.com.br.';
+const ERRO_SENHA = 'E-mail ou senha não conferem. Confira os dois e tente de novo.';
+const SENHA_CERTA = 'teste1234';
+const SENHA_MINIMA = 8;
+const ESPERA_REDE_MS = 900;
+/* O ponto ocupa 46% do disco e fica parado em 0,88 (o meio do sono do símbolo). */
+const PONTO_FRACAO = 0.46;
+const PONTO_SONO = 0.88;
+const TAMANHO_FIM = 96;
+const CENAS = ['preenchido', 'erro', 'enviando', 'passagem'];
+/* A entrada: o ponto começa a abrir aos 1050 ms e leva 760 ms; fica escuro até 72% e branco aos 87%. */
+const ENTRADA_ABRE_MS = 1050;
+const ABRE_MS = 760;
+const ABRE_CORTE = 0.72;
+const ABRE_BRANCO = 0.87;
+
+/* ---------- Utilidades ---------- */
+
+function pegar(id) {
+  try { return typeof document !== 'undefined' ? document.getElementById(id) : null; } catch (e) { return null; }
+}
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function larguraJanela() { try { return window.innerWidth || 1; } catch (e) { return 1; } }
+function alturaJanela() { try { return window.innerHeight || 1; } catch (e) { return 1; } }
+function lerParams() {
+  try { return new URLSearchParams(window.location.search); } catch (e) { return new URLSearchParams(''); }
+}
+
+/* ---------- Regras (validacao.ts) ---------- */
+
+function emailValido(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+}
+function medidaSenha(senha) {
+  const faltam = Math.max(0, SENHA_MINIMA - senha.length);
+  if (senha.length === 0) return { texto: 'mínimo de 8 caracteres', ok: false };
+  if (faltam === 0) return { texto: 'senha ok', ok: true };
+  return { texto: faltam === 1 ? 'falta 1' : 'faltam ' + faltam, ok: false };
+}
+function curto(texto, limite) {
+  const limpo = String(texto || '').trim().replace(/\s+/g, ' ');
+  return limpo.length > limite ? limpo.slice(0, limite - 1).trimEnd() + '…' : limpo;
+}
+function detalheContaCriada(nome) {
+  const primeiro = String(nome || '').trim().split(/\s+/)[0] || 'você';
+  return 'Conta de ' + curto(primeiro, 24) + ' criada';
+}
+function bloqueadaEntrar(s) {
+  return !(emailValido(s.eEmail) && s.eSenha.length > 0);
+}
+function bloqueadaCriar(s) {
+  return !(s.cNome.trim() && emailValido(s.cEmail) && s.cSenha.length >= SENHA_MINIMA);
+}
+
+/* ---------- Recortes do cartão ---------- */
+
+function insetPonto(t, r, b, l, lado) {
+  const h = lado / 2;
+  return (
+    'inset(' + Math.max(0, t).toFixed(1) + 'px ' + Math.max(0, r).toFixed(1) + 'px ' +
+    Math.max(0, b).toFixed(1) + 'px ' + Math.max(0, l).toFixed(1) + 'px round ' +
+    h.toFixed(1) + 'px ' + h.toFixed(1) + 'px ' + h.toFixed(1) + 'px 0px)'
+  );
+}
+/* Um ponto de lado `lado`, no centro do cartão (onde fica o centro do disco). */
+function clipCentro(r, lado) {
+  const t = (r.height - lado) / 2;
+  const l = (r.width - lado) / 2;
+  return insetPonto(t, l, t, l, lado);
+}
+
+/* ---------- A Nina gigante: a inclinação com o cursor e o tremor ----------
+   Sem luz e sem respiração: o disco fica parado. Só a leve inclinação com o cursor (no máximo
+   2° e 4 px, com suavização exponencial) e uma mola, o tremor (x) no erro de senha. O laço só
+   roda enquanto algo está se mexendo.
+   Escreve direto em #disco-pos (ele não tem `style` com hole no template). */
+
+function criarNina(ctx) {
+  const REPOUSO = { ox: 0, oy: 0, rx: 0, ry: 0 };
+  const EPS = { ox: 0.05, oy: 0.05, rx: 0.01, ry: 0.01 };
+  const CANAIS = ['ox', 'oy', 'rx', 'ry'];
+  const alvo = Object.assign({}, REPOUSO);
+  const atual = Object.assign({}, REPOUSO);
+  const mola = { x: 0, vx: 0 };
+  let raf = 0;
+  let ultimo = 0;
+  let calmo = false;
+
+  function pintar() {
+    const discoPos = pegar('disco-pos');
+    if (!discoPos) return;
+    const x = atual.ox + mola.x;
+    discoPos.style.transform =
+      'translate3d(' + x.toFixed(2) + 'px, ' + atual.oy.toFixed(2) + 'px, 0) ' +
+      'rotateX(' + atual.rx.toFixed(3) + 'deg) rotateY(' + atual.ry.toFixed(3) + 'deg)';
+  }
+
+  function passo(t) {
+    raf = 0;
+    let dt = (t - ultimo) / 1000;
+    ultimo = t;
+    if (!(dt > 0)) dt = 1 / 60;
+    dt = Math.min(dt, 0.05);
+
+    const kr = 1 - Math.exp(-dt / (calmo ? 0.12 : 0.32));
+    let vivo = false;
+    CANAIS.forEach((c) => {
+      atual[c] += (alvo[c] - atual[c]) * kr;
+      if (Math.abs(alvo[c] - atual[c]) > EPS[c]) vivo = true;
+    });
+
+    const n = Math.ceil(dt / 0.008);
+    const h = dt / n;
+    for (let i = 0; i < n; i += 1) {
+      mola.vx += (-620 * mola.x - (calmo ? 40 : 9) * mola.vx) * h;
+      mola.x += mola.vx * h;
+    }
+
+    if (Math.abs(mola.x) > 0.02 || Math.abs(mola.vx) > 0.2) vivo = true;
+
+    if (!vivo) {
+      CANAIS.forEach((c) => {
+        atual[c] = alvo[c];
+      });
+      mola.x = mola.vx = 0;
+    }
+    pintar();
+    if (vivo && !document.hidden) raf = requestAnimationFrame(passo);
+  }
+
+  function agendar() {
+    if (raf || document.hidden || ctx.reduzido()) return;
+    ultimo = performance.now();
+    raf = requestAnimationFrame(passo);
+  }
+
+  const parada = () => calmo || ctx.reduzido();
+
+  return {
+    /* O cursor: o disco cede no máximo 4 px e inclina até 2°, e volta ao centro quando o cursor
+       para (recentrar) ou sai da janela. */
+    olhar(nx, ny) {
+      if (parada()) return;
+      alvo.ox = -nx * 4;
+      alvo.oy = -ny * 3;
+      alvo.ry = nx * 2;
+      alvo.rx = -ny * 2;
+      agendar();
+    },
+    recentrar() {
+      if (parada()) return;
+      Object.assign(alvo, REPOUSO);
+      agendar();
+    },
+    /* A senha errada: ela estremece no sono (mola de 6 px, 0,5 s). */
+    tremer() {
+      if (parada()) return;
+      mola.vx += 170;
+      agendar();
+    },
+    /* A passagem: tudo volta ao centro, rápido, para a contração sair exata. */
+    acalmar() {
+      calmo = true;
+      Object.assign(alvo, REPOUSO);
+      agendar();
+    },
+    deslocamento() {
+      return { x: atual.ox + mola.x, y: atual.oy };
+    },
+    repor() {
+      calmo = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      Object.assign(alvo, REPOUSO);
+      Object.assign(atual, REPOUSO);
+      mola.x = mola.vx = 0;
+      pintar();
+    },
+    pintar,
+    pausar() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    },
+    retomar: agendar,
+  };
+}
+
+/* ---------- O artboard ---------- */
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.params = lerParams();
+    this.forcarReduzido = this.params.get('reduzido') === '1';
+    this.temWAAPI = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
+    this.mq = null;
+    try {
+      this.mq = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    } catch (e) { this.mq = null; }
+
+    /* fase: entrada | aberto | enviando | passagem | fim (fora do estado: é lida na hora; a troca
+       de tela é instantânea). */
+    this.fase = 'aberto';
+    this.ger = 0;
+    this.timers = new Set();
+    this.anims = new Set();
+    this.D = 1;
+    this.larguraRef = 0;
+    this.alturaRef = 0;
+    this.ocioso = 0;
+    this.iniciado = false;
+    this.roAlvo = null;
+    this.ro = null;
+    this.nina = criarNina({ reduzido: () => this.reduzido(), D: () => this.D });
+
+    const tela = this.params.get('tela') === 'criar' ? 'criar' : 'entrar';
+    const cena = this.params.get('cena');
+    this.cenaInicial = CENAS.indexOf(cena) !== -1 ? cena : null;
+    this.state = Object.assign({
+      tela: tela,
+      eEmail: '', eSenha: '', cNome: '', cEmail: '', cSenha: '',
+      eVer: false, cVer: false,
+      eTocado: false, cTocado: false, eErroSenha: '',
+      ocupado: null, anuncio: '', fim: null, pausado: false, rm: 0,
+    }, this.estadoDaCena(tela, this.cenaInicial));
+
+    /* Handlers fixos (o renderVals devolve sempre as mesmas funções). */
+    this.h = {
+      moverCursor: (ev) => this.moverCursor(ev),
+      sairDaJanela: () => { clearTimeout(this.ocioso); this.nina.recentrar(); },
+      focoEntrou: (ev) => this.focoEntrou(ev),
+      submeterEntrar: (ev) => { ev.preventDefault(); this.enviarEntrar(); },
+      submeterCriar: (ev) => { ev.preventDefault(); this.enviarCriar(); },
+      /* Enter num campo envia (o quadro bloqueia o envio de formulário). */
+      teclaEntrar: (ev) => { if (ev && ev.key === 'Enter') { ev.preventDefault(); this.enviarEntrar(); } },
+      teclaCriar: (ev) => { if (ev && ev.key === 'Enter') { ev.preventDefault(); this.enviarCriar(); } },
+      irCriar: (ev) => { ev.preventDefault(); this.trocarTela('criar'); },
+      irEntrar: (ev) => { ev.preventDefault(); this.trocarTela('entrar'); },
+      digitarEEmail: (ev) => this.digitarEntrar({ eEmail: ev.target.value }),
+      digitarESenha: (ev) => this.digitarEntrar({ eSenha: ev.target.value }),
+      sairEEmail: () => this.setState({ eTocado: true }),
+      digitarCNome: (ev) => this.digitarCriar({ cNome: ev.target.value }),
+      digitarCEmail: (ev) => this.digitarCriar({ cEmail: ev.target.value }),
+      digitarCSenha: (ev) => this.digitarCriar({ cSenha: ev.target.value }),
+      sairCEmail: () => this.setState({ cTocado: true }),
+      alternarEOlhar: () => this.setState({ eVer: !this.state.eVer }),
+      alternarCOlhar: () => this.setState({ cVer: !this.state.cVer }),
+    };
+    this.aoRedimensionar = () => {
+      if (this.fase === 'aberto' || this.fase === 'enviando' || this.fase === 'fim') this.ajustarDisco();
+      else this.nina.pintar();
+    };
+    this.aoMudarVisibilidade = () => {
+      const oculto = !!document.hidden;
+      this.setState({ pausado: oculto });
+      if (oculto) this.nina.pausar();
+      else this.nina.retomar();
+    };
+    this.aoMudarPreferencia = () => this.mudouReduzido();
+  }
+
+  /* ---------- Movimento reduzido ---------- */
+
+  reduzido() {
+    return this.forcarReduzido || !!(this.props && this.props.reduzirMovimento) ||
+      !!(this.mq && this.mq.matches) || !this.temWAAPI;
+  }
+
+  mudouReduzido() {
+    this.setState({ rm: this.state.rm + 1 });
+    if (!this.reduzido()) return;
+    if (this.fase === 'fim') {
+      this.nina.repor();
+      return;
+    }
+    if (this.fase !== 'aberto' && this.fase !== 'enviando') this.assentar();
+    else this.nina.repor();
+  }
+
+  /* ---------- Ciclo de vida ---------- */
+
+  componentDidMount() {
+    try { window.addEventListener('resize', this.aoRedimensionar); } catch (e) { /* nada */ }
+    try { document.addEventListener('visibilitychange', this.aoMudarVisibilidade); } catch (e) { /* nada */ }
+    if (this.mq) {
+      try {
+        if (typeof this.mq.addEventListener === 'function') this.mq.addEventListener('change', this.aoMudarPreferencia);
+        else if (typeof this.mq.addListener === 'function') this.mq.addListener(this.aoMudarPreferencia);
+      } catch (e) { /* nada */ }
+    }
+    this.iniciar();
+  }
+
+  componentDidUpdate(anteriores) {
+    if (!this.iniciado) this.iniciar();
+    else this.observar();
+    if (anteriores && this.props && !!anteriores.reduzirMovimento !== !!this.props.reduzirMovimento) this.mudouReduzido();
+  }
+
+  componentWillUnmount() {
+    this.cancelarTudo();
+    this.nina.pausar();
+    clearTimeout(this.ocioso);
+    try { window.removeEventListener('resize', this.aoRedimensionar); } catch (e) { /* nada */ }
+    try { document.removeEventListener('visibilitychange', this.aoMudarVisibilidade); } catch (e) { /* nada */ }
+    if (this.mq) {
+      try {
+        if (typeof this.mq.removeEventListener === 'function') this.mq.removeEventListener('change', this.aoMudarPreferencia);
+        else if (typeof this.mq.removeListener === 'function') this.mq.removeListener(this.aoMudarPreferencia);
+      } catch (e) { /* nada */ }
+    }
+    try { if (this.ro) this.ro.disconnect(); } catch (e) { /* nada */ }
+    this.ro = null;
+    this.roAlvo = null;
+  }
+
+  /* O cartão mudou de altura (o erro apareceu ou saiu, a fonte carregou, a outra tela): o disco
+     acompanha na hora, sem fôlego, para o cartão nunca sair dele. */
+  observar() {
+    try {
+      if (typeof ResizeObserver !== 'function') return;
+      const c = pegar('cartao');
+      if (!c || c === this.roAlvo) return;
+      if (this.ro) this.ro.disconnect();
+      this.roAlvo = c;
+      this.ro = new ResizeObserver(() => {
+        if (this.fase === 'aberto' || this.fase === 'enviando') this.ajustarDisco(true);
+      });
+      this.ro.observe(c);
+    } catch (e) { this.ro = null; }
+  }
+
+  /* Início: a entrada animada, uma cena (para os prints) ou o modo reduzido. */
+  iniciar() {
+    if (this.iniciado || !pegar('cartao')) return;
+    this.iniciado = true;
+    this.observar();
+    this.medirD();
+    this.nina.repor();
+    const cena = this.cenaInicial;
+    if (cena) {
+      this.baseDom();
+      if (cena === 'enviando') {
+        this.fase = 'enviando';
+      } else if (cena === 'passagem') {
+        this.fase = 'fim';
+        this.marcarFase('fim');
+        this.focar('fim', 0);
+      }
+    } else if (this.reduzido()) {
+      this.baseDom();
+    } else {
+      this.entrada();
+    }
+  }
+
+  /* Os valores de cada cena dos prints (`?cena=`), já no primeiro quadro. */
+  estadoDaCena(tela, cena) {
+    const criar = tela === 'criar';
+    const e = {};
+    if (cena === 'preenchido' || cena === 'enviando' || cena === 'passagem') {
+      if (criar) {
+        e.cNome = 'Teste';
+        e.cEmail = 'teste@empresa.com.br';
+        e.cSenha = SENHA_CERTA;
+      } else {
+        e.eEmail = 'voce@empresa.com.br';
+        e.eSenha = SENHA_CERTA;
+      }
+    }
+    if (cena === 'erro') {
+      if (criar) {
+        e.cNome = 'Teste';
+        e.cEmail = 'teste@empresa';
+        e.cSenha = 'abc';
+        e.cTocado = true;
+      } else {
+        e.eEmail = 'voce@empresa.com.br';
+        e.eSenha = 'senha-errada';
+        e.eErroSenha = ERRO_SENHA;
+      }
+    }
+    if (cena === 'enviando') {
+      e.ocupado = tela;
+      e.anuncio = criar ? 'Criando sua conta…' : 'Entrando…';
+    }
+    if (cena === 'passagem') {
+      e.anuncio = criar ? 'Conta criada. Preparando o seu espaço…' : 'Entrando…';
+      e.fim = { qual: tela, detalhe: detalheContaCriada('Teste') };
+    }
+    return e;
+  }
+
+  /* ---------- Medidas ---------- */
+
+  medirD() {
+    const d = pegar('disco');
+    this.D = (d && d.offsetWidth) || 1;
+  }
+
+  /* O lado do disco: 86% da altura (92% no celular), mas nunca menor que a diagonal do cartão
+     mais a folga, para o cartão ficar sempre inteiro dentro dele. Se precisar, o disco passa da
+     janela por cima e por baixo. No celular, a altura de referência só cresce enquanto a largura
+     não muda: o teclado aberto não encolhe o disco. */
+  dimensionar() {
+    const cena = pegar('cena');
+    const cartao = pegar('cartao');
+    if (!cena || !cartao) return;
+    const w = larguraJanela();
+    const h = alturaJanela();
+    const cel = w < 600;
+    if (w !== this.larguraRef || !cel) {
+      this.larguraRef = w;
+      this.alturaRef = h;
+    } else {
+      this.alturaRef = Math.max(this.alturaRef, h);
+    }
+    const base = cel ? Math.min(0.92 * this.alturaRef, 2 * w) : Math.min(0.86 * this.alturaRef, 960, 1.5 * w);
+    const minimo = Math.hypot(cartao.offsetWidth, cartao.offsetHeight) + FOLGA_DISCO;
+    const teto = cel ? 2 * w : 1.5 * w;
+    const d = Math.round(Math.min(Math.max(base, minimo), teto));
+    cena.style.setProperty('--d', d + 'px');
+  }
+
+  /* Remede o disco. Com `suave`, ele cresce ou diminui até o tamanho novo em 480 ms (só transform,
+     do tamanho antigo para o novo): acompanha o cartão na troca de tela e quando aparece um erro.
+     Não é respiração: só anda quando o cartão muda de tamanho. Sem `suave`, é na hora. */
+  ajustarDisco(suave) {
+    const D0 = this.D;
+    this.dimensionar();
+    this.medirD();
+    this.nina.pintar();
+    if (!suave || this.reduzido() || D0 <= 1 || Math.abs(this.D - D0) < 1) return;
+    const disco = pegar('disco');
+    if (!disco || typeof disco.animate !== 'function') return;
+    if (this.ajuste) this.ajuste.cancel();
+    this.ajuste = this.animar(disco, [
+      { transform: 'scale(' + (D0 / this.D).toFixed(5) + ')' },
+      { transform: 'scale(1)' },
+    ], { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  }
+
+  /* O ponto real, em coordenadas do cartão (para o cartão nascer exatamente dele). */
+  clipDoPonto() {
+    const p = pegar('ponto').getBoundingClientRect();
+    const c = pegar('cartao').getBoundingClientRect();
+    const lado = (p.width + p.height) / 2;
+    const cx = p.left + p.width / 2 - c.left;
+    const cy = p.top + p.height / 2 - c.top;
+    return insetPonto(cy - lado / 2, c.width - cx - lado / 2, c.height - cy - lado / 2, cx - lado / 2, lado);
+  }
+
+  /* ---------- Tempos e animações canceláveis ---------- */
+
+  depois(fn, ms) {
+    const g = this.ger;
+    const t = setTimeout(() => {
+      this.timers.delete(t);
+      if (g === this.ger) fn();
+    }, ms);
+    this.timers.add(t);
+  }
+
+  animar(alvo, quadros, opcoes) {
+    const a = alvo.animate(quadros, opcoes);
+    this.anims.add(a);
+    const fica = opcoes.fill === 'forwards' || opcoes.fill === 'both';
+    a.addEventListener('cancel', () => this.anims.delete(a));
+    if (!fica) a.addEventListener('finish', () => this.anims.delete(a));
+    return a;
+  }
+
+  aoTerminar(a, fn) {
+    const g = this.ger;
+    a.addEventListener('finish', () => {
+      if (g === this.ger) fn();
+    });
+  }
+
+  cancelarTudo() {
+    this.ger += 1;
+    this.timers.forEach(clearTimeout);
+    this.timers.clear();
+    Array.from(this.anims).forEach((a) => a.cancel());
+    this.anims.clear();
+  }
+
+  focar(id, ms) {
+    const ir = () => {
+      const el = pegar(id);
+      if (el && typeof el.focus === 'function') el.focus({ preventScroll: true });
+    };
+    if (ms > 0) this.depois(ir, ms);
+    else ir();
+  }
+
+  /* A fase visível do palco (quando o cartão e o disco aparecem). Vai direto no #cena, no mesmo
+     instante das animações, para não sobrar um quadro com o cartão ou o ponto fora de hora. */
+  marcarFase(f) {
+    const c = pegar('cena');
+    if (c) c.setAttribute('data-fase', f);
+  }
+
+  secaoAtual() {
+    return pegar(this.state.tela === 'criar' ? 'sec-criar' : 'sec-entrar');
+  }
+
+  focarTitulo() {
+    this.focar(this.state.tela === 'criar' ? 't-criar' : 't-entrar', 0);
+  }
+
+  /* ---------- O estado assentado: disco inteiro, cartão aberto, nada animando ---------- */
+
+  baseDom() {
+    this.marcarFase('aberto');
+    const sombra = pegar('sombra');
+    if (sombra) sombra.removeAttribute('data-plano');
+    const ponto = pegar('ponto');
+    if (ponto) ponto.removeAttribute('style');
+    this.dimensionar();
+    this.medirD();
+    this.nina.repor();
+  }
+
+  restaurarBase() {
+    this.fase = 'aberto';
+    this.setState({ fim: null, ocupado: null, anuncio: '' });
+    this.baseDom();
+  }
+
+  assentar() {
+    this.cancelarTudo();
+    this.restaurarBase();
+  }
+
+  /* ---------- Conteúdo do cartão: entra e sai ---------- */
+
+  entrarConteudo(atraso) {
+    const sec = this.secaoAtual();
+    if (!sec) return;
+    sec.querySelectorAll('[data-bloco]').forEach((b) => {
+      const ordem = Number(b.getAttribute('data-bloco')) || 0;
+      this.animar(b, [
+        { opacity: 0, transform: 'translateY(10px)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 380, delay: atraso + ordem * 70, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
+    });
+  }
+
+  sairConteudo(duracao) {
+    const sec = this.secaoAtual();
+    return this.animar(sec, [{ opacity: 1 }, { opacity: 0 }], {
+      duration: duracao,
+      easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+      fill: 'forwards',
+    });
+  }
+
+  /* ---------- 1º momento: a entrada (0 a 2,2 s) ----------
+     0          o símbolo dela, 96 px (o mesmo tamanho em que a passagem termina), já inteiro e com o
+                ponto escuro, dormindo no centro;
+     220–1250   ela inspira e cresce até virar o cenário;
+     1050–1810  o ponto de fala (escuro) incha até a forma do cartão; aos 1600 ms ele fica branco
+                num corte curto (115 ms), junto com a sombra e o conteúdo;
+     1600–2190  o conteúdo do cartão entra em quatro blocos.
+     Depois disso o disco fica parado: sem respiração e sem luz. */
+
+  entrada() {
+    this.fase = 'entrada';
+    this.marcarFase('entrada');
+    this.dimensionar();
+    this.medirD();
+    const s0 = TAMANHO_INICIO / this.D;
+    pegar('ponto').style.opacity = '1';
+    this.animar(pegar('disco'), [
+      { transform: 'scale(' + s0.toFixed(5) + ')', easing: 'linear' },
+      { transform: 'scale(' + s0.toFixed(5) + ')', offset: 0.176, easing: 'cubic-bezier(0.6, 0, 0.12, 1)' },
+      { transform: 'scale(1)' },
+    ], { duration: 1250, fill: 'backwards' });
+    const corte = ENTRADA_ABRE_MS + Math.round(ABRE_MS * ABRE_CORTE);
+    this.entrarConteudo(corte);
+    this.depois(() => this.abrirCartao(), ENTRADA_ABRE_MS);
+    this.depois(() => {
+      this.fase = 'aberto';
+      this.marcarFase('aberto');
+      this.ajustarDisco();
+    }, corte + 3 * 70 + 380 + 10);
+  }
+
+  /* O véu do cartão: escuro (o ponto) até `de`, branco a partir de `ate` (frações da duração). */
+  veuAbre(duracao, de, ate) {
+    return this.animar(pegar('veu'), [
+      { opacity: 1 },
+      { opacity: 1, offset: de },
+      { opacity: 0, offset: ate },
+      { opacity: 0 },
+    ], { duration: duracao, easing: 'linear' });
+  }
+
+  veuFecha(duracao, de, ate) {
+    return this.animar(pegar('veu'), [
+      { opacity: 0 },
+      { opacity: 0, offset: de },
+      { opacity: 1, offset: ate },
+      { opacity: 1 },
+    ], { duration: duracao, easing: 'linear', fill: 'forwards' });
+  }
+
+  /* O ponto de fala vira o cartão: a forma do ponto (medida ao vivo) abre até o cartão inteiro.
+     Ele continua escuro quase até o fim, para o olho acompanhar o ponto virando o cartão, e só
+     então fica branco, ao mesmo tempo que a sombra volta e o conteúdo entra. */
+  abrirCartao() {
+    const inicio = this.clipDoPonto();
+    pegar('ponto').style.opacity = '0';
+    this.marcarFase('abrindo');
+    const sombra = pegar('sombra');
+    sombra.setAttribute('data-plano', '');
+    this.animar(pegar('cartao'), [{ clipPath: inicio }, { clipPath: CLIP_CHEIO }], { duration: ABRE_MS, easing: CURVA_ABRE });
+    this.veuAbre(ABRE_MS, ABRE_CORTE, ABRE_BRANCO);
+    this.depois(() => sombra.removeAttribute('data-plano'), Math.round(ABRE_MS * ABRE_CORTE));
+  }
+
+  /* ---------- Troca entre Entrar e Criar conta: sem movimento ----------
+     A outra tela aparece na hora: o cartão não fecha no ponto, não há véu, o conteúdo não entra
+     em blocos. Se a outra tela tem outra altura, o disco cresce ou diminui até o tamanho novo
+     (480 ms), no retorno do setState, com a tela nova já montada. O foco vai para o título novo. */
+
+  trocarTela(nova) {
+    if (nova === this.state.tela) return;
+    if (this.fase === 'entrada') this.assentar();
+    if (this.fase !== 'aberto') return;
+    const g = this.ger;
+    this.setState({ tela: nova }, () => {
+      if (g !== this.ger) return;
+      this.ajustarDisco(true);
+      this.focarTitulo();
+    });
+  }
+
+  /* ---------- Campos ---------- */
+
+  digitarEntrar(muda) {
+    /* Digitar apaga o erro da senha (o erro do e-mail é recalculado no renderVals). */
+    this.setState(Object.assign({ eErroSenha: '' }, muda));
+  }
+
+  digitarCriar(muda) {
+    this.setState(muda);
+  }
+
+  /* Quem chega pelo teclado durante a entrada não espera: a tela assenta na hora. */
+  focoEntrou() {
+    if (this.fase === 'entrada') this.assentar();
+  }
+
+  /* O cursor inclina o disco de leve; parado 1,2 s (o normal enquanto a pessoa digita), ele volta
+     ao centro. */
+  moverCursor(ev) {
+    if (ev.pointerType && ev.pointerType !== 'mouse' && ev.pointerType !== 'pen') return;
+    const w = larguraJanela() / 2 || 1;
+    const h = alturaJanela() / 2 || 1;
+    this.nina.olhar(clamp((ev.clientX - w) / w, -1, 1), clamp((ev.clientY - h) / h, -1, 1));
+    clearTimeout(this.ocioso);
+    this.ocioso = setTimeout(() => this.nina.recentrar(), 1200);
+  }
+
+  /* ---------- Envio ---------- */
+
+  enviarEntrar() {
+    if (this.fase === 'entrada') this.assentar();
+    if (this.fase !== 'aberto' || bloqueadaEntrar(this.state)) return;
+    this.fase = 'enviando';
+    this.setState({ eErroSenha: '', ocupado: 'entrar', anuncio: 'Entrando…' });
+    this.depois(() => {
+      if (this.state.eSenha === SENHA_CERTA) {
+        this.passagem('entrar');
+        return;
+      }
+      this.fase = 'aberto';
+      this.setState({ ocupado: null, anuncio: '', eErroSenha: ERRO_SENHA });
+      this.nina.tremer();
+      this.focar('e-senha', 60);
+    }, ESPERA_REDE_MS);
+  }
+
+  enviarCriar() {
+    if (this.fase === 'entrada') this.assentar();
+    if (this.fase !== 'aberto' || bloqueadaCriar(this.state)) return;
+    this.fase = 'enviando';
+    this.setState({ ocupado: 'criar', anuncio: 'Criando sua conta…' });
+    this.depois(() => this.passagem('criar'), ESPERA_REDE_MS);
+  }
+
+  /* ---------- 2º momento: a passagem (1,4 s depois da resposta) ----------
+     0–520 ms     o conteúdo sai e o cartão se fecha de volta no ponto de fala (cinza);
+     520–1380     o disco absorve o ponto e se contrai até 96 px no centro da tela; só nos
+                  últimos 18% ele ganha o navy e o ponto o azul do `carregando`;
+     1380         o `carregando` de 96 px assume, com a legenda (só no Criar conta). */
+
+  passagem(qual) {
+    this.fase = 'passagem';
+    const nome = this.state.cNome;
+    if (qual === 'criar') this.setState({ anuncio: 'Conta criada. Preparando o seu espaço…' });
+    const ativo = document.activeElement;
+    if (ativo && ativo !== document.body && typeof ativo.blur === 'function') ativo.blur();
+    if (this.reduzido()) {
+      this.mostrarFim(qual, nome);
+      return;
+    }
+    this.nina.acalmar();
+    this.medirD();
+    const ponto = pegar('ponto');
+    const cartao = pegar('cartao');
+    const lado = this.D * PONTO_FRACAO * PONTO_SONO;
+    const r = cartao.getBoundingClientRect();
+    pegar('sombra').setAttribute('data-plano', '');
+    this.sairConteudo(180);
+    const fecha = this.animar(cartao, [
+      { clipPath: CLIP_CHEIO },
+      { clipPath: clipCentro(r, lado) },
+    ], { duration: 520, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+    const escurece = this.veuFecha(520, 0.35, 0.7);
+
+    this.aoTerminar(fecha, () => {
+      ponto.style.opacity = '1';
+      this.marcarFase('absorvido');
+      fecha.cancel();
+      escurece.cancel();
+      const c = cartao.getBoundingClientRect();
+      const off = this.nina.deslocamento();
+      const dx = larguraJanela() / 2 - (c.left + c.width / 2) - off.x;
+      const dy = alturaJanela() / 2 - (c.top + c.height / 2) - off.y;
+      const sf = TAMANHO_FIM / this.D;
+      const duracao = 860;
+      const curva = 'cubic-bezier(0.7, 0, 0.2, 1)';
+      /* Só transform e opacidade: o navy e o azul são camadas por cima do cinza que acendem nos
+         últimos 18% (a contração em si não redesenha nada). */
+      this.animar(pegar('disco'), [
+        { transform: 'translate(0px, 0px) scale(1)' },
+        { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + sf.toFixed(5) + ')' },
+      ], { duration: duracao, easing: curva, fill: 'forwards' });
+      this.animar(ponto, [
+        { transform: 'scale(' + PONTO_SONO + ')' },
+        { transform: 'scale(1)' },
+      ], { duration: duracao, easing: curva, fill: 'forwards' });
+      const acende = [{ opacity: 0 }, { opacity: 0, offset: 0.82 }, { opacity: 1 }];
+      this.animar(pegar('noite'), acende, { duration: duracao, easing: curva, fill: 'forwards' });
+      this.animar(pegar('ponto-azul'), acende, { duration: duracao, easing: curva, fill: 'forwards' });
+      this.depois(() => this.mostrarFim(qual, nome), duracao);
+    });
+  }
+
+  /* O grupo que recebe o foco tem nome: "Nina, carregando" e, no Criar conta, a legenda. */
+  mostrarFim(qual, nome) {
+    this.fase = 'fim';
+    const g = this.ger;
+    this.setState({ fim: { qual: qual, detalhe: detalheContaCriada(nome) } }, () => {
+      if (g !== this.ger) return;
+      this.marcarFase('fim');
+      this.focar('fim', 0);
+    });
+  }
+
+  /* ---------- Valores do template ---------- */
+
+  renderVals() {
+    const s = this.state;
+    const criar = s.tela === 'criar';
+    const eFormato = s.eEmail.trim().length > 0 && !emailValido(s.eEmail) && (s.eTocado || s.eSenha.length > 0);
+    const cFormato = s.cEmail.trim().length > 0 && !emailValido(s.cEmail) && (s.cTocado || s.cSenha.length > 0);
+    const eSenhaErro = s.eErroSenha;
+    const m = medidaSenha(s.cSenha);
+    const classes = [];
+    if (this.reduzido()) classes.push('reduzido');
+    if (s.pausado) classes.push('pausado');
+    if (s.fim) classes.push('com-fim');
+    const legenda = !!(s.fim && s.fim.qual === 'criar');
+    return {
+      raizClasse: classes.join(' '),
+      moverCursor: this.h.moverCursor,
+      sairDaJanela: this.h.sairDaJanela,
+      anuncio: s.anuncio,
+      focoEntrou: this.h.focoEntrou,
+
+      telaEntrar: !criar,
+      telaCriar: criar,
+      erroEmail: ERRO_EMAIL,
+
+      /* Entrar */
+      submeterEntrar: this.h.submeterEntrar,
+      teclaEntrar: this.h.teclaEntrar,
+      eEmail: s.eEmail,
+      digitarEEmail: this.h.digitarEEmail,
+      sairEEmail: this.h.sairEEmail,
+      eEmailTemErro: eFormato,
+      eEmailInvalido: eFormato ? '' : undefined,
+      eEmailAriaInvalido: eFormato ? 'true' : undefined,
+      eEmailDescrito: eFormato ? 'e-email-erro' : undefined,
+      eSenha: s.eSenha,
+      digitarESenha: this.h.digitarESenha,
+      eSenhaTipo: s.eVer ? 'text' : 'password',
+      eSenhaTemErro: !!eSenhaErro,
+      eSenhaErro: eSenhaErro,
+      eSenhaInvalido: eSenhaErro ? '' : undefined,
+      eSenhaAriaInvalido: eSenhaErro ? 'true' : undefined,
+      eSenhaDescrito: eSenhaErro ? 'e-senha-erro' : undefined,
+      eOlharTexto: s.eVer ? 'Ocultar' : 'Mostrar',
+      eOlharRotulo: s.eVer ? 'Ocultar senha' : 'Mostrar senha',
+      eOlharPressionado: s.eVer ? 'true' : 'false',
+      alternarEOlhar: this.h.alternarEOlhar,
+      eBotaoDesligado: s.ocupado === 'entrar' ? false : bloqueadaEntrar(s),
+      eBotaoOcupado: s.ocupado === 'entrar' ? 'true' : undefined,
+      eBotaoRotulo: s.ocupado === 'entrar' ? 'Entrando' : 'Entrar',
+      irCriar: this.h.irCriar,
+
+      /* Criar conta */
+      submeterCriar: this.h.submeterCriar,
+      teclaCriar: this.h.teclaCriar,
+      cNome: s.cNome,
+      digitarCNome: this.h.digitarCNome,
+      cEmail: s.cEmail,
+      digitarCEmail: this.h.digitarCEmail,
+      sairCEmail: this.h.sairCEmail,
+      cEmailTemErro: cFormato,
+      cEmailInvalido: cFormato ? '' : undefined,
+      cEmailAriaInvalido: cFormato ? 'true' : undefined,
+      cEmailDescrito: cFormato ? 'c-email-erro' : undefined,
+      cSenha: s.cSenha,
+      digitarCSenha: this.h.digitarCSenha,
+      cSenhaTipo: s.cVer ? 'text' : 'password',
+      medidaOk: m.ok ? '' : undefined,
+      medidaTexto: m.texto,
+      cOlharTexto: s.cVer ? 'Ocultar' : 'Mostrar',
+      cOlharRotulo: s.cVer ? 'Ocultar senha' : 'Mostrar senha',
+      cOlharPressionado: s.cVer ? 'true' : 'false',
+      alternarCOlhar: this.h.alternarCOlhar,
+      cBotaoDesligado: s.ocupado === 'criar' ? false : bloqueadaCriar(s),
+      cBotaoOcupado: s.ocupado === 'criar' ? 'true' : undefined,
+      cBotaoRotulo: s.ocupado === 'criar' ? 'Criando sua conta' : 'Criar conta',
+      irEntrar: this.h.irEntrar,
+
+      /* O fim da passagem */
+      fimVisivel: !!s.fim,
+      fimComLegenda: legenda,
+      fimRotulos: legenda ? 'fim-rotulo fim-legenda' : 'fim-rotulo',
+      fimDetalhe: s.fim ? s.fim.detalhe : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

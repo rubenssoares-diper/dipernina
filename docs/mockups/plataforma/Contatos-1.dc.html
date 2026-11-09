@@ -1,0 +1,2440 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nina contatos P1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f5f7fa}
+/* =========================================================
+   Contatos P1 · "o perfil como uma história".
+   Casca da plataforma copiada do código (Plataforma.module.css) e do F-Final.
+   Identidade Subido (tokens --sb-*), marca visível: Nina.
+   ========================================================= */
+.app{
+  --sb-azul:#0b91f8; --sb-azul-texto:#0668b8; --sb-azul-claro:#e2f2fe; --sb-azul-nevoa:#f1f8ff;
+  --sb-navy:#0e1531; --sb-navy-2:#1c2750; --sb-palco:#0a1128;
+  --sb-tinta:#0e1531; --sb-tinta-2:#5a6478; --sb-tinta-3:#687186;
+  --sb-canvas:#f5f7fa; --sb-linha:#e7eaf0; --sb-linha-forte:#d6dbe5; --sb-borda-campo:#8a93a6;
+  --sb-rosa:#fce4ef; --sb-menta:#dff5ea; --sb-areia:#fff2d9;
+  --sb-sucesso:#17845a; --sb-atencao:#8a5a00; --sb-erro:#b42318; --sb-erro-claro:#fef0ee;
+  --sb-esqueleto:#eceff4; --sb-esqueleto-brilho:#f7f9fc;
+  --sb-fonte:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sb-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sh-card:0 1px 2px color-mix(in srgb, #0e1531 4%, transparent),0 10px 28px -22px color-mix(in srgb, #0e1531 22%, transparent);
+  --sh-flut:0 2px 6px color-mix(in srgb, #0e1531 6%, transparent),0 18px 40px -16px color-mix(in srgb, #0e1531 30%, transparent);
+  --sh-acao:0 12px 26px -16px color-mix(in srgb, #0e1531 80%, transparent);
+  --anel:0 0 0 2px #fff,0 0 0 4px #0b91f8;
+  --e-snap:cubic-bezier(.2,.7,.2,1); --e-out:cubic-bezier(0.16,1,0.3,1); --e-mola:cubic-bezier(.34,1.56,.64,1);
+  --e-via:cubic-bezier(0.32,0.08,0.24,1); --e-trav:cubic-bezier(0.65,0,0.35,1);
+  --t-state:140ms var(--e-snap); --t-touch:200ms var(--e-snap);
+  min-height:100vh;display:flex;flex-direction:column;
+  background:var(--sb-canvas);color:var(--sb-tinta);
+  font-family:var(--sb-fonte);font-size:.9375rem;line-height:1.6;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;
+}
+:where(.app) *,:where(.app) *::before,:where(.app) *::after{box-sizing:border-box}
+:where(.app) :where(p,h1,h2,h3,h4,ol,ul,dl,dd,figure){margin:0;padding:0}
+:where(.app) :where(ol,ul){list-style:none}
+:where(.app) button,:where(.app) input,:where(.app) select,:where(.app) textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:where(.app) :focus-visible{outline:none;box-shadow:var(--anel)}
+.mono{font-family:var(--sb-mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ic{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-p{width:1rem;height:1rem;stroke-width:2}
+.ic-pp{width:.875rem;height:.875rem;stroke-width:2}
+.ic-g{width:1.25rem;height:1.25rem}
+.h-pagina{font-size:clamp(1.75rem,1.15rem + 1.6vw,2.5rem);font-weight:600;line-height:1.15;letter-spacing:-.022em;text-wrap:balance}
+.h-destaque{font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem);font-weight:600;line-height:1.15;letter-spacing:-.022em;text-wrap:balance}
+.h-cartao{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.012em;text-wrap:balance}
+.corpo2{font-size:.9375rem;color:var(--sb-tinta-2);text-wrap:pretty}
+.apoio{font-size:.84375rem;line-height:1.45;color:var(--sb-tinta-2);text-wrap:pretty}
+.meta{font-size:.78125rem;font-weight:500;line-height:1.4;letter-spacing:.01em;color:var(--sb-tinta-3)}
+.olho{font-size:.84375rem;font-weight:500;line-height:1.4;color:var(--sb-azul-texto)}
+.estado-linha{display:inline-flex;align-items:center;gap:.5rem;font-size:.84375rem;font-weight:500;line-height:1.4;color:var(--sb-tinta-2)}
+.estado-linha.atencao{color:var(--sb-atencao)}
+.estado-linha.ok{color:var(--sb-sucesso)}
+
+/* ---------- botões: fundo escuro sempre com texto branco ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border:1px solid transparent;border-radius:999px;font-family:var(--sb-fonte);font-size:.9375rem;font-weight:600;line-height:1.4;text-align:center;white-space:nowrap;cursor:pointer;transition:background-color var(--t-state),border-color var(--t-state),color var(--t-state),transform var(--t-touch),box-shadow var(--t-state)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn-pri,.btn-pri:hover,.btn-pri:focus-visible,.btn-pri:active{color:#fff}
+.btn-pri{background:var(--sb-navy);box-shadow:var(--sh-acao)}
+.btn-pri:hover:not(:disabled){background:var(--sb-navy-2)}
+.btn-pri:focus-visible{box-shadow:var(--anel),var(--sh-acao)}
+.btn-cont{background:#fff;border-color:var(--sb-linha-forte);color:var(--sb-tinta)}
+.btn-cont:hover:not(:disabled){background:var(--sb-azul-nevoa)}
+.btn-disc{background:transparent;color:var(--sb-tinta-2)}
+.btn-disc:hover:not(:disabled){background:var(--sb-canvas);color:var(--sb-tinta)}
+.btn-perigo{background:#fff;border-color:var(--sb-erro);color:var(--sb-erro)}
+.btn-perigo:hover{background:var(--sb-erro-claro)}
+.btn-perigo-cheio,.btn-perigo-cheio:hover,.btn-perigo-cheio:focus-visible{background:var(--sb-erro);color:#fff}
+.btn-perigo-cheio:hover{background:#8f1c13}
+.btn-c{min-height:44px;padding:4px 14px;font-size:.84375rem}
+.btn:disabled{border-color:transparent;background:var(--sb-canvas);box-shadow:none;color:var(--sb-tinta-3);cursor:not-allowed}
+.btn-icone{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:var(--sb-canvas);color:var(--sb-tinta);cursor:pointer;transition:background-color var(--t-state)}
+.btn-icone:hover{background:var(--sb-azul-nevoa)}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--sb-azul-texto);font-size:.875rem;font-weight:500;text-align:left;cursor:pointer}
+.link:hover{text-decoration:underline;text-underline-offset:.25em}
+.card{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:24px;background:#fff;box-shadow:var(--sh-card)}
+.selo{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:999px;background:var(--sb-azul-claro);font-size:.78125rem;font-weight:500;line-height:1.3;color:var(--sb-tinta);white-space:nowrap}
+.selo-fato{background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha-forte);color:var(--sb-tinta-2)}
+.selo-ex{background:var(--sb-areia);color:var(--sb-tinta);font-weight:600}
+.avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--sb-azul-claro);color:var(--sb-azul-texto);font-size:.78125rem;font-weight:600;letter-spacing:.02em}
+.avatar.a28{width:28px;height:28px;font-size:.6875rem}
+.avatar.a44{width:44px;height:44px;font-size:.84375rem}
+.avatar.a72{width:72px;height:72px;font-size:1.375rem;letter-spacing:0}
+.avatar.navy{background:var(--sb-navy);color:#fff}
+.avatar.menta{background:var(--sb-menta);color:var(--sb-tinta)}
+.avatar.cinza{background:var(--sb-canvas);color:var(--sb-tinta-2);box-shadow:inset 0 0 0 1px var(--sb-linha-forte)}
+
+/* ---------- o símbolo da Nina (arte do F e do NinaSimbolo) ---------- */
+.nina-svg{display:block;flex:none}
+.nina{position:relative;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:var(--sb-navy);transition:border-radius .42s var(--e-trav),background-color .5s var(--e-out)}
+.nina-v{width:46%;height:46%;border-radius:50% 50% 50% 0;background:var(--sb-azul);transition:transform .42s var(--e-trav),border-radius .42s var(--e-trav)}
+.nina-f{position:absolute;inset:0;pointer-events:none}
+.nina-f i{position:absolute;top:43%;width:14%;height:14%;border-radius:50%;background:var(--sb-azul);transform:scale(0);transition:transform .32s var(--e-snap)}
+.nina-f i:first-child{left:19%}
+.nina-f i:last-child{right:19%}
+.nina.vive .nina-v{animation:respira 4.2s var(--e-via) infinite}
+.nina.fala,.gatilho:hover .nina,.gatilho:focus-visible .nina{border-radius:50% 50% 50% 14%}
+.nina.fala .nina-v,.gatilho:hover .nina-v,.gatilho:focus-visible .nina-v{transform:scale(.3333);border-radius:50%;animation:none}
+.nina.fala .nina-f i,.gatilho:hover .nina-f i,.gatilho:focus-visible .nina-f i{transform:scale(1);transition:transform .38s var(--e-mola)}
+.nina.fala .nina-f i:last-child,.gatilho:hover .nina-f i:last-child{transition-delay:.06s}
+.nina.fala.digita .nina-v{animation:pula-meio 1.1s var(--e-via) .1s infinite}
+.nina.fala.digita .nina-f i{animation:pula 1.1s var(--e-via) infinite}
+.nina.fala.digita .nina-f i:last-child{animation-delay:.22s}
+.nina--40{width:40px;height:40px}
+.nina--52{width:52px;height:52px}
+
+/* ---------- casca da plataforma (Plataforma.module.css) ---------- */
+.plat{position:relative;flex:1;display:grid;grid-template-columns:240px minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(to right, #fff 240px, var(--sb-canvas) 240px)}
+.lado{display:flex;flex-direction:column;gap:16px;min-height:0;padding:16px 12px 84px;animation:aparece .5s var(--e-out) both}
+.lado-topo{display:flex;flex:none;align-items:center;gap:10px;height:40px;padding-left:12px}
+.lado-nome{font-size:1.0625rem;font-weight:600;letter-spacing:-.012em}
+.lado-nav{display:flex;flex-direction:column;gap:16px}
+.lado-grupo{display:flex;flex-direction:column;gap:8px}
+.lado-titulo{display:flex;align-items:center;height:36px;padding:0 12px;color:var(--sb-tinta-3);font-size:.78125rem;font-weight:500;letter-spacing:.01em}
+.lado-lista{display:flex;flex-direction:column;gap:2px}
+.item{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 12px;border:0;border-radius:16px;background:transparent;color:var(--sb-tinta-2);font-size:.9375rem;font-weight:500;line-height:1.4;text-align:left;white-space:nowrap;cursor:pointer;transition:background-color var(--t-state),color var(--t-state);animation:item-entra .32s var(--e-out) backwards}
+.item:hover{background:var(--sb-canvas);color:var(--sb-tinta)}
+.item-icone{display:inline-grid;place-items:center}
+.item .ic{width:22px;height:22px;stroke-width:1.5;color:var(--sb-tinta-3);transition:color var(--t-state)}
+.item[aria-current="page"]{color:var(--sb-tinta);font-weight:600}
+.item[aria-current="page"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--sb-azul-claro)}
+.item[aria-current="page"] .ic{color:var(--sb-azul)}
+.lado-pe{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--sb-linha)}
+.lado-status{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--sb-tinta-2);font-size:.84375rem;font-weight:500;line-height:1.4}
+.lado-status .ic{width:16px;height:16px;color:var(--sb-sucesso)}
+.plat-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow-y:auto;scrollbar-gutter:stable}
+.plat-topo{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;min-height:76px;padding:12px 32px;background:var(--sb-canvas)}
+.plat-topo-m{display:none}
+.trilha{display:flex;align-items:center;gap:6px;min-width:0;color:var(--sb-tinta-3);font-size:.875rem;line-height:1.4;white-space:nowrap}
+.trilha .ic{width:15px;height:15px;color:var(--sb-linha-forte)}
+.trilha b{color:var(--sb-tinta);font-weight:500}
+.topo-dir{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}
+.pilula{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--sb-linha);border-radius:999px;background:#fff;color:var(--sb-tinta);font-size:.9375rem;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color var(--t-state),border-color var(--t-state)}
+.pilula:hover{background:var(--sb-azul-nevoa);border-color:var(--sb-linha-forte)}
+.pilula .ic{color:var(--sb-azul)}
+.conta-topo{display:flex;align-items:center;gap:10px}
+.conta-topo-texto{display:flex;flex-direction:column;line-height:1.3;text-align:right}
+.conta-topo-nome{font-size:.9375rem;font-weight:600}
+.sair{background:transparent;color:var(--sb-tinta-3)}
+.sair:hover{background:#fff;color:var(--sb-tinta)}
+.plat-conteudo{width:min(100%,1344px);margin:0 auto;padding:4px 32px 140px}
+
+/* ---------- o botão da Nina e o "Fale com a Nina" ---------- */
+.gatilho{position:absolute;left:16px;bottom:16px;z-index:9;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.gatilho .nina{box-shadow:var(--sh-flut)}
+.gatilho:hover .nina,.gatilho:active .nina{background:var(--sb-navy-2)}
+.gatilho:focus-visible{box-shadow:none}
+.gatilho:focus-visible .nina{box-shadow:var(--anel),var(--sh-flut)}
+.gatilho-ponto{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--sb-azul);box-shadow:0 0 0 2px #fff;animation:selo-entra .5s var(--e-mola) .5s both}
+.np{position:absolute;left:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;width:min(420px,calc(100% - 32px));height:min(640px,calc(100% - 32px));overflow:hidden;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha),var(--sh-flut)}
+.np:focus-visible{box-shadow:inset 0 0 0 1px var(--sb-linha),var(--sh-flut)}
+.np.abrindo{animation:np-abre .52s var(--e-out) both}
+.np.fechando{animation:np-fecha .36s var(--e-trav) both}
+.np-cab{display:flex;flex:none;align-items:center;gap:12px;padding:16px 16px 12px;border-bottom:1px solid var(--sb-linha)}
+.np-cab h2{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.012em}
+.np-cab p{margin-top:2px;font-size:.84375rem;line-height:1.4;color:var(--sb-tinta-2)}
+.np-cab .np-min{margin-left:auto}
+.np-rolo{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;padding:0 20px 12px}
+.np-lista{display:flex;flex-direction:column;gap:10px}
+.np-boas{display:flex;flex-direction:column;gap:8px;padding:20px 4px 12px}
+.np-boas h3{font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem);font-weight:600;line-height:1.15;letter-spacing:-.022em;text-wrap:balance}
+.np-msg{max-width:88%;padding:9px 14px;border-radius:14px;font-size:.9375rem;line-height:1.5;text-wrap:pretty;animation:msg-entra .4s var(--e-out) both}
+.np-msg.eu{align-self:flex-end;border-top-right-radius:4px;background:var(--sb-navy);color:#fff}
+.np-msg.dela{align-self:flex-start;border-top-left-radius:4px;background:var(--sb-canvas)}
+.np-autor{display:flex;align-items:center;gap:8px;font-size:.78125rem;font-weight:500;color:var(--sb-tinta-3)}
+.np-base{display:flex;flex:none;flex-direction:column;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--sb-linha)}
+.np-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:1px solid var(--sb-linha-forte);border-radius:22px;background:#fff;font-size:.84375rem;font-weight:500;line-height:1.35;text-align:left;color:var(--sb-tinta);cursor:pointer;transition:background-color var(--t-state)}
+.chip:hover{background:var(--sb-azul-nevoa)}
+.chip:disabled{color:var(--sb-tinta-3);cursor:wait;background:var(--sb-canvas)}
+.pontos{display:inline-flex;gap:4px;padding:12px 14px;border-radius:14px;background:var(--sb-canvas);align-self:flex-start}
+.pontos i{width:6px;height:6px;border-radius:50%;background:var(--sb-tinta-3);animation:ponto 1.1s var(--e-via) infinite}
+.pontos i:nth-child(2){animation-delay:.15s}.pontos i:nth-child(3){animation-delay:.3s}
+
+/* ---------- aviso flutuante e diálogo ---------- */
+.toast{position:absolute;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;max-width:min(26rem,calc(100% - 48px));padding:12px 16px;border-radius:16px;background:var(--sb-navy);color:#fff;font-size:.875rem;line-height:1.45;box-shadow:var(--sh-flut);animation:toast-entra .32s var(--e-out) both}
+.toast .ic{color:#7cc4ff}
+.veu{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb, var(--sb-navy) 48%, transparent);animation:aparece .2s var(--e-out) both}
+.dialogo{display:flex;flex-direction:column;gap:16px;width:min(460px,100%);padding:24px;border-radius:24px;background:#fff;box-shadow:var(--sh-flut);animation:dialogo-entra .42s var(--e-out) both}
+.dialogo-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.perigo-lista{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:var(--sb-erro-claro);font-size:.875rem;line-height:1.45}
+.perigo-lista li{display:flex;align-items:flex-start;gap:10px}
+.perigo-lista .ic{margin-top:2px;color:var(--sb-erro)}
+/* =========================================================
+   Contatos: cabeçalho, lista densa e perfil
+   ========================================================= */
+.ct{display:flex;flex-direction:column;gap:20px;animation:vista .45s var(--e-out) both}
+.ct-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.ct-cab-txt{display:flex;flex-direction:column;gap:6px;max-width:40rem}
+.ex-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.seg{display:inline-flex;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha)}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-size:.84375rem;font-weight:500;color:var(--sb-tinta-2);cursor:pointer;transition:background-color var(--t-state),color var(--t-state)}
+.seg button:hover{color:var(--sb-tinta)}
+.seg button[aria-pressed="true"]{background:var(--sb-navy);color:#fff}
+.hist-barra .seg button[aria-pressed="true"]{background:var(--sb-azul-claro);color:var(--sb-azul-texto);font-weight:600}
+.seg-rot{font-size:.78125rem;font-weight:500;color:var(--sb-tinta-3)}
+.troca{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 6px;border:0;border-radius:999px;background:transparent;font-size:.84375rem;font-weight:500;color:var(--sb-tinta-2);cursor:pointer}
+.troca:hover{background:#fff;color:var(--sb-tinta)}
+.troca-trilho{position:relative;width:36px;height:22px;border-radius:999px;background:var(--sb-linha-forte);transition:background-color var(--t-state)}
+.troca-trilho::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px color-mix(in srgb,#0e1531 25%,transparent);transition:transform .3s var(--e-mola)}
+.troca[aria-pressed="true"] .troca-trilho{background:var(--sb-navy)}
+.troca[aria-pressed="true"] .troca-trilho::after{transform:translateX(14px)}
+.ct-grade{display:grid;grid-template-columns:minmax(300px,336px) minmax(0,1fr);gap:24px;align-items:start}
+
+/* ---------- a lista ---------- */
+.col-lista{position:sticky;top:88px;display:flex;flex-direction:column;max-height:calc(100vh - 104px);min-height:28rem;overflow:hidden;border-radius:24px;background:#fff;box-shadow:var(--sh-card)}
+.lista-topo{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 16px 8px;border-bottom:1px solid var(--sb-linha)}
+.busca-linha{display:flex;align-items:center;gap:8px}
+.busca-linha .busca{flex:1;min-width:0}
+.filtros-bt{position:relative;display:inline-flex;flex:none;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--sb-linha-forte);border-radius:999px;background:#fff;font-size:.8125rem;font-weight:600;color:var(--sb-tinta);cursor:pointer;transition:background-color var(--t-state)}
+.filtros-bt:hover{background:var(--sb-azul-nevoa)}
+.filtros-bt.ativo{border-color:transparent;background:var(--sb-azul-claro);color:var(--sb-azul-texto)}
+.filtros-bt .n{font-family:var(--sb-mono);font-size:.75rem}
+.filtros-pop{position:absolute;left:12px;right:12px;top:68px;z-index:12;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha),var(--sh-flut);animation:menu-entra .24s var(--e-out) both}
+.filtros-pop .campo label{font-size:.78125rem;color:var(--sb-tinta-2)}
+.filtros-pop .sel select{font-size:.875rem}
+.ativos{display:flex;flex-wrap:wrap;gap:6px}
+.ativo-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px 0 12px;border:0;border-radius:999px;background:var(--sb-azul-claro);font-size:.78125rem;font-weight:500;color:var(--sb-azul-texto);cursor:pointer}
+.ativo-chip:hover{background:color-mix(in srgb,var(--sb-azul) 18%,#fff)}
+.busca{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 0 0 14px;border:1px solid var(--sb-borda-campo);border-radius:999px;background:#fff;transition:border-color var(--t-state),box-shadow var(--t-state)}
+.busca:focus-within{border-color:var(--sb-azul);box-shadow:var(--anel)}
+.busca .ic{color:var(--sb-tinta-3)}
+.busca input{flex:1;min-width:0;height:42px;padding:0;border:0;background:transparent;font-size:1rem;color:var(--sb-tinta)}
+.busca input::placeholder{color:var(--sb-tinta-3)}
+.busca input:focus-visible{box-shadow:none}
+.busca-x{display:grid;flex:none;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--sb-tinta-2);cursor:pointer}
+.busca-x:hover{background:var(--sb-canvas)}
+/* uma linha só, com rolagem visível e esmaecido na borda: o fim da faixa avisa que tem mais etapas */
+.etapas-f{display:flex;gap:6px;margin:0 -16px;padding:6px 40px 8px 16px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--sb-linha-forte) transparent;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.etapas-f::-webkit-scrollbar{height:6px}
+.etapas-f::-webkit-scrollbar-thumb{border-radius:6px;background:var(--sb-linha-forte)}
+.ef{display:inline-flex;flex:none;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid var(--sb-linha-forte);border-radius:999px;background:#fff;font-size:.8125rem;font-weight:500;color:var(--sb-tinta);white-space:nowrap;cursor:pointer;transition:background-color var(--t-state)}
+.ef:hover{background:var(--sb-azul-nevoa)}
+.ef[aria-pressed="true"]{border-color:transparent;background:var(--sb-azul-claro);color:var(--sb-azul-texto)}
+.ef .n{font-family:var(--sb-mono);font-size:.75rem;color:var(--sb-tinta-3)}
+.ef[aria-pressed="true"] .n{color:var(--sb-azul-texto)}
+.sels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sel{position:relative;display:flex;min-width:0}
+.sel select{width:100%;min-height:44px;padding:0 30px 0 12px;border:1px solid var(--sb-linha-forte);border-radius:999px;background:#fff;font-size:.8125rem;font-weight:500;color:var(--sb-tinta);appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.sel select:hover{background:var(--sb-azul-nevoa)}
+.sel select.ativo{border-color:transparent;background:var(--sb-azul-claro);color:var(--sb-azul-texto)}
+.sel .ic{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--sb-tinta-3)}
+.lista-resumo{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.lista-resumo .link{min-height:32px;font-size:.8125rem}
+.lista-rolo{flex:1;min-height:0;overflow-y:auto;padding:6px 8px 12px}
+.lista{display:flex;flex-direction:column;gap:2px}
+.lc{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:60px;padding:8px 10px;border:0;border-radius:16px;background:transparent;text-align:left;cursor:pointer;transition:background-color var(--t-state)}
+.lc:hover{background:var(--sb-canvas)}
+.lc[aria-current="true"]{background:var(--sb-azul-claro)}
+.lc-av{position:relative;grid-row:1 / span 2}
+.lc-badge{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.lc[aria-current="true"] .lc-badge{box-shadow:0 0 0 2px var(--sb-azul-claro)}
+.lc-badge.b-nina{background:var(--sb-navy)}
+.lc-badge.b-nina i{width:46%;height:46%;border-radius:50% 50% 50% 0;background:var(--sb-azul)}
+.lc-badge.b-esp{background:var(--sb-areia);color:var(--sb-atencao)}
+.lc-badge.b-hum{background:var(--sb-azul-texto);color:#fff;font-size:.6875rem;font-weight:600;letter-spacing:-.02em}
+.lc-badge.b-falha{background:var(--sb-erro-claro);color:var(--sb-erro)}
+.lc-badge .ic{width:13px;height:13px;stroke-width:2.4}
+.lc-nome{min-width:0;overflow:hidden;font-size:.9375rem;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+.lc-hora{align-self:end;font-size:.75rem;color:var(--sb-tinta-3);white-space:nowrap}
+.lc[aria-current="true"] .lc-hora{color:var(--sb-tinta-2)}
+.lc-l2{grid-column:2 / span 2;display:flex;align-items:center;gap:8px;min-width:0;font-size:.8125rem;line-height:1.4;color:var(--sb-tinta-2)}
+.lc-l2 .emp{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-l2.espera{color:var(--sb-atencao);font-weight:500}
+.lc-l2.falha{color:var(--sb-erro);font-weight:500}
+.legenda{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 18px 4px;font-size:.75rem;color:var(--sb-tinta-2)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda .lc-badge{position:static;width:16px;height:16px;box-shadow:none}
+.legenda .lc-badge .ic{width:10px;height:10px}
+.lc-novo{animation:linha-entra .36s var(--e-out) both}
+/* a etapa em 5 barrinhas: quanto do caminho até Ganho; Perdido fica cinza */
+.eg{display:inline-flex;flex:none;align-items:flex-end;gap:2px;height:12px}
+.eg i{width:3px;height:100%;border-radius:2px;background:var(--sb-linha-forte)}
+.eg i:nth-child(1){height:40%}.eg i:nth-child(2){height:55%}.eg i:nth-child(3){height:70%}.eg i:nth-child(4){height:85%}
+.eg.e0 i:nth-child(-n+1),.eg.e1 i:nth-child(-n+2),.eg.e2 i:nth-child(-n+3),.eg.e3 i:nth-child(-n+4){background:var(--sb-azul)}
+.eg.e4 i{background:var(--sb-sucesso)}
+.eg.e5 i{background:var(--sb-linha-forte)}
+.eg.e5 i:nth-child(5){position:relative;align-self:center;width:8px;height:8px;background:none}
+.eg.e5 i:nth-child(5)::before,.eg.e5 i:nth-child(5)::after{content:"";position:absolute;left:3px;top:-1px;width:2px;height:10px;border-radius:1px;background:var(--sb-tinta-2);transform:rotate(45deg)}
+.eg.e5 i:nth-child(5)::after{transform:rotate(-45deg)}
+.esq{display:flex;flex-direction:column;gap:8px;padding:10px}
+.osso{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px 12px;align-items:center;padding:8px 2px}
+.osso span{display:block;height:12px;border-radius:8px;background:var(--sb-esqueleto);position:relative;overflow:hidden}
+.osso span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--sb-esqueleto-brilho) 50%,transparent);animation:brilho 1.6s linear infinite}
+.osso .c{grid-row:1 / span 2;width:40px;height:40px;border-radius:50%}
+.osso .l2{width:62%}
+.vazio{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px;padding:32px 20px;border:2px dashed var(--sb-linha-forte);border-radius:16px;text-align:center}
+.vazio .corpo2{max-width:34ch;font-size:.875rem}
+.esboco{display:flex;flex-direction:column;gap:10px;width:min(100%,14rem);margin-bottom:6px}
+.esboco span{display:block;height:12px;border-radius:8px;background:var(--sb-esqueleto)}
+.esboco .curto{width:38%}
+
+/* ---------- o perfil ---------- */
+.col-perfil{min-width:0}
+.perfil{display:flex;flex-direction:column;gap:20px;scroll-margin-top:92px}
+.cap{scroll-margin-top:96px}
+.voltar{display:none}
+/* a capa: nome com a largura toda, estado, ações e, na base, a jornada */
+.capa{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;align-items:center;padding:24px 24px 20px;border-radius:24px;background:#fff;box-shadow:var(--sh-card);animation:sb-entrada .4s var(--e-out) both}
+.capa .avatar{grid-row:1 / span 2}
+.capa-id{display:flex;flex-direction:column;gap:4px;min-width:0}
+.capa-id h2{font-size:clamp(1.5rem,1.15rem + 1vw,2rem);font-weight:600;line-height:1.15;letter-spacing:-.022em;overflow-wrap:anywhere}
+.capa-estado .link{min-height:30px;font-size:.84375rem}
+.estado-linha.falha{color:var(--sb-erro)}
+.capa-id h2:focus-visible{box-shadow:none;outline:2px solid var(--sb-azul);outline-offset:4px;border-radius:6px}
+.capa-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:.875rem;color:var(--sb-tinta-2)}
+.capa-sub .mono{font-size:.8125rem}
+.capa-estado{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.capa-acoes{grid-column:2;grid-row:3;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:10px}
+.etapa-selo{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha-forte);font-size:.84375rem;font-weight:500}
+.etapa-selo .tempo{color:var(--sb-tinta-3);font-weight:400}
+.mini-nina{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--sb-navy);flex:none}
+.mini-nina i{width:46%;height:46%;border-radius:50% 50% 50% 0;background:var(--sb-azul)}
+.mover{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;gap:2px;width:16rem;padding:8px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha),var(--sh-flut);animation:menu-entra .24s var(--e-out) both}
+.menu-rot{padding:6px 10px 4px;font-size:.78125rem;font-weight:500;color:var(--sb-tinta-3)}
+.menu-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:transparent;font-size:.875rem;font-weight:500;text-align:left;cursor:pointer}
+.menu-item:hover{background:var(--sb-canvas)}
+.menu-item[aria-checked="true"]{color:var(--sb-azul-texto);font-weight:600}
+.menu-item:focus-visible{box-shadow:inset 0 0 0 2px var(--sb-azul)}
+.menu-item .agora{margin-left:auto;font-size:.75rem;font-weight:500;color:var(--sb-tinta-3)}
+
+/* o que a Nina sabe: o destaque do perfil */
+.sabe{display:flex;flex-direction:column;gap:14px;padding:20px 24px;border-radius:24px;background:var(--sb-azul-claro);animation:sb-entrada .45s var(--e-out) 60ms both}
+.sabe-cab{display:flex;align-items:center;gap:12px}
+.sabe-cab .meta{margin-left:auto;color:var(--sb-tinta-2)}
+.sabe-resumo{font-size:1rem;line-height:1.6;text-wrap:pretty}
+.sabe-resumo.curto{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.sabe .link{min-height:44px;margin-top:-10px;font-size:.84375rem}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.campo-l{display:flex;flex-direction:column;min-width:0;padding:8px 0;border-top:1px solid color-mix(in srgb, var(--sb-azul) 16%, var(--sb-azul-claro));font-size:.875rem;line-height:1.4}
+.campo-l dt{font-size:.75rem;color:var(--sb-tinta-2)}
+.campo-l dd{overflow:hidden;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.campo-l .cap-ref{margin-left:6px;padding:0;border:0;background:none;font-family:var(--sb-mono);font-size:.71875rem;font-weight:500;color:var(--sb-azul-texto);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.campos-vazio{font-size:.875rem;color:var(--sb-tinta-2)}
+.obs{display:flex;flex-direction:column;gap:8px;padding:4px 8px 4px 16px;border-radius:16px;background:#fff}
+.obs-cab{display:flex;align-items:center;gap:12px;min-width:0}
+.obs-cab b{flex:none;font-size:.84375rem;font-weight:600}
+.obs-cab .link{flex:none;margin-left:auto;padding:0 8px}
+.obs-texto{min-width:0;overflow:hidden;font-size:.875rem;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
+.obs.editando{padding:14px 16px}
+.obs-texto.vazio-t{color:var(--sb-tinta-3)}
+.area-texto{width:100%;min-height:5.5rem;padding:12px 14px;border:1px solid var(--sb-borda-campo);border-radius:16px;background:#fff;font-size:1rem;line-height:1.5;resize:vertical}
+.area-texto:focus-visible{border-color:var(--sb-azul);box-shadow:var(--anel)}
+.linha-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+
+/* abas do perfil (no celular viram as seções navegáveis) */
+.abas{display:flex;gap:4px;border-bottom:1px solid var(--sb-linha-forte)}
+.aba{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:0;background:transparent;font-size:.9375rem;font-weight:500;color:var(--sb-tinta-2);white-space:nowrap;cursor:pointer}
+.aba:hover{color:var(--sb-tinta)}
+.aba::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--sb-azul);transform:scaleX(0);transition:transform .35s var(--e-out)}
+.aba[aria-selected="true"]{color:var(--sb-tinta);font-weight:600}
+.aba[aria-selected="true"]::after{transform:scaleX(1)}
+.aba .n{font-family:var(--sb-mono);font-size:.75rem;color:var(--sb-tinta-3)}
+.so-cel{display:none}
+.sec{display:none}
+.perfil[data-sec="historia"] .sec-historia,.perfil[data-sec="sabe"] .sec-historia,.perfil[data-sec="midias"] .sec-midias,.perfil[data-sec="ficha"] .sec-ficha{display:flex}
+.sec{flex-direction:column;gap:16px}
+/* ---------- a jornada: o sumário da história, proporcional ao tempo ---------- */
+.jornada{grid-column:1 / -1;grid-row:4;display:flex;flex-direction:column;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--sb-linha)}
+.jor-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.jor-cab b{font-size:.875rem;font-weight:600}
+.jor-trilho{display:flex;gap:4px;align-items:stretch}
+.jr{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:6.5rem;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;text-align:left;cursor:pointer}
+.jr:focus-visible{border-radius:10px}
+.jr-barra{position:relative;display:flex;align-items:center;width:100%;height:30px;padding:0 10px;border-radius:8px;background:var(--sb-linha-forte);color:var(--sb-tinta);transform-origin:left center;animation:barra .7s var(--e-out) backwards;transition:filter var(--t-state)}
+.jr:first-child .jr-barra{border-top-left-radius:999px;border-bottom-left-radius:999px}
+.jr:last-child .jr-barra{border-top-right-radius:999px;border-bottom-right-radius:999px}
+.jr:hover .jr-barra{filter:brightness(.95)}
+.jr.e4 .jr-barra{color:#fff}
+/* o entalhe de "humano": um recorte areia no alto do segmento */
+.jr.hum .jr-barra::before{content:"";position:absolute;top:-4px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--sb-areia);box-shadow:0 0 0 2px #fff,inset 0 0 0 2px var(--sb-atencao)}
+.jr-nome{min-width:0;overflow:hidden;font-size:.78125rem;font-weight:600;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
+.jr.e0 .jr-barra{background:color-mix(in srgb,var(--sb-azul) 32%,#fff)}
+.jr.e1 .jr-barra{background:color-mix(in srgb,var(--sb-azul) 55%,#fff)}
+.jr.e2 .jr-barra{background:color-mix(in srgb,var(--sb-azul) 78%,#fff)}
+.jr.e3 .jr-barra{background:var(--sb-azul)}
+.jr.e4 .jr-barra{background:var(--sb-sucesso)}
+.jr.e5 .jr-barra{background:var(--sb-borda-campo)}
+.jr.atual .jr-barra::after{content:"";position:absolute;right:-4px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--sb-navy);box-shadow:0 0 0 3px #fff;animation:pulso 2.4s var(--e-via) 1s infinite}
+.jr.atual .jr-barra{padding-right:18px}
+.jr-dur{padding-left:2px;font-size:.75rem;color:var(--sb-tinta-2);white-space:nowrap}
+.jr-marca{display:inline-flex;align-items:center;gap:4px;color:var(--sb-atencao);font-weight:500}
+
+/* ---------- os capítulos ---------- */
+.hist-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.caps{display:flex;flex-direction:column;gap:14px}
+.cap{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;animation:sb-entrada .45s var(--e-out) backwards}
+.cap::before{content:"";position:absolute;left:17px;top:52px;bottom:-16px;width:2px;border-radius:2px;background:var(--sb-linha-forte)}
+.cap:last-child::before{display:none}
+.cap-no{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;margin-top:14px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--sb-linha-forte);font-family:var(--sb-mono);font-size:.8125rem;font-weight:600;color:var(--sb-tinta-2)}
+.cap.atual .cap-no{background:var(--sb-navy);color:#fff;box-shadow:0 0 0 5px var(--sb-azul-claro)}
+.cap.ganho .cap-no{background:var(--sb-sucesso);color:#fff;box-shadow:0 0 0 5px var(--sb-menta)}
+.cap.perdido .cap-no{background:var(--sb-tinta-2);color:#fff;box-shadow:none}
+.cap.futuro .cap-no{background:var(--sb-canvas);box-shadow:none;border:2px dashed var(--sb-linha-forte);color:var(--sb-tinta-3)}
+.cap-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:20px;background:#fff;box-shadow:var(--sh-card)}
+.cap.futuro .cap-card{gap:4px;padding:16px 20px;background:transparent;box-shadow:none;border:2px dashed var(--sb-linha-forte)}
+.cap-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;min-height:44px;padding:16px 20px 4px;border:0;background:transparent;text-align:left;cursor:pointer}
+.cap-cab:hover .cap-titulo{color:var(--sb-azul-texto)}
+.cap-cab:focus-visible{box-shadow:inset 0 0 0 2px var(--sb-azul);border-radius:20px 20px 0 0}
+.cap-olho{font-size:.75rem;font-weight:500;color:var(--sb-tinta-3)}
+.cap-titulo{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.012em;transition:color var(--t-state)}
+.cap-lado{grid-row:1 / span 2;grid-column:2;display:flex;align-items:center;gap:10px}
+.cap-dur{font-size:.8125rem;color:var(--sb-tinta-2);white-space:nowrap}
+.chev{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sb-canvas);transition:transform .35s var(--e-out)}
+.cap-cab[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.cap-tit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0}
+.cap-tit .selo{min-height:24px;font-size:.75rem}
+.cap-tit .selo.e4{background:var(--sb-menta)}
+.cap-tit .selo.e5{background:var(--sb-canvas);box-shadow:inset 0 0 0 1px var(--sb-linha-forte)}
+.cap-cita{display:flex;align-items:center;gap:10px;min-width:0;margin:6px 20px 0;padding:8px 12px;border-radius:12px;background:var(--sb-canvas)}
+.cap-cita .avatar{width:20px;height:20px;font-size:.5625rem}
+.cap-cita q{min-width:0;overflow:hidden;font-size:.9375rem;line-height:1.45;text-overflow:ellipsis;white-space:nowrap;quotes:"\201C" "\201D"}
+.cap-cita .nina-svg{flex:none}
+.cap-fatos .fato.mov{background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha)}
+.cap.alvo .cap-card,.m.alvo .bolha{box-shadow:0 0 0 3px var(--sb-azul-claro),0 0 0 5px var(--sb-azul);transition:box-shadow .3s var(--e-out)}
+.cap-fatos{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 16px}
+.fato{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:999px;background:var(--sb-canvas);font-size:.75rem;font-weight:500;color:var(--sb-tinta-2);white-space:nowrap}
+.fato.at{background:var(--sb-areia);color:var(--sb-tinta)}
+.fato.custo{background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha-forte);color:var(--sb-tinta)}
+.cap-corpo{display:flex;flex-direction:column;padding:12px 16px 18px;border-top:1px solid var(--sb-linha);background:var(--sb-canvas);animation:corpo-abre .42s var(--e-out) both}
+.itw,.np-turno{display:contents}
+.cap-vazio{padding:12px;text-align:center;font-size:.84375rem;color:var(--sb-tinta-2)}
+
+/* ---------- as mensagens: as 4 origens de relance ---------- */
+.dia{align-self:center;margin:10px 0 4px;padding:2px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha);font-size:.75rem;font-weight:500;color:var(--sb-tinta-2)}
+.m{display:flex;align-items:flex-start;gap:8px;max-width:min(88%,36rem);margin-top:3px;animation:msg-entra .4s var(--e-out) backwards}
+.m.turno{margin-top:14px}
+.m.esq{align-self:flex-start}
+.m.dir{align-self:flex-end;flex-direction:row-reverse}
+.m-av{display:grid;place-items:start center;width:28px;flex:none}
+.m-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.m.dir .m-col{align-items:flex-end}
+.m-autor{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;color:var(--sb-tinta)}
+.m-autor span{font-weight:500;color:var(--sb-tinta-3)}
+.bolha{max-width:100%;padding:8px 14px;border-radius:16px;font-size:.9375rem;line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere}
+.m.esq.turno .bolha{border-top-left-radius:4px}
+.m.dir.turno .bolha{border-top-right-radius:4px}
+.o-lead .bolha{background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha)}
+.o-nina .bolha{background:var(--sb-navy);color:#fff}
+.o-tela .bolha{background:var(--sb-azul-claro)}
+.o-cel .bolha{background:#fff;border:1.5px dashed var(--sb-borda-campo)}
+.bolha.apagada{display:inline-flex;align-items:center;gap:8px;background:transparent;box-shadow:inset 0 0 0 1px var(--sb-linha-forte);color:var(--sb-tinta-3)}
+.leg{margin-top:6px;font-size:.9375rem}
+.m-pe{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.71875rem;color:var(--sb-tinta-3)}
+.m-pe .st{display:inline-flex;align-items:center;gap:4px}
+.st-lida{color:var(--sb-azul-texto)}
+.st-falhou{color:var(--sb-erro);font-weight:600}
+.retentar{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border:1px solid var(--sb-erro);border-radius:999px;background:#fff;font-size:.75rem;font-weight:600;color:var(--sb-erro);cursor:pointer}
+.retentar:hover{background:var(--sb-erro-claro)}
+.audio{display:flex;align-items:center;gap:10px;min-width:min(16rem,62vw)}
+.play{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--sb-navy);color:#fff;cursor:pointer}
+.play:hover{background:var(--sb-navy-2)}
+.play .ic{fill:currentColor;stroke:none}
+.onda{display:flex;flex:1;align-items:center;gap:2px;height:30px}
+.onda i{flex:1;max-width:4px;min-width:2px;border-radius:2px;background:var(--sb-linha-forte);transition:background-color .12s}
+.onda i.on{background:var(--sb-azul)}
+.audio-dur{font-size:.75rem;color:var(--sb-tinta-2)}
+.trans{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding-top:6px;border-top:1px solid var(--sb-linha)}
+.trans-bt{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font-size:.78125rem;font-weight:600;color:var(--sb-azul-texto);cursor:pointer}
+.trans-bt .ic{transition:transform .3s var(--e-out)}
+.trans-bt[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.trans p{font-size:.875rem;line-height:1.55;color:var(--sb-tinta-2);animation:aparece .3s var(--e-out) both}
+.midia-bt{display:block;padding:0;border:0;border-radius:12px;background:none;cursor:zoom-in;overflow:hidden}
+.midia-bt:focus-visible{box-shadow:var(--anel)}
+.planilha{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:3px;width:min(16rem,60vw);padding:10px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha)}
+.planilha i{height:11px;border-radius:2px;background:var(--sb-canvas)}
+.planilha i.h{background:var(--sb-linha-forte)}
+.planilha i.f{background:var(--sb-azul-claro)}
+.planilha i.x{background:var(--sb-rosa)}
+.planilha.grande{width:min(40rem,100%);gap:6px;padding:20px}
+.planilha.grande i{height:24px}
+.video{position:relative;display:grid;place-items:center;width:min(16rem,60vw);aspect-ratio:16 / 10;border-radius:12px;background:var(--sb-palco);color:#fff;overflow:hidden}
+.video.grande{width:min(40rem,100%)}
+.video-cena{position:absolute;inset:auto 0 0 0;height:42%;background:color-mix(in srgb,#fff 8%,transparent)}
+.video-cena::before{content:"";position:absolute;left:14%;bottom:100%;width:22%;height:70%;border-radius:999px 999px 0 0;background:color-mix(in srgb,#fff 12%,transparent)}
+.video-cena::after{content:"";position:absolute;right:16%;bottom:100%;width:16%;height:56%;border-radius:999px 999px 0 0;background:color-mix(in srgb,#fff 12%,transparent)}
+.video-play{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--sb-navy)}
+.video-play .ic{fill:currentColor;stroke:none}
+.video-dur{position:absolute;right:8px;bottom:8px;padding:1px 8px;border-radius:999px;background:var(--sb-palco);font-size:.71875rem;color:#fff}
+.doc{display:flex;align-items:center;gap:12px;min-width:min(16rem,62vw)}
+.doc-ic{display:grid;place-items:center;width:40px;height:48px;flex:none;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha-forte);color:var(--sb-erro);font-family:var(--sb-mono);font-size:.625rem;font-weight:600}
+.doc-txt{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.doc-txt b{overflow:hidden;font-size:.875rem;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.doc-txt span{font-size:.75rem;color:var(--sb-tinta-2)}
+.o-tela .doc .btn-icone{background:#fff}
+.fig{display:block;width:104px;height:104px}
+.nota{align-self:center;display:flex;flex-direction:column;gap:6px;width:min(100%,30rem);margin:14px 0 4px;padding:12px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--sb-azul-claro),0 6px 18px -14px color-mix(in srgb,#0e1531 40%,transparent);animation:msg-entra .4s var(--e-out) backwards}
+.nota-cab{display:flex;align-items:center;gap:8px;font-size:.78125rem;font-weight:600;color:var(--sb-azul-texto)}
+.nota-cab .meta{margin-left:auto}
+.nota-l{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);gap:10px;font-size:.8125rem;line-height:1.45}
+.nota-l dt{color:var(--sb-tinta-2)}
+.nota-l dd{font-weight:500}
+.ev{align-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:32rem;margin:16px 0 6px;text-align:center}
+.ev-linha{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha-forte);font-size:.8125rem;font-weight:600}
+.ev-linha .ic{color:var(--sb-azul)}
+.ev.ganho .ev-linha{background:var(--sb-menta);box-shadow:none}
+.ev.ganho .ev-linha .ic{color:var(--sb-sucesso)}
+.ev-mot{font-size:.78125rem;line-height:1.45;color:var(--sb-tinta-2);text-wrap:pretty}
+.ev.sis{margin:12px 0 4px}
+.ev.sis .ev-linha{min-height:24px;padding:0;background:transparent;box-shadow:none;font-weight:500;color:var(--sb-tinta-2)}
+.ev.sis .ev-linha .ic{color:var(--sb-tinta-3)}
+.hum{align-self:center;display:flex;gap:10px;width:min(100%,32rem);margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--sb-areia);font-size:.84375rem;line-height:1.45}
+.hum .ic{margin-top:1px;color:var(--sb-atencao)}
+.hum b{font-weight:600}
+.hum span{display:block;color:var(--sb-tinta-2)}
+.hum.falha{background:var(--sb-erro-claro)}
+.hum.falha .ic{color:var(--sb-erro)}
+.hum .link{min-height:44px;font-size:.8125rem}
+
+/* ---------- mídias e ficha ---------- */
+.midias{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(12.5rem,100%),1fr));gap:12px}
+.md{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:#fff;box-shadow:var(--sh-card);animation:sb-entrada .4s var(--e-out) backwards}
+.md-th{display:grid;place-items:center;width:100%;height:8rem;padding:0;border:0;border-radius:12px;background:var(--sb-canvas);overflow:hidden;cursor:pointer}
+.md-th .planilha,.md-th .video{width:88%}
+.md-th .nina-svg{opacity:1}
+.md-nome{overflow:hidden;font-size:.84375rem;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.md-info{font-size:.75rem;color:var(--sb-tinta-2)}
+.md .link{min-height:44px;font-size:.8125rem}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:16px;align-items:start}
+.ficha .card{gap:12px}
+.card-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dl-l{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--sb-linha);font-size:.875rem;line-height:1.45}
+.dl-l:first-child{border-top:0;padding-top:0}
+.dl-l dt{color:var(--sb-tinta-2)}
+.dl-l dd{min-width:0;font-weight:500;overflow-wrap:anywhere}
+.dl-l dd.mono{font-size:.8125rem;font-weight:400}
+.dl-l dd.vazio-t{font-weight:400;color:var(--sb-tinta-3)}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:.84375rem;font-weight:500}
+.caixa{min-height:48px;padding:0 18px;border:1px solid var(--sb-borda-campo);border-radius:999px;background:#fff;font-size:1rem}
+.caixa:focus-visible{border-color:var(--sb-azul);box-shadow:var(--anel)}
+.ajuda{font-size:.78125rem;color:var(--sb-tinta-2)}
+.ids-bt{justify-content:space-between;width:100%}
+.ids{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;background:var(--sb-canvas);animation:aparece .3s var(--e-out) both}
+.ids div{display:flex;justify-content:space-between;gap:12px;font-size:.75rem;color:var(--sb-tinta-2)}
+.ids code{font-family:var(--sb-mono);font-size:.75rem;color:var(--sb-tinta);overflow-wrap:anywhere;text-align:right}
+.custo-num{font-family:var(--sb-mono);font-size:1.75rem;font-weight:600;letter-spacing:-.02em}
+.custo-cap{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem 3.75rem;align-items:center;gap:10px;font-size:.8125rem}
+.custo-cap span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sb-tinta-2)}
+.custo-trilho{height:6px;border-radius:999px;background:var(--sb-azul-claro);overflow:hidden}
+.custo-trilho i{display:block;height:100%;border-radius:999px;background:var(--sb-azul);transform-origin:left;animation:barra .7s var(--e-out) .2s backwards}
+.custo-cap .mono{text-align:right}
+.zona{gap:10px;box-shadow:var(--sh-card),inset 0 0 0 1px var(--sb-erro-claro)}
+
+/* ---------- mídia ampliada ---------- */
+.lb{position:absolute;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:72px 24px 24px;background:var(--sb-palco);animation:aparece .24s var(--e-out) both}
+.lb:focus-visible{box-shadow:none}
+.lb-fechar{position:absolute;top:16px;right:16px;background:#fff}
+.lb-leg{max-width:40rem;font-size:.875rem;line-height:1.5;text-align:center;color:#b8c2d9}
+.lb-leg b{display:block;color:#fff;font-weight:600}
+.lb > .planilha,.lb > .video{animation:lb-entra .42s var(--e-out) both}
+
+/* ---------- keyframes ---------- */
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes vista{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sb-entrada{from{opacity:0;transform:translateY(8px)}}
+@keyframes sb-entrada2{from{opacity:0;transform:translateY(8px)}}
+/* trocar de contato repete a entrada sem esvaziar a coluna: o nome da animação alterna */
+.perfil.ent-b .capa,.perfil.ent-b .sabe,.perfil.ent-b .cap,.perfil.ent-b .md{animation-name:sb-entrada2}
+.perfil-osso{display:flex;flex-direction:column;gap:16px}
+.perfil-osso .po-capa{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 20px;align-items:center;padding:24px;border-radius:24px;background:#fff;box-shadow:var(--sh-card)}
+.perfil-osso span{position:relative;display:block;height:14px;border-radius:8px;background:var(--sb-esqueleto);overflow:hidden}
+.perfil-osso span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--sb-esqueleto-brilho) 50%,transparent);animation:brilho 1.6s linear infinite}
+.perfil-osso .c{grid-row:1 / span 2;width:72px;height:72px;border-radius:50%}
+.perfil-osso .t{width:52%;height:24px}
+.perfil-osso .s{width:34%}
+.perfil-osso .j{grid-column:1 / -1;height:30px;margin-top:12px;border-radius:999px}
+.perfil-osso .bloco{height:9rem;border-radius:24px}
+@keyframes item-entra{from{opacity:0;transform:translateY(-8px)}}
+@keyframes linha-entra{from{opacity:0;transform:translateX(-6px)}}
+@keyframes selo-entra{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes pula{0%,60%,100%{translate:0 0}30%{translate:0 -55%}}
+@keyframes pula-meio{0%,60%,100%{translate:0 0}30%{translate:0 -18%}}
+@keyframes ponto{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+@keyframes msg-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes brilho{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 3px color-mix(in srgb,var(--sb-azul) 40%,transparent)}50%{box-shadow:0 0 0 3px #fff,0 0 0 9px color-mix(in srgb,var(--sb-azul) 0%,transparent)}}
+@keyframes corpo-abre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes menu-entra{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toast-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dialogo-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes lb-entra{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes np-abre{0%{clip-path:circle(26px at 26px calc(100% - 26px));background-color:var(--sb-navy)}35%{background-color:#fff}100%{clip-path:circle(150% at 26px calc(100% - 26px));background-color:#fff}}
+@keyframes np-fecha{0%{clip-path:circle(150% at 26px calc(100% - 26px));background-color:#fff}70%{background-color:#fff}100%{clip-path:circle(26px at 26px calc(100% - 26px));background-color:var(--sb-navy)}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1279px){
+  .ct-grade{grid-template-columns:minmax(280px,300px) minmax(0,1fr)}
+  .capa{grid-template-columns:64px minmax(0,1fr)}
+  .capa .avatar.a72{width:64px;height:64px}
+}
+@media (max-width:1179px){
+  .ct-grade{grid-template-columns:minmax(0,1fr)}
+  .ct[data-pane="lista"] .col-perfil{display:none}
+  .ct[data-pane="perfil"] .col-lista,.ct[data-pane="perfil"] .ct-cab-txt{display:none}
+  .col-lista{position:static;max-height:none;min-height:0}
+  .lista-rolo{overflow:visible}
+  .voltar{display:inline-flex;align-self:flex-start;margin-left:-8px}
+  /* no perfil em tela cheia, o "voltar" vem primeiro: da barra de exemplo fica só o selo */
+  .ct[data-pane="perfil"] .ex-barra .seg-rot,.ct[data-pane="perfil"] .ex-barra .seg,.ct[data-pane="perfil"] .ex-barra .troca{display:none}
+  .ct[data-pane="perfil"] .ct-cab{position:absolute;top:9px;right:0;z-index:2}
+  .ct[data-pane="perfil"]{position:relative}
+}
+@media (max-width:899px){
+  .plat{grid-template-columns:minmax(0,1fr);height:auto;min-height:100dvh;align-content:start;overflow:visible;background:var(--sb-canvas)}
+  .lado{display:block;padding:0;animation:none}
+  .lado-topo,.lado-pe,.lado-titulo{display:none}
+  .lado-nav{position:fixed;left:8px;right:8px;bottom:12px;z-index:10;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:8px 4px;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha),var(--sh-flut)}
+  .lado-grupo,.lado-lista{display:contents}
+  .item{flex-direction:column;justify-content:center;gap:2px;min-width:0;height:auto;min-height:56px;padding:0;border-radius:20px;color:var(--sb-tinta-3);font-size:.625rem;letter-spacing:-.01em;line-height:1.2;animation:none}
+  .item:hover{background:transparent}
+  .item-icone{width:36px;height:30px;border-radius:999px;transition:background-color var(--t-state)}
+  .item .ic{width:20px;height:20px}
+  .item-nome{display:none}
+  .item::after{content:attr(data-curto);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item[aria-current="page"]::before{display:none}
+  .item[aria-current="page"] .item-icone{background:var(--sb-azul-claro)}
+  .item[aria-current="page"] .ic{color:var(--sb-azul-texto)}
+  .plat-main{overflow:visible}
+  .plat-topo{display:none}
+  .plat-topo-m{display:flex;align-items:center;gap:10px;min-height:64px;padding:0 16px}
+  .plat-topo-m .lado-nome{font-size:.9375rem}
+  .plat-topo-m .trilha-emp{min-width:0;overflow:hidden;color:var(--sb-tinta-2);font-size:.84375rem;text-overflow:ellipsis;white-space:nowrap}
+  .plat-topo-m .btn-icone{margin-left:auto;background:#fff;box-shadow:inset 0 0 0 1px var(--sb-linha)}
+  .plat-conteudo{padding:4px 16px 200px}
+  .gatilho{position:fixed;left:16px;bottom:100px}
+  .np{position:fixed;inset:0;width:auto;height:auto;border-radius:0;z-index:60}
+  .np-cab .np-min{display:none}
+  @keyframes np-abre{0%{clip-path:circle(26px at 42px calc(100% - 126px));background-color:var(--sb-navy)}35%{background-color:#fff}100%{clip-path:circle(150% at 42px calc(100% - 126px));background-color:#fff}}
+  @keyframes np-fecha{0%{clip-path:circle(150% at 42px calc(100% - 126px));background-color:#fff}70%{background-color:#fff}100%{clip-path:circle(26px at 42px calc(100% - 126px));background-color:var(--sb-navy)}}
+  .conta-topo-texto{display:none}
+  .toast{position:fixed;left:16px;right:16px;bottom:168px;max-width:none}
+  .veu,.lb{position:fixed}
+  .so-cel{display:inline-flex}
+  .sec-sabe{display:none}
+  .perfil[data-sec="sabe"] .sec-sabe{display:flex}
+  .perfil[data-sec="sabe"] .sec-historia{display:none}
+  .abas{position:sticky;top:0;z-index:5;margin:0 -16px;padding:6px 12px 0;background:var(--sb-canvas);overflow-x:auto;scrollbar-width:none}
+  .aba{padding:0 10px;font-size:.875rem}
+  .capa{grid-template-columns:56px minmax(0,1fr);gap:4px 14px;padding:20px 18px 16px}
+  .capa .avatar.a72{width:56px;height:56px;font-size:1.125rem}
+  .capa .avatar{grid-row:1}
+  .capa-estado{grid-column:1 / -1;grid-row:2;margin-top:6px}
+  .capa-acoes{grid-column:1 / -1}
+  /* a jornada fica numa linha só e rola de lado, até a etapa atual */
+  .jor-trilho{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:6px 18px 6px;scrollbar-width:none}
+  .jor-trilho::-webkit-scrollbar{display:none}
+  .jr{flex:none !important;width:7.5rem;scroll-snap-align:start}
+  .campos{grid-template-columns:minmax(0,1fr)}
+  .ct-cab{align-items:flex-start}
+}
+@media (max-width:599px){
+  .sabe{padding:18px;border-radius:20px}
+  .menu{left:0;right:auto;width:min(16rem,calc(100vw - 32px))}
+  .cap-cita{margin:6px 14px 0}
+  .cap{grid-template-columns:28px minmax(0,1fr);gap:10px}
+  .cap-no{width:28px;height:28px;margin-top:16px;font-size:.75rem}
+  .cap::before{left:13px;top:48px}
+  .cap-cab{padding:14px 14px 4px}
+  .cap-fatos{padding:10px 14px 14px}
+  .cap-corpo{padding:10px 8px 14px}
+  .m{max-width:94%}
+  .capa-acoes .btn{flex:1 1 auto}
+  .card{padding:20px}
+  .dl-l{grid-template-columns:minmax(0,1fr);gap:2px}
+  .custo-cap{grid-template-columns:minmax(0,1fr) 3.75rem}
+  .custo-cap .custo-trilho{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .app *,.app *::before,.app *::after{animation-duration:1ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:1ms !important;transition-delay:0s !important}
+}
+</style>
+</helmet>
+<div class="app">
+  <div class="plat">
+    <aside class="lado" aria-label="Menu" aria-hidden="{{ fundoOculto }}">
+      <div class="lado-topo">
+        <svg class="nina-svg" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0e1531"></circle><path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" fill="#0b91f8"></path></svg>
+        <span class="lado-nome">Nina</span>
+      </div>
+      <nav class="lado-nav" aria-label="Áreas da plataforma">
+        <div class="lado-grupo">
+          <p class="lado-titulo" id="g-atend">Atendimento</p>
+          <ul class="lado-lista" aria-labelledby="g-atend">
+            <sc-for list="{{ areasAtend }}" as="a" hint-placeholder-count="5">
+              <li><button type="button" class="item" style="{{ a.estilo }}" aria-current="{{ a.atual }}" aria-label="{{ a.nome }}" data-curto="{{ a.curto }}" onClick="{{ a.pick }}"><span class="item-icone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.icone }}"></path></svg></span><span class="item-nome">{{ a.nome }}</span></button></li>
+            </sc-for>
+          </ul>
+        </div>
+        <div class="lado-grupo">
+          <p class="lado-titulo" id="g-nina">Sua Nina</p>
+          <ul class="lado-lista" aria-labelledby="g-nina">
+            <sc-for list="{{ areasNina }}" as="a" hint-placeholder-count="2">
+              <li><button type="button" class="item" style="{{ a.estilo }}" aria-current="{{ a.atual }}" aria-label="{{ a.nome }}" data-curto="{{ a.curto }}" onClick="{{ a.pick }}"><span class="item-icone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.icone }}"></path></svg></span><span class="item-nome">{{ a.nome }}</span></button></li>
+            </sc-for>
+          </ul>
+        </div>
+      </nav>
+      <div class="lado-pe">
+        <p class="lado-status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 12l2 2 4-4"></path></svg><span>WhatsApp conectado</span></p>
+      </div>
+    </aside>
+
+    <div class="plat-main" aria-hidden="{{ fundoOculto }}">
+      <div class="plat-topo">
+        <p class="trilha"><span>Empresa Exemplo</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><b>Contatos</b></p>
+        <div class="topo-dir">
+          <button type="button" class="pilula" onClick="{{ reverTour }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>Ver o tour de novo</span></button>
+          <div class="conta-topo">
+            <div class="conta-topo-texto"><span class="conta-topo-nome">{{ contaNome }}</span><span class="meta">{{ contaPapel }}</span></div>
+            <span class="avatar a44 navy" aria-hidden="true">{{ contaIni }}</span>
+            <button type="button" class="btn-icone sair" onClick="{{ sair }}" aria-label="Sair"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="plat-topo-m">
+        <svg class="nina-svg" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0e1531"></circle><path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" fill="#0b91f8"></path></svg>
+        <span class="lado-nome">Nina</span>
+        <span class="trilha-emp">Empresa Exemplo</span>
+        <button type="button" class="btn-icone" onClick="{{ reverTour }}" aria-label="Ver o tour de novo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></button>
+        <button type="button" class="btn-icone sair" style="margin-left:0" onClick="{{ sair }}" aria-label="Sair"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></button>
+      </div>
+
+      <div class="plat-conteudo">
+        <div class="ct" data-pane="{{ pane }}">
+          <div class="ct-cab">
+            <div class="ct-cab-txt">
+              <h1 class="h-pagina">Contatos</h1>
+              <p class="corpo2">Todo mundo que falou com a Nina, com o que ela descobriu sobre cada pessoa.</p>
+            </div>
+            <div class="ex-barra">
+              <span class="selo selo-ex">Exemplo</span>
+              <span class="seg-rot" id="rot-ver">Ver como</span>
+              <div class="seg" role="group" aria-labelledby="rot-ver">
+                <button type="button" aria-pressed="{{ ehAdmin }}" onClick="{{ verAdmin }}">Admin</button>
+                <button type="button" aria-pressed="{{ ehAtendente }}" onClick="{{ verAtendente }}">Atendente</button>
+              </div>
+              <button type="button" class="troca" aria-pressed="{{ vazio }}" onClick="{{ alternarVazio }}"><span class="troca-trilho" aria-hidden="true"></span><span>Simular sem contatos</span></button>
+            </div>
+          </div>
+
+          <div class="ct-grade">
+            <section class="col-lista" aria-label="Lista de contatos">
+              <div class="lista-topo">
+                <label class="sr" for="busca-contato">Buscar contato por nome, telefone, empresa ou e-mail</label>
+                <div class="busca-linha">
+                  <div class="busca">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"></path></svg>
+                    <input id="busca-contato" type="text" value="{{ busca }}" onChange="{{ digitarBusca }}" onKeyDown="{{ teclaBusca }}" placeholder="Nome, telefone, empresa ou e-mail" autocomplete="off" disabled="{{ vazio }}" />
+                    <sc-if value="{{ temBusca }}" hint-placeholder-val="{{ false }}">
+                      <button type="button" class="busca-x" onClick="{{ limparBusca }}" aria-label="Limpar a busca"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+                    </sc-if>
+                  </div>
+                  <button type="button" class="filtros-bt {{ filtrosBtClasse }}" id="filtros-bt" aria-expanded="{{ filtrosAbertos }}" aria-controls="filtros-pop" onClick="{{ alternarFiltros }}"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9M14 17H5M14 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M4 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg><span>{{ filtrosBtTexto }}</span></button>
+                </div>
+                <sc-if value="{{ filtrosAbertos }}" hint-placeholder-val="{{ false }}">
+                  <div class="filtros-pop" id="filtros-pop" role="group" aria-label="Filtros e ordem da lista" onKeyDown="{{ teclaFiltros }}">
+                    <div class="campo">
+                      <label for="f-atende">Quem atende</label>
+                      <div class="sel">
+                        <select id="f-atende" class="{{ selAtendeClasse }}" value="{{ fAtende }}" onChange="{{ mudarAtende }}">
+                          <option value="todos">Qualquer atendimento</option>
+                          <option value="nina">Com a Nina</option>
+                          <option value="aguardando">Aguardando humano</option>
+                          <option value="voce">{{ rotOptVoce }}</option>
+                          <option value="marina">{{ rotOptMarina }}</option>
+                        </select>
+                        <svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                      </div>
+                    </div>
+                    <div class="campo">
+                      <label for="f-entrada">Primeira mensagem</label>
+                      <div class="sel">
+                        <select id="f-entrada" class="{{ selEntradaClasse }}" value="{{ fEntrada }}" onChange="{{ mudarEntrada }}">
+                          <option value="todas">Qualquer data</option>
+                          <option value="hoje">Chegaram hoje</option>
+                          <option value="7">Últimos 7 dias</option>
+                          <option value="30">Últimos 30 dias</option>
+                        </select>
+                        <svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                      </div>
+                    </div>
+                    <div class="campo">
+                      <label for="f-ordem">Ordenar por</label>
+                      <div class="sel">
+                        <select id="f-ordem" value="{{ ordem }}" onChange="{{ mudarOrdem }}">
+                          <option value="recente">Atividade recente</option>
+                          <option value="nome">Nome, de A a Z</option>
+                          <option value="entrada">Data de entrada</option>
+                        </select>
+                        <svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                      </div>
+                    </div>
+                    <div class="linha-acoes">
+                      <button type="button" class="btn btn-pri btn-c" id="filtros-pronto" onClick="{{ fecharFiltros }}">Pronto</button>
+                    </div>
+                  </div>
+                </sc-if>
+                <div class="etapas-f" role="group" aria-label="Filtrar por etapa">
+                  <sc-for list="{{ chipsEtapa }}" as="e" hint-placeholder-count="7">
+                    <button type="button" class="ef" aria-pressed="{{ e.ativo }}" onClick="{{ e.pick }}">
+                      <sc-if value="{{ e.temGlifo }}" hint-placeholder-val="{{ true }}"><span class="eg {{ e.eg }}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></sc-if>
+                      <span>{{ e.nome }}</span><span class="n">{{ e.n }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ temAtivos }}" hint-placeholder-val="{{ false }}">
+                  <div class="ativos" role="group" aria-label="Filtros ativos">
+                    <sc-for list="{{ ativos }}" as="at" hint-placeholder-count="2">
+                      <button type="button" class="ativo-chip" onClick="{{ at.tirar }}" aria-label="{{ at.aria }}"><span>{{ at.texto }}</span><svg class="ic ic-pp" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <div class="lista-resumo">
+                  <p class="meta" aria-live="polite">{{ resumoLista }}</p>
+                  <p class="meta">{{ ordemTexto }}</p>
+                </div>
+              </div>
+              <div class="lista-rolo">
+                <sc-if value="{{ carregando }}" hint-placeholder-val="{{ false }}">
+                  <div class="esq" role="status" aria-label="Carregando os contatos">
+                    <sc-for list="{{ ossos }}" as="o" hint-placeholder-count="6">
+                      <div class="osso" aria-hidden="true"><span class="c"></span><span></span><span class="l2"></span></div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ mostraLinhas }}" hint-placeholder-val="{{ true }}">
+                  <ul class="lista">
+                    <sc-for list="{{ linhas }}" as="l" hint-placeholder-count="8">
+                      <li>
+                        <button type="button" class="lc {{ l.classe }}" id="{{ l.idDom }}" aria-current="{{ l.atual }}" title="{{ l.dica }}" onClick="{{ l.pick }}" onKeyDown="{{ l.tecla }}">
+                          <span class="lc-av" aria-hidden="true">
+                            <span class="avatar">{{ l.ini }}</span>
+                            <sc-if value="{{ l.bNina }}" hint-placeholder-val="{{ true }}"><span class="lc-badge b-nina" aria-hidden="true"><i></i></span></sc-if>
+                            <sc-if value="{{ l.bEsp }}" hint-placeholder-val="{{ false }}"><span class="lc-badge b-esp" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 7v5l3 2"></path></svg></span></sc-if>
+                            <sc-if value="{{ l.bFalha }}" hint-placeholder-val="{{ false }}"><span class="lc-badge b-falha" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"></path></svg></span></sc-if>
+                            <sc-if value="{{ l.bHum }}" hint-placeholder-val="{{ false }}"><span class="lc-badge b-hum" aria-hidden="true">{{ l.bIni }}</span></sc-if>
+                          </span>
+                          <span class="lc-nome">{{ l.nome }}</span>
+                          <span class="lc-hora mono">{{ l.hora }}</span>
+                          <span class="lc-l2 {{ l.l2Classe }}" aria-hidden="true"><span class="eg {{ l.eg }}"><i></i><i></i><i></i><i></i><i></i></span><span class="emp">{{ l.linha2 }}</span></span>
+                          <span class="sr">{{ l.srTexto }}</span>
+                        </button>
+                      </li>
+                    </sc-for>
+                  </ul>
+                  <p class="legenda" aria-hidden="true">
+                    <span><span class="lc-badge b-nina"><i></i></span>Com a Nina</span>
+                    <span><span class="lc-badge b-esp"><svg class="ic" viewBox="0 0 24 24"><path d="M12 7v5l3 2"></path></svg></span>Aguardando</span>
+                    <span><span class="lc-badge b-falha"><svg class="ic" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"></path></svg></span>Parou por falha</span>
+                    <span><span class="lc-badge b-hum"><svg class="ic" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M20 21a8 8 0 0 0-16 0"></path></svg></span>Iniciais de quem atende</span>
+                  </p>
+                </sc-if>
+                <sc-if value="{{ listaSemNinguem }}" hint-placeholder-val="{{ false }}">
+                  <div class="vazio">
+                    <div class="esboco" aria-hidden="true"><span class="curto"></span><span></span><span></span></div>
+                    <h2 class="h-cartao">Nenhum contato ainda</h2>
+                    <p class="corpo2">Os contatos entram sozinhos quando os primeiros leads mandarem mensagem para o número conectado. Cada um ganha um perfil com a história inteira.</p>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ semResultado }}" hint-placeholder-val="{{ false }}">
+                  <div class="vazio">
+                    <h2 class="h-cartao">Nenhum contato encontrado</h2>
+                    <p class="corpo2">{{ semResultadoTexto }}</p>
+                    <button type="button" class="btn btn-cont btn-c" onClick="{{ limparTudo }}">Limpar busca e filtros</button>
+                  </div>
+                </sc-if>
+              </div>
+            </section>
+
+            <section class="col-perfil" aria-label="Perfil do contato">
+              <sc-if value="{{ perfilVazio }}" hint-placeholder-val="{{ false }}">
+                <div class="vazio" style="margin:0;min-height:26rem;justify-content:center">
+                  <div class="esboco" aria-hidden="true"><span class="curto"></span><span></span><span class="curto"></span></div>
+                  <h2 class="h-cartao">O perfil de cada lead aparece aqui</h2>
+                  <p class="corpo2">Quem é, o que a Nina descobriu e a história inteira da conversa, contada em capítulos, da primeira mensagem até hoje.</p>
+                </div>
+              </sc-if>
+              <sc-if value="{{ perfilCarregando }}" hint-placeholder-val="{{ false }}">
+                <div class="perfil-osso" role="status" aria-label="Carregando o perfil">
+                  <div class="po-capa" aria-hidden="true"><span class="c"></span><span class="t"></span><span class="s"></span><span class="j"></span></div>
+                  <span class="bloco" aria-hidden="true"></span>
+                  <span class="bloco" aria-hidden="true"></span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ temPerfil }}" hint-placeholder-val="{{ true }}">
+                <article class="perfil {{ perfilAnim }}" id="perfil" data-sec="{{ sec }}" aria-labelledby="perfil-nome">
+                  <button type="button" class="btn btn-disc voltar" onClick="{{ voltarLista }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg><span>Contatos</span></button>
+                  <header class="capa">
+                    <span class="avatar a72" aria-hidden="true">{{ p.ini }}</span>
+                    <div class="capa-id">
+                      <h2 id="perfil-nome" tabIndex="-1">{{ p.nome }}</h2>
+                      <p class="capa-sub"><span>{{ p.empresaTxt }}</span><span class="mono">{{ p.tel }}</span><span>No WhatsApp: {{ p.wpp }}</span></p>
+                    </div>
+                    <div class="capa-acoes">
+                      <button type="button" class="btn btn-pri" onClick="{{ abrirChat }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM13 8H7M17 12H7"></path></svg><span>Abrir no Chat</span></button>
+                      <button type="button" class="btn btn-cont" onClick="{{ verKanban }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7v7M12 7v4M16 7v9"></path></svg><span>Ver no Kanban</span></button>
+                      <div class="mover" onBlur="{{ blurMover }}">
+                        <button type="button" class="btn btn-cont" id="mover-bt" aria-haspopup="menu" aria-expanded="{{ menuEtapa }}" onClick="{{ alternarMenu }}"><span>Mover para</span><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                        <sc-if value="{{ menuEtapa }}" hint-placeholder-val="{{ false }}">
+                          <div class="menu" role="menu" aria-labelledby="mover-bt">
+                            <p class="menu-rot" aria-hidden="true">Mover {{ p.primeiro }} para</p>
+                            <sc-for list="{{ opcoesEtapa }}" as="o" hint-placeholder-count="6">
+                              <button type="button" class="menu-item" id="{{ o.idDom }}" role="menuitemradio" aria-checked="{{ o.atual }}" tabIndex="-1" onClick="{{ o.pick }}" onKeyDown="{{ o.tecla }}"><span class="eg {{ o.eg }}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>{{ o.nome }}</span><sc-if value="{{ o.ehAtual }}" hint-placeholder-val="{{ false }}"><span class="agora">Etapa atual</span></sc-if></button>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </div>
+                    <div class="capa-estado">
+                      <span class="etapa-selo"><span class="eg {{ p.eg }}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>{{ p.etapaNome }}</span><span class="tempo">{{ p.etapaTempo }}</span></span>
+                      <sc-if value="{{ p.atNina }}" hint-placeholder-val="{{ true }}"><span class="estado-linha"><span class="mini-nina" aria-hidden="true"><i></i></span><span>A Nina está atendendo</span></span></sc-if>
+                      <sc-if value="{{ p.atEsp }}" hint-placeholder-val="{{ false }}"><span class="estado-linha atencao"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 7v5l3 2"></path></svg><span>{{ p.espTexto }}</span></span></sc-if>
+                      <sc-if value="{{ p.atFalha }}" hint-placeholder-val="{{ false }}"><span class="estado-linha falha"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><span>{{ p.falhaTexto }}</span></span></sc-if>
+                      <sc-if value="{{ p.falhaAdmin }}" hint-placeholder-val="{{ false }}"><button type="button" class="link" onClick="{{ resolverFalha }}">Resolver em Configuração</button></sc-if>
+                      <sc-if value="{{ p.atHum }}" hint-placeholder-val="{{ false }}"><span class="estado-linha"><span class="avatar a28" aria-hidden="true">{{ p.humIni }}</span><span>{{ p.humTexto }}</span></span></sc-if>
+                    </div>
+                    <div class="jornada">
+                      <div class="jor-cab"><b>A jornada até aqui</b><span class="meta">{{ p.jornadaResumo }}</span></div>
+                      <div class="jor-trilho" id="jor-trilho">
+                        <sc-for list="{{ jornada }}" as="j" hint-placeholder-count="4">
+                          <button type="button" class="jr {{ j.classe }}" style="{{ j.estilo }}" onClick="{{ j.ir }}" aria-label="{{ j.aria }}">
+                            <span class="jr-barra" style="{{ j.barraEstilo }}"><span class="jr-nome">{{ j.nome }}</span></span>
+                            <span class="jr-dur mono">{{ j.dur }}<sc-if value="{{ j.temHum }}" hint-placeholder-val="{{ false }}"><span class="jr-marca"> · humano</span></sc-if></span>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </header>
+
+                  <section class="sabe sec-sabe" id="sec-sabe" aria-labelledby="sabe-titulo">
+                    <div class="sabe-cab">
+                      <span class="nina nina--40 vive" aria-hidden="true"><span class="nina-v"></span><span class="nina-f"><i></i><i></i></span></span>
+                      <div>
+                        <h3 class="h-cartao" id="sabe-titulo">O que a Nina sabe</h3>
+                        <p class="apoio">Ela escreve e atualiza este resumo a cada conversa.</p>
+                      </div>
+                      <span class="meta">{{ p.resumoQuando }}</span>
+                    </div>
+                    <p class="sabe-resumo {{ resumoClasse }}" id="sabe-resumo">{{ p.resumo }}</p>
+                    <sc-if value="{{ resumoLongo }}" hint-placeholder-val="{{ true }}"><button type="button" class="link" aria-expanded="{{ resumoAberto }}" aria-controls="sabe-resumo" onClick="{{ alternarResumo }}">{{ resumoBotao }}</button></sc-if>
+                    <sc-if value="{{ p.temCampos }}" hint-placeholder-val="{{ true }}">
+                      <dl class="campos" aria-label="Campos que a Nina preencheu">
+                        <sc-for list="{{ p.campos }}" as="f" hint-placeholder-count="6">
+                          <div class="campo-l"><dt>{{ f.r }}</dt><dd title="{{ f.v }}">{{ f.v }}</dd></div>
+                        </sc-for>
+                      </dl>
+                    </sc-if>
+                    <sc-if value="{{ p.semCampos }}" hint-placeholder-val="{{ false }}">
+                      <p class="campos-vazio">A Nina ainda não preencheu nenhum campo. Eles aparecem aqui conforme ela descobre o ramo, o tamanho da empresa e o que o lead precisa.</p>
+                    </sc-if>
+                    <div class="obs {{ obsCaixaClasse }}">
+                      <div class="obs-cab">
+                        <b>Observações da equipe</b>
+                        <sc-if value="{{ obsLendo }}" hint-placeholder-val="{{ true }}"><p class="obs-texto {{ obsClasse }}" title="{{ p.obsTexto }}">{{ p.obsTexto }}</p></sc-if>
+                        <sc-if value="{{ obsLendo }}" hint-placeholder-val="{{ true }}"><button type="button" class="link" id="obs-editar" onClick="{{ editarObs }}">{{ obsBotao }}</button></sc-if>
+                      </div>
+                      <sc-if value="{{ obsEditando }}" hint-placeholder-val="{{ false }}">
+                        <label class="sr" for="obs-campo">Observações da equipe</label>
+                        <textarea id="obs-campo" class="area-texto" value="{{ obsRascunho }}" onChange="{{ digitarObs }}" placeholder="Algo que a equipe precisa saber sobre este contato"></textarea>
+                        <div class="linha-acoes">
+                          <button type="button" class="btn btn-disc btn-c" onClick="{{ cancelarObs }}">Cancelar</button>
+                          <button type="button" class="btn btn-pri btn-c" onClick="{{ salvarObs }}">Salvar observação</button>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </section>
+
+                  <div class="abas" role="tablist" aria-label="Seções do perfil">
+                    <sc-for list="{{ abas }}" as="t" hint-placeholder-count="4">
+                      <button type="button" role="tab" class="aba {{ t.classe }}" id="{{ t.id }}" aria-selected="{{ t.ativa }}" aria-controls="{{ t.painel }}" tabIndex="{{ t.tab }}" onClick="{{ t.pick }}" onKeyDown="{{ t.tecla }}"><span>{{ t.nome }}</span><sc-if value="{{ t.temN }}" hint-placeholder-val="{{ true }}"><span class="n">{{ t.n }}</span></sc-if></button>
+                    </sc-for>
+                  </div>
+
+                  <section class="sec sec-historia" id="sec-historia" role="tabpanel" aria-labelledby="aba-historia">
+                    <div class="hist-barra">
+                      <div class="seg" role="group" aria-label="O que mostrar nos capítulos">
+                        <sc-for list="{{ filtrosHist }}" as="fh" hint-placeholder-count="3">
+                          <button type="button" aria-pressed="{{ fh.ativo }}" onClick="{{ fh.pick }}">{{ fh.nome }}</button>
+                        </sc-for>
+                      </div>
+                      <button type="button" class="btn btn-disc btn-c" onClick="{{ alternarTodos }}">{{ todosTexto }}</button>
+                    </div>
+                    <ol class="caps" aria-label="Capítulos da história">
+                      <sc-for list="{{ caps }}" as="cap" hint-placeholder-count="3">
+                        <li class="cap {{ cap.classe }}" id="{{ cap.idDom }}" style="{{ cap.estilo }}">
+                          <span class="cap-no" aria-hidden="true">{{ cap.marca }}</span>
+                          <div class="cap-card">
+                            <h3 style="margin:0">
+                              <button type="button" class="cap-cab" aria-expanded="{{ cap.aberto }}" aria-controls="{{ cap.idCorpo }}" onClick="{{ cap.alternar }}">
+                                <span class="cap-olho mono">{{ cap.olho }}</span>
+                                <span class="cap-lado"><span class="cap-dur mono">{{ cap.duracao }}</span><span class="chev" aria-hidden="true"><svg class="ic ic-p" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></span>
+                                <span class="cap-tit"><span class="cap-titulo">{{ cap.titulo }}</span><span class="selo {{ cap.seloClasse }}">{{ cap.etapa }}</span></span>
+                              </button>
+                            </h3>
+                            <sc-if value="{{ cap.temCita }}" hint-placeholder-val="{{ true }}">
+                              <p class="cap-cita"><span class="avatar" aria-hidden="true">{{ cap.citaIni }}</span><span class="sr">{{ cap.citaQuem }}</span><q title="{{ cap.cita }}">{{ cap.cita }}</q></p>
+                            </sc-if>
+                            <div class="cap-fatos">
+                              <sc-for list="{{ cap.fatos }}" as="ft" hint-placeholder-count="2"><span class="fato {{ ft.classe }}">{{ ft.texto }}</span></sc-for>
+                            </div>
+                            <sc-if value="{{ cap.aberto }}" hint-placeholder-val="{{ true }}">
+                              <div class="cap-corpo" id="{{ cap.idCorpo }}" role="region" aria-label="{{ cap.corpoAria }}">
+                                <sc-for list="{{ cap.itens }}" as="it" hint-placeholder-count="4">
+                                  <div class="itw">
+                                  <sc-if value="{{ it.ehDia }}" hint-placeholder-val="{{ false }}"><p class="dia">{{ it.texto }}</p></sc-if>
+                                  <sc-if value="{{ it.ehMsg }}" hint-placeholder-val="{{ true }}">
+                                    <div class="m {{ it.classe }}" id="{{ it.idDom }}" style="{{ it.estilo }}">
+                                      <span class="m-av" aria-hidden="true">
+                                        <sc-if value="{{ it.avNina }}" hint-placeholder-val="{{ false }}"><svg class="nina-svg" width="28" height="28" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0e1531"></circle><path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" fill="#0b91f8"></path></svg></sc-if>
+                                        <sc-if value="{{ it.avIni }}" hint-placeholder-val="{{ true }}"><span class="avatar a28 {{ it.avClasse }}">{{ it.avTexto }}</span></sc-if>
+                                        <sc-if value="{{ it.avCel }}" hint-placeholder-val="{{ false }}"><span class="avatar a28 cinza"><svg class="ic ic-pp" viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"></path></svg></span></sc-if>
+                                      </span>
+                                      <div class="m-col">
+                                        <sc-if value="{{ it.mostraAutor }}" hint-placeholder-val="{{ true }}"><p class="m-autor">{{ it.autor }}<span>{{ it.autorDet }}</span></p></sc-if>
+                                        <sc-if value="{{ it.ehApagada }}" hint-placeholder-val="{{ false }}"><p class="bolha apagada"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M4.9 4.9l14.2 14.2"></path></svg><span>Mensagem apagada pelo lead</span></p></sc-if>
+                                        <sc-if value="{{ it.temBolha }}" hint-placeholder-val="{{ true }}">
+                                          <div class="bolha">
+                                            <span class="sr">{{ it.srQuem }}</span>
+                                            <sc-if value="{{ it.ehTexto }}" hint-placeholder-val="{{ true }}"><p>{{ it.texto }}</p></sc-if>
+                                            <sc-if value="{{ it.ehAudio }}" hint-placeholder-val="{{ false }}">
+                                              <div class="audio">
+                                                <button type="button" class="play" onClick="{{ it.tocar }}" aria-label="{{ it.playAria }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.playIcone }}"></path></svg></button>
+                                                <span class="onda" aria-hidden="true"><sc-for list="{{ it.barras }}" as="b" hint-placeholder-count="28"><i class="{{ b.classe }}" style="{{ b.estilo }}"></i></sc-for></span>
+                                                <span class="audio-dur mono">{{ it.audioTempo }}</span>
+                                              </div>
+                                              <div class="trans">
+                                                <button type="button" class="trans-bt" aria-expanded="{{ it.transAberta }}" onClick="{{ it.alternarTrans }}"><svg class="ic ic-pp" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><span>Transcrição da Nina</span></button>
+                                                <sc-if value="{{ it.transAberta }}" hint-placeholder-val="{{ true }}"><p>{{ it.transcricao }}</p></sc-if>
+                                              </div>
+                                            </sc-if>
+                                            <sc-if value="{{ it.ehImagem }}" hint-placeholder-val="{{ false }}">
+                                              <button type="button" class="midia-bt" id="{{ it.midiaId }}" onClick="{{ it.abrir }}" aria-label="{{ it.abrirAria }}"><span class="planilha" aria-hidden="true"><sc-for list="{{ it.planilha }}" as="pc" hint-placeholder-count="42"><i class="{{ pc.c }}"></i></sc-for></span></button>
+                                            </sc-if>
+                                            <sc-if value="{{ it.ehVideo }}" hint-placeholder-val="{{ false }}">
+                                              <button type="button" class="midia-bt" id="{{ it.midiaId }}" onClick="{{ it.abrir }}" aria-label="{{ it.abrirAria }}"><span class="video" aria-hidden="true"><span class="video-cena"></span><span class="video-play"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><span class="video-dur mono">{{ it.dur }}</span></span></button>
+                                            </sc-if>
+                                            <sc-if value="{{ it.ehDoc }}" hint-placeholder-val="{{ false }}">
+                                              <div class="doc">
+                                                <span class="doc-ic" aria-hidden="true">PDF</span>
+                                                <span class="doc-txt"><b>{{ it.docNome }}</b><span>{{ it.docInfo }}</span></span>
+                                                <button type="button" class="btn-icone" onClick="{{ it.baixar }}" aria-label="{{ it.baixarAria }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></button>
+                                              </div>
+                                            </sc-if>
+                                            <sc-if value="{{ it.ehFig }}" hint-placeholder-val="{{ false }}">
+                                              <svg class="fig" viewBox="0 0 104 104" role="img" aria-label="Figurinha de um rosto sorrindo"><rect x="6" y="6" width="92" height="92" rx="28" fill="#ffffff" stroke="#e7eaf0" stroke-width="2"></rect><circle cx="52" cy="52" r="31" fill="#fff2d9" stroke="#0e1531" stroke-width="3"></circle><circle cx="41" cy="46" r="3.5" fill="#0e1531"></circle><circle cx="63" cy="46" r="3.5" fill="#0e1531"></circle><path d="M38 59c4 7 9 10 14 10s10-3 14-10" fill="none" stroke="#0e1531" stroke-width="3" stroke-linecap="round"></path></svg>
+                                            </sc-if>
+                                            <sc-if value="{{ it.temLegenda }}" hint-placeholder-val="{{ false }}"><p class="leg">{{ it.legenda }}</p></sc-if>
+                                          </div>
+                                        </sc-if>
+                                        <p class="m-pe">
+                                          <span class="mono">{{ it.hora }}</span>
+                                          <sc-if value="{{ it.editada }}" hint-placeholder-val="{{ false }}"><span>· editada</span></sc-if>
+                                          <sc-if value="{{ it.temStatus }}" hint-placeholder-val="{{ true }}"><span class="st {{ it.stClasse }}"><svg class="ic ic-pp" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.stIcone }}"></path></svg><span>{{ it.stVis }}</span><span class="sr">{{ it.stSr }}</span></span></sc-if>
+                                          <sc-if value="{{ it.falhou }}" hint-placeholder-val="{{ false }}"><button type="button" class="retentar" onClick="{{ it.retentar }}"><svg class="ic ic-pp" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"></path></svg><span>Tentar de novo</span></button></sc-if>
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </sc-if>
+                                  <sc-if value="{{ it.ehEtapa }}" hint-placeholder-val="{{ false }}">
+                                    <div class="ev {{ it.evClasse }}">
+                                      <p class="ev-linha"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.evIcone }}"></path></svg><span>{{ it.texto }}</span></p>
+                                      <p class="ev-mot">{{ it.motivo }}</p>
+                                    </div>
+                                  </sc-if>
+                                  <sc-if value="{{ it.ehHumano }}" hint-placeholder-val="{{ false }}">
+                                    <div class="hum {{ it.humClasse }}">
+                                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg>
+                                      <div>
+                                        <p><b>{{ it.texto }}</b><span>{{ it.detalhe }}</span></p>
+                                        <sc-if value="{{ it.temResolver }}" hint-placeholder-val="{{ false }}"><button type="button" class="link" onClick="{{ it.resolver }}">Resolver em Configuração</button></sc-if>
+                                      </div>
+                                    </div>
+                                  </sc-if>
+                                  <sc-if value="{{ it.ehSis }}" hint-placeholder-val="{{ false }}">
+                                    <div class="ev sis"><p class="ev-linha"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.evIcone }}"></path></svg><span>{{ it.texto }}</span></p></div>
+                                  </sc-if>
+                                  </div>
+                                </sc-for>
+                                <sc-if value="{{ cap.semItens }}" hint-placeholder-val="{{ false }}"><p class="cap-vazio">{{ cap.semItensTexto }}</p></sc-if>
+                              </div>
+                            </sc-if>
+                          </div>
+                        </li>
+                      </sc-for>
+                      <sc-if value="{{ temFuturo }}" hint-placeholder-val="{{ true }}">
+                        <li class="cap futuro">
+                          <span class="cap-no" aria-hidden="true">{{ futuroNum }}</span>
+                          <div class="cap-card">
+                            <p class="cap-titulo">{{ futuroTitulo }}</p>
+                            <p class="apoio">{{ futuroTexto }}</p>
+                          </div>
+                        </li>
+                      </sc-if>
+                    </ol>
+                  </section>
+                  <section class="sec sec-midias" id="sec-midias" role="tabpanel" aria-labelledby="aba-midias">
+                    <sc-if value="{{ temMidias }}" hint-placeholder-val="{{ true }}">
+                      <p class="apoio">{{ midiasResumo }}</p>
+                      <ul class="midias">
+                        <sc-for list="{{ midias }}" as="md" hint-placeholder-count="4">
+                          <li class="md" style="{{ md.estilo }}">
+                            <button type="button" class="md-th" id="{{ md.thId }}" onClick="{{ md.abrir }}" aria-label="{{ md.aria }}">
+                              <sc-if value="{{ md.ehImagem }}" hint-placeholder-val="{{ false }}"><span class="planilha" aria-hidden="true"><sc-for list="{{ md.planilha }}" as="pc" hint-placeholder-count="42"><i class="{{ pc.c }}"></i></sc-for></span></sc-if>
+                              <sc-if value="{{ md.ehVideo }}" hint-placeholder-val="{{ false }}"><span class="video" aria-hidden="true"><span class="video-cena"></span><span class="video-play"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><span class="video-dur mono">{{ md.dur }}</span></span></sc-if>
+                              <sc-if value="{{ md.ehDoc }}" hint-placeholder-val="{{ false }}"><span class="doc-ic" style="width:56px;height:68px;font-size:.75rem" aria-hidden="true">PDF</span></sc-if>
+                              <sc-if value="{{ md.ehAudio }}" hint-placeholder-val="{{ true }}"><span class="onda" style="flex:none;width:72%" aria-hidden="true"><sc-for list="{{ md.barras }}" as="b" hint-placeholder-count="28"><i class="{{ b.classe }}" style="{{ b.estilo }}"></i></sc-for></span></sc-if>
+                              <sc-if value="{{ md.ehFig }}" hint-placeholder-val="{{ false }}"><svg class="fig" style="width:84px;height:84px" viewBox="0 0 104 104" aria-hidden="true"><rect x="6" y="6" width="92" height="92" rx="28" fill="#ffffff" stroke="#e7eaf0" stroke-width="2"></rect><circle cx="52" cy="52" r="31" fill="#fff2d9" stroke="#0e1531" stroke-width="3"></circle><circle cx="41" cy="46" r="3.5" fill="#0e1531"></circle><circle cx="63" cy="46" r="3.5" fill="#0e1531"></circle><path d="M38 59c4 7 9 10 14 10s10-3 14-10" fill="none" stroke="#0e1531" stroke-width="3" stroke-linecap="round"></path></svg></sc-if>
+                            </button>
+                            <p class="md-nome">{{ md.nome }}</p>
+                            <p class="md-info">{{ md.info }}</p>
+                            <button type="button" class="link" onClick="{{ md.irCap }}"><span>{{ md.capTexto }}</span><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+                          </li>
+                        </sc-for>
+                      </ul>
+                    </sc-if>
+                    <sc-if value="{{ semMidias }}" hint-placeholder-val="{{ false }}">
+                      <div class="vazio" style="margin:0">
+                        <div class="esboco" aria-hidden="true"><span class="curto"></span><span></span></div>
+                        <h3 class="h-cartao">Nenhuma mídia trocada ainda</h3>
+                        <p class="corpo2">{{ semMidiasTexto }}</p>
+                      </div>
+                    </sc-if>
+                  </section>
+
+                  <section class="sec sec-ficha" id="sec-ficha" role="tabpanel" aria-labelledby="aba-ficha">
+                    <div class="ficha">
+                      <div class="card">
+                        <div class="card-cab">
+                          <h3 class="h-cartao">Dados do contato</h3>
+                          <sc-if value="{{ fichaLendo }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-cont btn-c" id="ficha-editar" onClick="{{ editarFicha }}"><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.4 3.6a2 2 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg><span>Editar</span></button></sc-if>
+                        </div>
+                        <sc-if value="{{ fichaLendo }}" hint-placeholder-val="{{ true }}">
+                          <dl>
+                            <div class="dl-l"><dt>Nome</dt><dd>{{ p.nome }}</dd></div>
+                            <div class="dl-l"><dt>Nome no WhatsApp</dt><dd>{{ p.wpp }}</dd></div>
+                            <div class="dl-l"><dt>Telefone</dt><dd class="mono">{{ p.tel }}</dd></div>
+                            <div class="dl-l"><dt>E-mail</dt><dd class="{{ p.emailClasse }}">{{ p.emailTxt }}</dd></div>
+                            <div class="dl-l"><dt>Empresa</dt><dd class="{{ p.empresaClasse }}">{{ p.empresaFicha }}</dd></div>
+                          </dl>
+                        </sc-if>
+                        <sc-if value="{{ fichaEditando }}" hint-placeholder-val="{{ false }}">
+                          <div class="campo"><label for="ed-nome">Nome</label><input id="ed-nome" class="caixa" type="text" value="{{ rNome }}" onChange="{{ digNome }}" autocomplete="off" /></div>
+                          <div class="campo"><label for="ed-email">E-mail</label><input id="ed-email" class="caixa" type="email" value="{{ rEmail }}" onChange="{{ digEmail }}" autocomplete="off" /></div>
+                          <div class="campo"><label for="ed-empresa">Empresa</label><input id="ed-empresa" class="caixa" type="text" value="{{ rEmpresa }}" onChange="{{ digEmpresa }}" autocomplete="off" /></div>
+                          <p class="ajuda">O telefone e o nome no WhatsApp vêm do próprio WhatsApp e não mudam aqui.</p>
+                          <sc-if value="{{ temFichaErro }}" hint-placeholder-val="{{ false }}"><p class="ajuda" style="color:var(--sb-erro);font-weight:500" role="alert">{{ fichaErro }}</p></sc-if>
+                          <div class="linha-acoes">
+                            <button type="button" class="btn btn-disc btn-c" onClick="{{ cancelarFicha }}">Cancelar</button>
+                            <button type="button" class="btn btn-pri btn-c" onClick="{{ salvarFicha }}">Salvar dados</button>
+                          </div>
+                        </sc-if>
+                      </div>
+                      <div class="card">
+                        <h3 class="h-cartao">Datas</h3>
+                        <dl>
+                          <div class="dl-l"><dt>Primeira mensagem</dt><dd>{{ p.primeiraTxt }}</dd></div>
+                          <div class="dl-l"><dt>Última atividade</dt><dd>{{ p.ultimaTxt }}</dd></div>
+                          <div class="dl-l"><dt>Na etapa atual</dt><dd>{{ p.desdeTxt }}</dd></div>
+                        </dl>
+                        <button type="button" class="link ids-bt" aria-expanded="{{ idsAbertos }}" onClick="{{ alternarIds }}"><span>Identificadores técnicos</span><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ idsIcone }}"></path></svg></button>
+                        <sc-if value="{{ idsAbertos }}" hint-placeholder-val="{{ false }}">
+                          <div class="ids">
+                            <div><span>Telefone</span><code>{{ p.idTel }}</code></div>
+                            <div><span>bsuid do WhatsApp</span><code>{{ p.bsuid }}</code></div>
+                            <div><span>lid do WhatsApp</span><code>{{ p.lid }}</code></div>
+                            <div><span>Conversa na Zernio</span><code>{{ p.zernio }}</code></div>
+                          </div>
+                        </sc-if>
+                      </div>
+                      <sc-if value="{{ ehAdmin }}" hint-placeholder-val="{{ true }}">
+                        <div class="card">
+                          <div class="card-cab"><h3 class="h-cartao">Custo de IA com este contato</h3><span class="selo selo-fato">Só o admin vê</span></div>
+                          <p class="custo-num">{{ p.custoTxt }}</p>
+                          <p class="apoio">{{ p.custoApoio }}</p>
+                          <sc-if value="{{ p.temCustoCap }}" hint-placeholder-val="{{ true }}">
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                              <p style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span class="apoio">Por capítulo</span><span class="selo selo-ex">Proposta: precisa de dado novo</span></p>
+                              <sc-for list="{{ p.custoCaps }}" as="cc" hint-placeholder-count="4">
+                                <div class="custo-cap"><span>{{ cc.nome }}</span><span class="custo-trilho" aria-hidden="true"><i style="{{ cc.estilo }}"></i></span><span class="mono">{{ cc.valor }}</span></div>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+                        </div>
+                        <div class="card zona">
+                          <h3 class="h-cartao">Apagar contato</h3>
+                          <p class="apoio">Apaga o contato, a conversa inteira e as mídias trocadas. Não tem volta.</p>
+                          <div><button type="button" class="btn btn-perigo" id="apagar-bt" onClick="{{ pedirApagar }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"></path></svg><span>Apagar contato</span></button></div>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </section>
+                </article>
+              </sc-if>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <sc-if value="{{ mostraGatilho }}" hint-placeholder-val="{{ true }}">
+      <button type="button" id="nina-gatilho" class="gatilho" onClick="{{ abrirNina }}" aria-label="{{ gatilhoAria }}" aria-haspopup="dialog">
+        <span class="nina nina--52 vive"><span class="nina-v"></span><span class="nina-f"><i></i><i></i></span></span>
+        <sc-if value="{{ novidade }}" hint-placeholder-val="{{ false }}"><span class="gatilho-ponto" aria-hidden="true"></span></sc-if>
+      </button>
+    </sc-if>
+    <sc-if value="{{ mostraPainel }}" hint-placeholder-val="{{ false }}">
+      <section id="nina-painel" class="np {{ npClasse }}" role="dialog" aria-modal="{{ npModal }}" aria-labelledby="np-titulo" tabIndex="-1" onKeyDown="{{ teclaPainel }}">
+        <header class="np-cab">
+          <span class="nina nina--40 {{ npAvClasse }}" aria-hidden="true"><span class="nina-v"></span><span class="nina-f"><i></i><i></i></span></span>
+          <div>
+            <h2 id="np-titulo">Fale com a Nina</h2>
+            <p>{{ npEstado }}</p>
+          </div>
+          <button type="button" class="btn-icone np-min" onClick="{{ fecharNina }}" aria-label="Minimizar a conversa (Esc)"><svg class="ic ic-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+          <button type="button" class="btn-icone" onClick="{{ fecharNina }}" aria-label="Fechar o chat"><svg class="ic ic-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        </header>
+        <div class="np-rolo">
+          <div class="np-lista" role="log" aria-live="polite" aria-label="Conversa com a Nina">
+            <div class="np-boas">
+              <p class="olho">Empresa Exemplo · sua vendedora no WhatsApp</p>
+              <h3>{{ npSaudacao }}</h3>
+              <p class="corpo2">Pergunte sobre os seus contatos. Nesta demonstração, os dados são de exemplo.</p>
+            </div>
+            <sc-for list="{{ npMsgs }}" as="m" hint-placeholder-count="2">
+              <div class="np-turno">
+                <sc-if value="{{ m.dela }}" hint-placeholder-val="{{ true }}"><p class="np-autor"><svg class="nina-svg" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0e1531"></circle><path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" fill="#0b91f8"></path></svg><span>Nina</span></p></sc-if>
+                <p class="np-msg {{ m.classe }}"><span class="sr">{{ m.quem }}</span>{{ m.texto }}</p>
+              </div>
+            </sc-for>
+            <sc-if value="{{ npDig }}" hint-placeholder-val="{{ false }}"><span class="pontos" role="status" aria-label="A Nina está digitando"><i></i><i></i><i></i></span></sc-if>
+          </div>
+        </div>
+        <div class="np-base">
+          <p class="meta">Atalhos</p>
+          <div class="np-chips">
+            <sc-for list="{{ npChips }}" as="c" hint-placeholder-count="4">
+              <button type="button" class="chip" id="{{ c.id }}" disabled="{{ npOcupada }}" onClick="{{ c.pick }}">{{ c.texto }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <p class="sr" role="status" aria-live="polite">{{ anuncio }}</p>
+    <sc-if value="{{ temToast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 12l2 2 4-4"></path></svg><span>{{ toast }}</span></div>
+    </sc-if>
+
+    <sc-if value="{{ confirmarApagar }}" hint-placeholder-val="{{ false }}">
+      <div class="veu">
+        <div class="dialogo" id="dlg-apagar" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d" tabIndex="-1" onKeyDown="{{ teclaDialogo }}">
+          <h2 class="h-cartao" id="dlg-t">{{ apagarTitulo }}</h2>
+          <p class="apoio" id="dlg-d">Isso não tem volta. Some da plataforma, para todos da equipe:</p>
+          <ul class="perigo-lista">
+            <li><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>{{ apagarMsgs }}</span></li>
+            <li><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6"></path></svg><span>{{ apagarMidias }}</span></li>
+            <li><svg class="ic ic-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M20 21a8 8 0 0 0-16 0"></path></svg><span>O perfil, o resumo da Nina e as observações da equipe</span></li>
+          </ul>
+          <p class="apoio">O WhatsApp do lead não é afetado: se ele mandar mensagem de novo, entra como contato novo.</p>
+          <div class="dialogo-acoes">
+            <button type="button" class="btn btn-cont" id="dlg-cancelar" onClick="{{ cancelarApagar }}">Cancelar</button>
+            <button type="button" class="btn btn-perigo-cheio" id="dlg-apagar-bt" onClick="{{ apagarDeVez }}">Apagar para sempre</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ temLb }}" hint-placeholder-val="{{ false }}">
+      <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{{ lbNome }}" tabIndex="-1" onKeyDown="{{ teclaLb }}">
+        <button type="button" class="btn-icone lb-fechar" id="lb-fechar" onClick="{{ fecharLb }}" aria-label="Fechar a mídia ampliada (Esc)"><svg class="ic ic-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        <sc-if value="{{ lbImagem }}" hint-placeholder-val="{{ true }}"><span class="planilha grande" aria-hidden="true"><sc-for list="{{ planilha }}" as="pc" hint-placeholder-count="42"><i class="{{ pc.c }}"></i></sc-for></span></sc-if>
+        <sc-if value="{{ lbVideo }}" hint-placeholder-val="{{ false }}"><span class="video grande" aria-hidden="true"><span class="video-cena"></span><span class="video-play"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><span class="video-dur mono">{{ lbDur }}</span></span></sc-if>
+        <p class="lb-leg"><b>{{ lbNome }}</b>{{ lbLeg }}</p>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+/* ===== Dados de exemplo (fictícios). Hoje no exemplo: 29/10/2026, 10:50. ===== */
+const AGORA = new Date(2026, 9, 29, 10, 50);
+const ETAPAS = ['Novo', 'Em qualificação', 'Qualificado', 'Em negociação', 'Ganho', 'Perdido'];
+const MOTIVOS = {
+  nina_passou: 'a Nina decidiu passar',
+  humano_tela: 'alguém respondeu pela tela',
+  humano_celular: 'alguém respondeu pelo celular',
+  chave_invalida: 'a chave de IA está inválida',
+  sem_credito: 'acabou o crédito da IA',
+  audio_sem_transcricao: 'não deu para transcrever um áudio',
+  limite_passos: 'a conversa passou do limite de passos',
+  erro_provedor: 'o provedor de IA falhou'
+};
+const AREAS = [
+  { id: 'chat', nome: 'Chat', curto: 'Chat', g: 'a', icone: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM13 8H7M17 12H7' },
+  { id: 'contatos', nome: 'Contatos', curto: 'Contatos', g: 'a', icone: 'M7 8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M20 21a8 8 0 0 0-16 0' },
+  { id: 'kanban', nome: 'Kanban', curto: 'Kanban', g: 'a', icone: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7v7M12 7v4M16 7v9' },
+  { id: 'dashboard', nome: 'Dashboard', curto: 'Dash.', g: 'a', icone: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z' },
+  { id: 'equipe', nome: 'Equipe', curto: 'Equipe', g: 'a', icone: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' },
+  { id: 'contexto', nome: 'Contexto', curto: 'Contexto', g: 'n', icone: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20M8 7h6M8 11h8' },
+  { id: 'configuracao', nome: 'Configuração', curto: 'Config.', g: 'n', icone: 'M20 7h-9M14 17H5M14 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M4 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0' }
+];
+/* id, nome, nome no WhatsApp, telefone, e-mail, empresa, etapa, quem atende, motivo, 1ª mensagem, última atividade, última mensagem, custo de IA, resumo da Nina, campos */
+const CRUA = [
+  ['c01','Juliana Prado','Ju Prado','(11) 90000-0007','juliana@sorrisopleno.exemplo','Clínica Sorriso Pleno',3,'nina','','2026-10-14 09:12','2026-10-29 10:16','Dá sim: três de R$ 150. Quer que eu já prepare o contrato?',1.86,'',''],
+  ['c02','Bruno Tavares','Bruno T.','(11) 90000-0002','','',0,'nina','','2026-10-29 10:41','2026-10-29 10:42','Bom dia, Bruno! Qual é o ramo da sua empresa?',0.04,'Chegou agora pelo WhatsApp e perguntou o preço. Pedi o ramo da empresa para indicar o plano certo.',''],
+  ['c03','Carla Menezes','Carla | Doce Ateliê','(21) 90000-0013','carla@doceatelie.exemplo','Doce Ateliê Confeitaria',2,'aguardando','nina_passou','2026-10-27 15:20','2026-10-29 09:58','Vocês emitem nota fiscal para MEI?',0.72,'Confeitaria artesanal, MEI. Quer receber encomendas pelo WhatsApp com agenda de retirada. Perguntou sobre nota fiscal para MEI, que eu não sei responder, então passei para a equipe.','Segmento=Confeitaria|Porte=MEI|Interesse=Encomendas com agenda de retirada'],
+  ['c04','Diego Albuquerque','Diego A.','(31) 90000-0021','diego@autocenteralbuquerque.exemplo','Auto Center Albuquerque',1,'aguardando','sem_credito','2026-10-28 18:05','2026-10-29 08:47','Mandei o que preciso, vê aí',0.31,'Oficina com 5 mecânicos. Quer lembrar os clientes da revisão. Não consegui responder a última mensagem porque acabou o crédito da IA.','Segmento=Oficina mecânica|Equipe=5 mecânicos'],
+  ['c05','Fernanda Lopes','Fernanda','(11) 90000-0034','fernanda@studioequilibrio.exemplo','Studio Equilíbrio Pilates',3,'marina','','2026-10-20 11:30','2026-10-29 09:30','Pode mandar o contrato que eu assino hoje',1.12,'Estúdio de pilates com 2 unidades. Quer agenda e lembretes nas duas. A Marina está fechando o contrato do plano Estúdio.','Segmento=Pilates|Unidades=2|Orçamento=até R$ 900 por mês'],
+  ['c06','Gustavo Ramos','Gu Ramos','(41) 90000-0045','gustavo@ramosengenharia.exemplo','Ramos Engenharia',4,'nina','','2026-10-02 14:10','2026-10-24 17:40','Fechado, obrigado pela paciência',2.40,'Construtora pequena que fechou o plano Empresa para agendar visitas às obras. Cliente desde 24 de outubro.','Segmento=Construção|Plano=Empresa'],
+  ['c07','Helena Castro','Helena','(11) 90000-0052','helena@castroimoveis.exemplo','Castro Imóveis',5,'nina','','2026-10-05 10:00','2026-10-18 13:22','Por enquanto vamos continuar com a planilha',0.98,'Imobiliária com 4 corretores. Achou cedo para trocar a planilha e preferiu esperar o ano que vem.','Segmento=Imobiliária|Equipe=4 corretores|Motivo da perda=vai esperar o ano que vem'],
+  ['c08','Igor Nascimento','Igor N.','(85) 90000-0060','','Barbearia Navalha de Ouro',1,'nina','','2026-10-29 08:12','2026-10-29 09:40','Tenho 4 cadeiras, abro de terça a sábado',0.22,'Barbearia com 4 cadeiras, abre de terça a sábado. Quer acabar com os horários vagos. Ainda estou perguntando quanto pode investir.','Segmento=Barbearia|Equipe=4 cadeiras|Horário=terça a sábado'],
+  ['c09','Joana Ribeiro','Joana Ribeiro','(11) 90000-0071','joana@lavanderiabolha.exemplo','Lavanderia Bolha',2,'voce','humano_tela','2026-10-22 16:45','2026-10-28 19:02','Pode me ligar amanhã cedo?',0.64,'Lavanderia de bairro com entrega. Quer agendar as coletas pelo WhatsApp. Você respondeu pela tela e ela pediu uma ligação.','Segmento=Lavanderia|Interesse=agendar coletas'],
+  ['c10','Kleber Souza','Kleber','(62) 90000-0083','kleber@agrosouza.exemplo','Agropecuária Souza',0,'nina','','2026-10-28 21:15','2026-10-28 21:16','Vocês atendem fora de Goiânia?',0.05,'Agropecuária no interior de Goiás. Perguntou se atendemos fora da capital.','Segmento=Agropecuária|Cidade=interior de Goiás'],
+  ['c11','Larissa Moura','Lari Moura','(11) 90000-0094','larissa@petcarinho.exemplo','Pet Shop Carinho',3,'nina','','2026-10-16 09:05','2026-10-28 15:33','Vou ver com a minha sócia e te falo até sexta',1.31,'Pet shop com banho e tosa. Gostou do plano e vai decidir com a sócia até sexta.','Segmento=Pet shop|Decisão=junto com a sócia'],
+  ['c12','Marcelo Pinto','Marcelo','(51) 90000-0105','marcelo@pintocontabil.exemplo','Pinto Contabilidade',4,'marina','','2026-09-29 13:00','2026-10-21 10:12','Contrato assinado e enviado',2.07,'Escritório de contabilidade com 8 pessoas. Assinou o contrato com a Marina.','Segmento=Contabilidade|Equipe=8 pessoas|Plano=Empresa'],
+  ['c13','Natália Freitas','Nati','(11) 90000-0116','','Escola de Idiomas Fala Fácil',1,'aguardando','audio_sem_transcricao','2026-10-29 07:58','2026-10-29 08:20','Áudio de 2 min',0.18,'Escola de idiomas. Mandou um áudio que não deu para transcrever, então passei para a equipe.','Segmento=Escola de idiomas'],
+  ['c14','Otávio Mendes','Otávio Mendes','(19) 90000-0127','otavio@mendesmoveis.exemplo','Mendes Móveis Planejados',2,'nina','','2026-10-24 10:20','2026-10-28 11:05','Atendemos umas 40 visitas por mês',0.86,'Loja de móveis planejados com cerca de 40 visitas por mês. Quer confirmar as visitas pelo WhatsApp.','Segmento=Móveis planejados|Volume=40 visitas por mês'],
+  ['c15','Patrícia Gomes','Paty Gomes','(11) 90000-0138','patricia@gomesestetica.exemplo','Gomes Estética Avançada',5,'nina','','2026-10-08 17:30','2026-10-15 09:10','Achei caro para o momento',0.74,'Clínica de estética. Achou o preço alto para o momento e encerrou a conversa.','Segmento=Estética|Motivo da perda=preço'],
+  ['c16','Rafael Duarte','Rafa Duarte','(21) 90000-0149','rafael@duartefitness.exemplo','Academia Duarte Fitness',3,'voce','','2026-10-18 12:00','2026-10-29 10:02','Se fechar hoje tem o desconto?',1.48,'Academia com 600 alunos. Você está negociando o desconto para fechar hoje.','Segmento=Academia|Porte=600 alunos'],
+  ['c17','Sabrina Lima','Sabrina','(11) 90000-0150','sabrina@limaadvocacia.exemplo','Lima e Associados Advocacia',1,'nina','','2026-10-27 09:40','2026-10-28 16:20','Somos 6 advogados no escritório',0.41,'Escritório de advocacia com 6 advogados. Quer lembrar os clientes de prazos e reuniões.','Segmento=Advocacia|Equipe=6 advogados'],
+  ['c18','Thiago Barros','Thiago B.','(81) 90000-0161','','Barros Climatização',0,'nina','','2026-10-29 06:52','2026-10-29 06:53','Bom dia, quanto custa?',0.03,'Empresa de climatização. Só perguntou o preço até agora.',''],
+  ['c19','Úrsula Campos','Úrsula','(11) 90000-0172','ursula@camposnutri.exemplo','Clínica Campos Nutrição',2,'aguardando','nina_passou','2026-10-25 14:00','2026-10-28 17:45','Preciso falar sobre integração com o meu sistema',0.93,'Clínica de nutrição. Precisa integrar com o sistema que já usa, e isso eu passo para a equipe.','Segmento=Nutrição|Pedido=integração com o sistema atual'],
+  ['c20','Vinícius Rocha','Vini','(31) 90000-0183','vinicius@rochaeventos.exemplo','Rocha Eventos',4,'nina','','2026-10-10 11:11','2026-10-26 14:30','Pode cobrar no boleto',1.95,'Empresa de eventos. Fechou o plano Empresa e paga por boleto.','Segmento=Eventos|Pagamento=boleto'],
+  ['c21','Wesley Martins','Wesley','(11) 90000-0194','wesley@martinsautopecas.exemplo','Martins Autopeças',1,'nina','','2026-10-26 15:25','2026-10-27 10:10','Uso um caderno hoje',0.37,'Loja de autopeças que hoje anota tudo num caderno. Está respondendo as perguntas de qualificação.','Segmento=Autopeças|Hoje usa=caderno'],
+  ['c22','Yasmin Teixeira','Yas Teixeira','(48) 90000-0205','yasmin@teixeirafotografia.exemplo','Teixeira Fotografia',3,'marina','','2026-10-19 10:30','2026-10-28 18:15','Recebi a proposta, achei justa',1.22,'Estúdio de fotografia. Recebeu a proposta da Marina e achou justa.','Segmento=Fotografia'],
+  ['c23','André Vieira','André V.','(11) 90000-0216','andre@vieiradelivery.exemplo','Vieira Delivery',5,'nina','','2026-09-30 19:20','2026-10-12 11:00','Não tenho mais interesse',0.51,'Delivery de marmitas. Disse que não tem mais interesse.','Segmento=Delivery|Motivo da perda=sem interesse'],
+  ['c24','Beatriz Nunes','Bia Nunes','(11) 90000-0227','beatriz@nunesodonto.exemplo','Nunes Odontologia',2,'nina','','2026-10-23 08:30','2026-10-29 09:12','Quero ver uma demonstração',0.88,'Consultório odontológico. Pediu uma demonstração antes de decidir.','Segmento=Odontologia|Pedido=demonstração'],
+  ['c25','Caio Fernandes','Caio','(27) 90000-0238','','Fernandes Materiais de Construção',0,'aguardando','erro_provedor','2026-10-29 09:05','2026-10-29 09:06','Oi, vi o anúncio de vocês',0.02,'Loja de materiais de construção. Chegou pelo anúncio, mas o provedor de IA falhou antes da minha primeira resposta.',''],
+  ['c26','Daniela Rocha','Dani Rocha','(11) 90000-0249','daniela@rochabeleza.exemplo','Espaço Rocha Beleza',4,'voce','','2026-10-06 10:45','2026-10-20 16:00','Já fiz o primeiro pagamento',1.77,'Salão de beleza que fechou com você. Já fez o primeiro pagamento.','Segmento=Beleza|Plano=Estúdio'],
+  ['c27','Eduardo Lima','Edu Lima','(71) 90000-0250','eduardo@limahamburgueria.exemplo','Lima Hamburgueria',1,'nina','','2026-10-28 12:10','2026-10-29 07:30','Funcionamos só à noite',0.29,'Hamburgueria que funciona só à noite. Quer automatizar as reservas.','Segmento=Hamburgueria|Horário=só à noite'],
+  ['c28','Flávia Antunes','Flávia','(11) 90000-0261','flavia@antunespsicologia.exemplo','Consultório Antunes Psicologia',3,'nina','','2026-10-17 14:50','2026-10-27 10:40','Preciso que o lembrete seja discreto',1.04,'Consultório de psicologia. Pediu que o lembrete seja discreto, sem citar a consulta.','Segmento=Psicologia|Pedido=lembrete discreto'],
+  ['c29','Henrique Dias','Henrique','(61) 90000-0272','henrique@diasimport.exemplo','Dias Importadora',5,'nina','','2026-10-01 09:30','2026-10-09 15:00','Fechamos com outra empresa',0.66,'Importadora. Fechou com outra empresa.','Segmento=Importação|Motivo da perda=fechou com outra empresa'],
+  ['c30','Isabela Costa','Isa Costa','(11) 90000-0283','','Costa Doces Finos',0,'nina','','2026-10-29 10:20','2026-10-29 10:21','Vocês têm teste grátis?',0.04,'Doceria. Perguntou se tem teste grátis.','Segmento=Doceria'],
+  ['c31','Gabriel Moreira','Gabriel','(11) 90000-0294','gabriel@moreiratransportes.exemplo','Moreira Transportes',2,'nina','','2026-10-21 13:00','2026-10-28 14:00','Temos 12 caminhões rodando',0.79,'Transportadora com 12 caminhões. Quer agendar as coletas pelo WhatsApp.','Segmento=Transporte|Frota=12 caminhões']
+];
+
+/* O perfil bem completo: a Juliana. */
+const JULIANA = {
+  resumo: 'Sócia da Clínica Sorriso Pleno, com 3 dentistas. Quer agenda online com lembrete no WhatsApp para acabar com as faltas. Investe até R$ 600 por mês, aceitou a proposta com metade da implantação e hoje pediu para parcelar os R$ 450 restantes em 3 vezes. Disse que fecha esta semana.',
+  obs: 'Prefere contato de manhã. O sócio, Dr. Renato, é quem assina o contrato.',
+  campos: [['Segmento', 'Odontologia', 1], ['Equipe', '3 dentistas e 2 recepcionistas', 1], ['Dor', 'confirmação manual e faltas', 1], ['Orçamento', 'até R$ 600 por mês', 2], ['Prazo', 'começar em novembro', 2], ['Decisão', 'ela é sócia e decide', 2], ['Pagamento', 'implantação em 3 vezes', 4]],
+  /* custo de IA por capítulo: proposta, precisa de dado novo (a soma das rodadas dentro de cada etapa) */
+  custoCaps: [0.21, 0.38, 0.52, 0.75],
+  ev: [
+    { q: '2026-10-14 09:12', t: 'msg', o: 'lead', k: 'texto', x: 'Oi! Vi o anúncio de vocês no Instagram. Vocês fazem agenda online para clínica odontológica?' },
+    { q: '2026-10-14 09:12', t: 'msg', o: 'nina', k: 'texto', x: 'Oi, Juliana! Sou a Nina, da Empresa Exemplo. Fazemos sim, com lembrete automático pelo WhatsApp. Quantos dentistas atendem na clínica hoje?', st: 'lida' },
+    { q: '2026-10-14 09:15', t: 'msg', o: 'lead', k: 'audio', dur: 38, onda: 0, x: 'Então, a gente é em três dentistas e duas recepcionistas. Hoje a agenda fica numa planilha e a recepção confirma tudo por telefone, um por um. Toma a manhã inteira e mesmo assim tem muita falta.' },
+    { q: '2026-10-14 09:16', t: 'msg', o: 'nina', k: 'texto', x: 'Entendi. A confirmação manual é justamente o que a gente resolve. Posso te fazer três perguntas rápidas para indicar o plano certo?', st: 'lida' },
+    { q: '2026-10-14 09:40', t: 'msg', o: 'lead', k: 'texto', x: 'Pode sim' },
+    { q: '2026-10-14 09:40', t: 'etapa', de: 0, para: 1, quem: 'Nina' },
+    { q: '2026-10-14 09:41', t: 'msg', o: 'nina', k: 'texto', x: 'Como vocês agendam hoje? Se tiver um print, ajuda bastante.', st: 'lida' },
+    { q: '2026-10-14 09:52', t: 'msg', o: 'lead', k: 'imagem', nome: 'agenda-atual.jpg', leg: 'Essa é a nossa planilha. Não repara.' },
+    { q: '2026-10-14 09:52', t: 'msg', o: 'lead', k: 'apagada' },
+    { q: '2026-10-14 09:53', t: 'msg', o: 'nina', k: 'texto', x: 'Já vi muita planilha assim, fica tranquila. Quanto vocês pensam em investir por mês numa solução?', st: 'lida' },
+    { q: '2026-10-15 09:58', t: 'msg', o: 'lead', k: 'texto', x: 'Até uns 600 por mês. Queria começar em novembro, antes da campanha de fim de ano. A decisão é minha, sou sócia.' },
+    { q: '2026-10-15 10:02', t: 'msg', o: 'lead', k: 'video', nome: 'recepcao.mp4', dur: 21, leg: 'Nossa recepção, para você ter ideia do movimento' },
+    { q: '2026-10-15 10:05', t: 'etapa', de: 1, para: 2, quem: 'Nina' },
+    { q: '2026-10-15 10:06', t: 'msg', o: 'nina', k: 'texto', x: 'Pelo que você me contou, o plano Clínica atende vocês: R$ 549 por mês, com lembretes ilimitados. A implantação é R$ 900, uma vez só.', st: 'lida' },
+    { q: '2026-10-15 10:31', t: 'msg', o: 'lead', k: 'texto', x: 'Consegue 30% de desconto na mensalidade? Tem outra empresa oferecendo mais barato.' },
+    { q: '2026-10-15 10:31', t: 'humano', motivo: 'nina_passou' },
+    { q: '2026-10-15 11:09', t: 'assumiu', quem: 'Marina (atendente)' },
+    { q: '2026-10-15 11:10', t: 'msg', o: 'tela', k: 'texto', x: 'Oi, Juliana, aqui é a Marina. Desconto de 30% não consigo, mas consigo tirar metade da implantação se fecharmos até dia 31. Te mando a proposta.', st: 'lida', ed: true },
+    { q: '2026-10-15 11:12', t: 'msg', o: 'tela', k: 'doc', nome: 'Proposta-Sorriso-Pleno.pdf', info: '248 KB · 3 páginas', st: 'lida' },
+    { q: '2026-10-16 08:30', t: 'msg', o: 'cel', k: 'texto', x: 'Bom dia, Juliana! Aqui é o Paulo, do comercial. Qualquer dúvida sobre a proposta, pode chamar.', st: 'lida' },
+    { q: '2026-10-16 12:40', t: 'msg', o: 'lead', k: 'fig' },
+    { q: '2026-10-21 16:18', t: 'msg', o: 'lead', k: 'texto', x: 'Meu sócio gostou. Vamos negociar a forma de pagamento.' },
+    { q: '2026-10-21 16:20', t: 'etapa', de: 2, para: 3, quem: 'Marina (atendente)' },
+    { q: '2026-10-22 09:00', t: 'devolveu', quem: 'Marina (atendente)' },
+    { q: '2026-10-27 10:00', t: 'msg', o: 'nina', k: 'texto', x: 'Juliana, conseguiu ver a forma de pagamento com o seu sócio?', st: 'falhou', id: 'f1' },
+    { q: '2026-10-29 10:14', t: 'msg', o: 'lead', k: 'audio', dur: 12, onda: 9, x: 'Oi, Nina. Dá para parcelar os 450 da implantação em três vezes? Se der, a gente fecha esta semana.' },
+    { q: '2026-10-29 10:16', t: 'msg', o: 'nina', k: 'texto', x: 'Dá sim: três de R$ 150. Quer que eu já prepare o contrato?', st: 'entregue' }
+  ]
+};
+/* O perfil quase vazio: o Bruno, que acabou de chegar. */
+const BRUNO = {
+  ev: [
+    { q: '2026-10-29 10:41', t: 'msg', o: 'lead', k: 'texto', x: 'Bom dia, queria saber o preço' },
+    { q: '2026-10-29 10:42', t: 'msg', o: 'nina', k: 'texto', x: 'Bom dia, Bruno! Sou a Nina, da Empresa Exemplo. O preço depende do tamanho da operação. Qual é o ramo da sua empresa?', st: 'entregue' }
+  ]
+};
+/* Mais 3 histórias escritas à mão: um Ganho, um Perdido e uma falha. */
+const HIST = {
+  c04: [
+    { q: '2026-10-28 18:05', t: 'msg', o: 'lead', k: 'texto', x: 'Boa noite. Tenho uma oficina e queria lembrar os clientes da revisão.' },
+    { q: '2026-10-28 18:06', t: 'msg', o: 'nina', k: 'texto', x: 'Boa noite, Diego! Sou a Nina, da Empresa Exemplo. Dá para fazer isso, sim. Quantos mecânicos trabalham com você?', st: 'lida' },
+    { q: '2026-10-28 18:20', t: 'msg', o: 'lead', k: 'texto', x: 'Somos 5 mecânicos.' },
+    { q: '2026-10-28 18:21', t: 'etapa', de: 0, para: 1, quem: 'Nina' },
+    { q: '2026-10-28 18:22', t: 'msg', o: 'nina', k: 'texto', x: 'E como vocês avisam o cliente hoje? Se tiver uma lista ou planilha, pode me mandar.', st: 'lida' },
+    { q: '2026-10-29 08:46', t: 'msg', o: 'lead', k: 'imagem', nome: 'lista-de-revisoes.jpg', leg: 'É essa a lista' },
+    { q: '2026-10-29 08:47', t: 'msg', o: 'lead', k: 'texto', x: 'Mandei o que preciso, vê aí' },
+    { q: '2026-10-29 08:47', t: 'humano', motivo: 'sem_credito' }
+  ],
+  c12: [
+    { q: '2026-09-29 13:00', t: 'msg', o: 'lead', k: 'texto', x: 'Boa tarde! Vocês atendem escritório de contabilidade? Queria parar de cobrar documento de cliente na mão.' },
+    { q: '2026-09-29 13:01', t: 'msg', o: 'nina', k: 'texto', x: 'Boa tarde, Marcelo! Sou a Nina, da Empresa Exemplo. Atendemos sim. Quantas pessoas trabalham no escritório?', st: 'lida' },
+    { q: '2026-09-29 13:20', t: 'msg', o: 'lead', k: 'texto', x: 'Somos 8 pessoas, com uns 120 clientes.' },
+    { q: '2026-09-29 13:21', t: 'etapa', de: 0, para: 1, quem: 'Nina' },
+    { q: '2026-09-29 13:22', t: 'msg', o: 'nina', k: 'texto', x: 'E hoje, como vocês lembram os clientes de mandar os documentos do mês?', st: 'lida' },
+    { q: '2026-09-30 09:10', t: 'msg', o: 'lead', k: 'texto', x: 'Por e-mail e telefone. Metade esquece.' },
+    { q: '2026-09-30 09:12', t: 'etapa', de: 1, para: 2, quem: 'Nina' },
+    { q: '2026-09-30 09:13', t: 'msg', o: 'nina', k: 'texto', x: 'Para 8 pessoas, o plano Empresa é o indicado: lembretes ilimitados e um relatório de quem já mandou. Quer ver os valores?', st: 'lida' },
+    { q: '2026-09-30 09:40', t: 'msg', o: 'lead', k: 'texto', x: 'Quero, mas preciso de nota fiscal e contrato anual.' },
+    { q: '2026-09-30 09:40', t: 'humano', motivo: 'nina_passou' },
+    { q: '2026-09-30 10:05', t: 'assumiu', quem: 'Marina (atendente)' },
+    { q: '2026-09-30 10:07', t: 'msg', o: 'tela', autor: 'Marina', k: 'texto', x: 'Oi, Marcelo, aqui é a Marina. Faço o contrato anual com nota, sim. Te mando a proposta agora.', st: 'lida' },
+    { q: '2026-09-30 10:09', t: 'msg', o: 'tela', autor: 'Marina', k: 'doc', nome: 'Proposta-Pinto-Contabilidade.pdf', info: '212 KB · 2 páginas', st: 'lida' },
+    { q: '2026-10-02 15:30', t: 'etapa', de: 2, para: 3, quem: 'Marina (atendente)' },
+    { q: '2026-10-14 11:00', t: 'msg', o: 'lead', k: 'texto', x: 'Os sócios aprovaram. Pode mandar o contrato.' },
+    { q: '2026-10-14 11:20', t: 'msg', o: 'tela', autor: 'Marina', k: 'doc', nome: 'Contrato-Pinto-Contabilidade.pdf', info: '180 KB · 6 páginas', st: 'lida' },
+    { q: '2026-10-21 10:10', t: 'msg', o: 'lead', k: 'doc', nome: 'Contrato-assinado.pdf', info: '1,2 MB · 6 páginas' },
+    { q: '2026-10-21 10:11', t: 'msg', o: 'lead', k: 'texto', x: 'Contrato assinado e enviado' },
+    { q: '2026-10-21 10:12', t: 'etapa', de: 3, para: 4, quem: 'Marina (atendente)' }
+  ],
+  c15: [
+    { q: '2026-10-08 17:30', t: 'msg', o: 'lead', k: 'texto', x: 'Oi! Quero automatizar a confirmação das sessões da clínica.' },
+    { q: '2026-10-08 17:31', t: 'msg', o: 'nina', k: 'texto', x: 'Oi, Patrícia! Sou a Nina, da Empresa Exemplo. Consigo ajudar, sim. Quantas sessões vocês fazem por semana?', st: 'lida' },
+    { q: '2026-10-08 18:02', t: 'msg', o: 'lead', k: 'audio', dur: 18, onda: 13, x: 'Umas noventa sessões por semana, entre limpeza de pele e laser. A recepção perde muito tempo confirmando.' },
+    { q: '2026-10-08 18:03', t: 'etapa', de: 0, para: 1, quem: 'Nina' },
+    { q: '2026-10-08 18:04', t: 'msg', o: 'nina', k: 'texto', x: 'Com esse volume, o plano Clínica resolve: R$ 549 por mês, com lembretes ilimitados. Faz sentido para vocês?', st: 'lida' },
+    { q: '2026-10-15 09:05', t: 'msg', o: 'nina', k: 'texto', x: 'Patrícia, conseguiu pensar no plano?', st: 'lida' },
+    { q: '2026-10-15 09:10', t: 'msg', o: 'lead', k: 'texto', x: 'Achei caro para o momento' },
+    { q: '2026-10-15 09:10', t: 'etapa', de: 1, para: 5, quem: 'Nina' }
+  ]
+};
+const ONDA = [30, 52, 74, 46, 88, 62, 36, 70, 94, 58, 40, 76, 50, 84, 66, 32, 60, 90, 54, 38, 72, 48, 80, 64, 34, 56, 44, 28];
+/* a "imagem" de exemplo: a planilha de agenda da clínica, desenhada (h: cabeçalho, f: horário marcado, x: falta) */
+const PLANILHA = 'hhhhhh' + 'hf.f.x' + 'h.ff.f' + 'hx.f.f' + 'hff.x.' + 'h.f.ff' + 'hf.x.f';
+const PIS = 'M8 5v14l11-7z';
+const PAUSA = 'M7 5h3v14H7zM14 5h3v14h-3z';
+const IC = {
+  seta: 'M5 12h14M13 6l6 6-6 6',
+  check: 'M20 6 9 17l-5-5',
+  x: 'M18 6 6 18M6 6l12 12',
+  pessoa: 'M7 8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M20 21a8 8 0 0 0-16 0',
+  volta: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
+  fila: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 7v5l3 2',
+  enviada: 'M20 6 9 17l-5-5',
+  dupla: 'M18 7 8 17l-4-4M22 7l-8 8',
+  falhou: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01',
+  abaixo: 'm6 9 6 6 6-6',
+  acima: 'm18 15-6-6-6 6'
+};
+/* ===== datas e textos ===== */
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MES_L = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function dt(s) {
+  const partes = s.split(' ');
+  const d = partes[0].split('-').map(Number);
+  const h = (partes[1] || '00:00').split(':').map(Number);
+  return new Date(d[0], d[1] - 1, d[2], h[0], h[1]);
+}
+function dois(n) { return String(n).padStart(2, '0'); }
+function hhmm(d) { return dois(d.getHours()) + ':' + dois(d.getMinutes()); }
+function diasCal(a, b) {
+  const x = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+  const y = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+  return Math.round((y - x) / 864e5);
+}
+function dataCurta(d) { return d.getDate() + ' ' + MES[d.getMonth()]; }
+function quando(d) {
+  const n = diasCal(d, AGORA);
+  if (n <= 0) return 'hoje, ' + hhmm(d);
+  if (n === 1) return 'ontem, ' + hhmm(d);
+  return dataCurta(d) + ', ' + hhmm(d);
+}
+function quandoLista(d) {
+  const n = diasCal(d, AGORA);
+  if (n <= 0) return hhmm(d);
+  if (n === 1) return 'ontem';
+  if (n < 7) return SEMANA[d.getDay()];
+  return dataCurta(d);
+}
+function diaLongo(d) {
+  const n = diasCal(d, AGORA);
+  const base = d.getDate() + ' de ' + MES_L[d.getMonth()];
+  if (n <= 0) return 'Hoje, ' + base;
+  if (n === 1) return 'Ontem, ' + base;
+  return maiusc(SEMANA[d.getDay()]) + ', ' + base;
+}
+function dataCompleta(d) { return d.getDate() + ' de ' + MES_L[d.getMonth()] + ' de ' + d.getFullYear() + ', ' + hhmm(d); }
+function duracao(ms) {
+  const min = Math.max(1, Math.round(ms / 6e4));
+  if (min < 60) return min + ' min';
+  if (min < 1410) { const h = Math.round(min / 60); return h + (h === 1 ? ' hora' : ' horas'); }
+  const d = Math.max(1, Math.floor(min / 1440));
+  return d + (d === 1 ? ' dia' : ' dias');
+}
+function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + dois(s % 60); }
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+function iniciais(n) {
+  const p = String(n || '').trim().split(/\s+/).filter(Boolean);
+  if (!p.length) return '?';
+  return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+}
+function primeiro(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''); }
+function soDig(s) { return String(s || '').replace(/\D/g, ''); }
+function camposDe(s) {
+  if (!s) return [];
+  return s.split('|').map(function (x) { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1), 0]; });
+}
+function maiusc(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+const BASE = CRUA.map(function (r) {
+  return { id: r[0], nome: r[1], wpp: r[2], tel: r[3], email: r[4], empresa: r[5], etapa: r[6], atende: r[7], motivo: r[8], entrada: dt(r[9]), ultima: dt(r[10]), ultimaMsg: r[11], custo: r[12], resumo: r[13], campos: camposDe(r[14]), obs: '' };
+});
+BASE[0].resumo = JULIANA.resumo;
+BASE[0].campos = JULIANA.campos;
+BASE[0].obs = JULIANA.obs;
+
+/* falhas operacionais: a Nina parou por um problema, não por decisão dela */
+const FALHAS = { chave_invalida: 1, sem_credito: 1, audio_sem_transcricao: 1, limite_passos: 1, erro_provedor: 1 };
+function ehFalha(m) { return !!FALHAS[m]; }
+function nomeHumano(at) { return at === 'marina' ? 'Marina (atendente)' : at === 'voce' ? 'Você' : ''; }
+/* a resposta do lead a uma pergunta de qualificação, tirada dos campos que a Nina preencheu */
+function respostaDeCampo(c) {
+  const f = c.campos.find(function (x) { return x[0] !== 'Segmento' && x[0] !== 'Motivo da perda' && x[0] !== 'Plano'; });
+  if (!f) return 'Equipe pequena. Pode perguntar o que precisar.';
+  return /\s/.test(f[1]) ? maiusc(f[1]) + '.' : maiusc(f[0]) + ': ' + f[1] + '.';
+}
+function comHora(lista) { return lista.map(function (e) { return Object.assign({}, e, { at: dt(e.q) }); }); }
+
+/* A história de um contato: a Juliana, o Bruno, o Diego, o Marcelo e a Patrícia são escritos à mão; os outros seguem o caminho de etapas deles. */
+function eventosBase(c) {
+  const criado = { at: c.entrada, t: 'criado' };
+  if (c.id === 'c01') return [criado].concat(comHora(JULIANA.ev));
+  if (c.id === 'c02') return [criado].concat(comHora(BRUNO.ev));
+  if (HIST[c.id]) return [criado].concat(comHora(HIST[c.id]));
+  const ev = [criado];
+  const t0 = c.entrada.getTime();
+  const t1 = c.ultima.getTime();
+  const span = Math.max(t1 - t0, 120000);
+  const pn = primeiro(c.nome);
+  const ola = 'Oi, ' + pn + '! Sou a Nina, da Empresa Exemplo. Me conta um pouco da sua empresa?';
+  const ultimaLead = c.motivo === 'audio_sem_transcricao'
+    ? { t: 'msg', o: 'lead', k: 'audio', dur: 134, onda: 4, x: '' }
+    : { t: 'msg', o: 'lead', k: 'texto', x: c.ultimaMsg };
+  if (c.etapa === 0) {
+    ev.push(Object.assign({ at: c.entrada }, ultimaLead));
+    if (c.atende === 'aguardando') ev.push({ at: c.ultima, t: 'humano', motivo: c.motivo });
+    else ev.push({ at: c.ultima, t: 'msg', o: 'nina', k: 'texto', x: ola, st: 'entregue' });
+    return ev;
+  }
+  const seg = (c.campos.find(function (x) { return x[0] === 'Segmento'; }) || [])[1];
+  ev.push({ at: c.entrada, t: 'msg', o: 'lead', k: 'texto', x: 'Oi, vi o anúncio de vocês e queria saber mais.' });
+  ev.push({ at: new Date(t0 + 60000), t: 'msg', o: 'nina', k: 'texto', x: ola, st: 'lida' });
+  if (seg) ev.push({ at: new Date(t0 + 240000), t: 'msg', o: 'lead', k: 'texto', x: 'Meu ramo é ' + seg.toLowerCase() + '.' });
+  const caminho = c.etapa === 5 ? [0, 1, 5] : c.etapa === 4 ? [0, 1, 2, 3, 4] : [0, 1, 2, 3].slice(0, c.etapa + 1);
+  const hum = nomeHumano(c.atende);
+  const final = c.etapa >= 4;
+  const n = caminho.length;
+  const tH = t0 + span * 0.7;
+  const T = [t0];
+  for (let k = 1; k < n; k++) {
+    const para = caminho[k];
+    const porHumano = !!hum && para >= 3;
+    let t = t0 + span * (0.08 + 0.55 * k / n);
+    if (porHumano) t = tH + span * 0.06 + k * 60000;
+    if (final && k === n - 1) t = t1;
+    T.push(t);
+    ev.push({ at: new Date(t), t: 'etapa', de: caminho[k - 1], para: para, quem: porHumano ? hum : 'Nina' });
+  }
+  /* um par de mensagens (pergunta e resposta) em cada etapa do meio, para a história não ficar vazia */
+  for (let j = 1; j < n - 1; j++) {
+    const a = T[j], b = T[j + 1];
+    const t1p = new Date(a + (b - a) * 0.2), t2p = new Date(a + (b - a) * 0.5);
+    const et = caminho[j];
+    const pelaTela = !!hum && t1p.getTime() > tH + 660000;
+    const autor = hum === 'Você' ? 'Você' : 'Marina';
+    const lado = pelaTela ? { o: 'tela', autor: autor } : { o: 'nina' };
+    if (et === 1) {
+      ev.push(Object.assign({ at: t1p, t: 'msg', k: 'texto', x: 'Para eu indicar o plano certo: qual é o tamanho da operação hoje?', st: 'lida' }, lado));
+      ev.push({ at: t2p, t: 'msg', o: 'lead', k: 'texto', x: respostaDeCampo(c) });
+    } else if (et === 2) {
+      ev.push(Object.assign({ at: t1p, t: 'msg', k: 'texto', x: 'Pelo que você me contou, tenho um plano que encaixa. Quer que eu mande os valores?', st: 'lida' }, lado));
+      ev.push({ at: t2p, t: 'msg', o: 'lead', k: 'texto', x: 'Pode mandar.' });
+    } else if (et === 3) {
+      ev.push(Object.assign({ at: t1p, t: 'msg', k: 'texto', x: 'Te mandei a proposta. Ficou alguma dúvida?', st: 'lida' }, lado));
+      ev.push({ at: t2p, t: 'msg', o: 'lead', k: 'texto', x: 'Tudo certo. Vamos seguir.' });
+    }
+  }
+  if (hum) {
+    if (c.motivo !== 'humano_tela') ev.push({ at: new Date(tH), t: 'humano', motivo: 'nina_passou' });
+    ev.push({ at: new Date(tH + 600000), t: 'assumiu', quem: hum });
+    const intro = hum === 'Você'
+      ? 'Oi, ' + pn + '. Sou da equipe da Empresa Exemplo e vou seguir com você por aqui.'
+      : 'Oi, ' + pn + '. Aqui é a Marina, da Empresa Exemplo. Vou seguir com você por aqui.';
+    ev.push({ at: new Date(tH + 660000), t: 'msg', o: 'tela', autor: hum === 'Você' ? 'Você' : 'Marina', k: 'texto', x: intro, st: 'lida' });
+  }
+  ev.push(Object.assign({ at: new Date(final ? t1 - 60000 : t1) }, ultimaLead));
+  if (c.atende === 'aguardando') ev.push({ at: c.ultima, t: 'humano', motivo: c.motivo });
+  return ev;
+}
+
+/* Cada mudança de etapa abre um capítulo; o capítulo guarda o evento que o abriu (quem moveu e quando). */
+function montarCaps(c, eventos) {
+  const ord = eventos.slice().sort(function (a, b) { return a.at - b.at; });
+  const caps = [];
+  let atual = { etapa: 0, ini: c.entrada, ev: [], entrou: null };
+  ord.forEach(function (e) {
+    if (e.t === 'etapa') {
+      atual.ev.push(e);
+      atual.fim = e.at;
+      caps.push(atual);
+      atual = { etapa: e.para, ini: e.at, ev: [], entrou: e };
+    } else {
+      atual.ev.push(e);
+    }
+  });
+  atual.fim = null;
+  caps.push(atual);
+  return caps;
+}
+const PLAN = PLANILHA.split('').map(function (ch) { return { c: ch === '.' ? '' : ch }; });
+const ST = {
+  na_fila: { ic: IC.fila, cl: '', vis: '', sr: 'Na fila' },
+  enviando: { ic: IC.fila, cl: '', vis: 'Enviando', sr: '' },
+  enviada: { ic: IC.enviada, cl: '', vis: '', sr: 'Enviada' },
+  entregue: { ic: IC.dupla, cl: '', vis: '', sr: 'Entregue' },
+  lida: { ic: IC.dupla, cl: 'st-lida', vis: 'lida', sr: '' },
+  falhou: { ic: IC.falhou, cl: 'st-falhou', vis: 'Não enviada', sr: '' }
+};
+const ATALHOS = ['Quem está esperando um humano?', 'Resuma o contato aberto', 'Quem chegou hoje?', 'Quem virou cliente este mês?'];
+const TIPO_MIDIA = { audio: 'Áudio', imagem: 'Imagem', video: 'Vídeo', doc: 'Documento', fig: 'Figurinha' };
+/* Os rótulos de pessoa dependem de quem está vendo: no "Ver como: atendente", a conta é a Marina. */
+function quemVisto(nome, papel) {
+  if (papel !== 'atendente') return nome;
+  if (nome === 'Você') return 'O admin';
+  if (nome === 'Marina' || nome === 'Marina (atendente)') return 'Você';
+  return nome;
+}
+function quemObj(nome, papel) {
+  const v = quemVisto(nome, papel);
+  return v === 'Você' ? 'você' : v === 'O admin' ? 'o admin' : 'a Marina';
+}
+function porQuem(nome, papel) {
+  if (nome === 'Nina') return 'pela Nina';
+  if (nome === 'sistema') return 'pelo sistema';
+  const v = quemVisto(nome, papel);
+  return v === 'Você' ? 'por você' : v === 'O admin' ? 'pelo admin' : 'pela Marina';
+}
+function rotAtende(at, papel) {
+  if (papel === 'atendente') return at === 'marina' ? 'Com você (Marina)' : 'Com o admin';
+  return at === 'marina' ? 'Com Marina (atendente)' : 'Com você';
+}
+function iniAtende(at, papel) {
+  if (papel === 'atendente') return at === 'marina' ? 'MA' : 'AD';
+  return at === 'marina' ? 'MA' : 'VC';
+}
+function atendeTxt(x, papel) {
+  if (x.atende === 'aguardando') return (ehFalha(x.motivo) ? 'a Nina parou por um problema: ' : 'aguardando humano: ') + MOTIVOS[x.motivo];
+  if (x.atende === 'marina' || x.atende === 'voce') return rotAtende(x.atende, papel).toLowerCase();
+  return 'com a Nina';
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      sel: 'c01', busca: '', fEtapa: -1, fAtende: 'todos', fEntrada: 'todas', ordem: 'recente',
+      papel: 'admin', vazio: false, carregando: true, pane: 'lista', sec: 'historia',
+      abertos: {}, filtroHist: 'tudo', entrada: 0, alvo: '', filtrosAbertos: false, resumoAberto: false,
+      fichaEd: false, rNome: '', rEmail: '', rEmpresa: '', fichaErro: '',
+      obsEd: false, obsRascunho: '', menuEtapa: false, confirmarApagar: false, lb: null, lbOrigem: '',
+      audioKey: null, tocando: false, pos: 0, transFechadas: {}, reenvio: {},
+      extras: {}, over: {}, apagados: {}, relogio: 0, toast: '', anuncio: '', idsAbertos: false,
+      np: 'fechado', npMsgs: [], npDig: false, npOcupada: false, novidade: false
+    };
+    this.timers = [];
+    this.tick = null;
+    this.toastT = null;
+  }
+  componentDidMount() { this.later(() => { this.setState({ carregando: false }); this.jornadaAoFim(); }, 850); }
+  /* no celular, a jornada rola de lado até a etapa atual */
+  jornadaAoFim() {
+    this.later(() => { const t = document.getElementById('jor-trilho'); if (t) t.scrollLeft = t.scrollWidth; }, 60);
+  }
+  /* o anel azul que mostra onde a pessoa chegou depois de um salto */
+  marcarAlvo(id) {
+    this.setState({ alvo: id });
+    if (this.alvoT) clearTimeout(this.alvoT);
+    this.alvoT = this.later(() => { if (this.state.alvo === id) this.setState({ alvo: '' }); }, 1400);
+  }
+  componentWillUnmount() {
+    this.timers.forEach(clearTimeout);
+    this.timers = [];
+    this.pararAudio();
+  }
+  later(fn, ms) {
+    const t = setTimeout(() => { this.timers = this.timers.filter((x) => x !== t); fn(); }, ms);
+    this.timers.push(t);
+    return t;
+  }
+  mov() { try { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } }
+  estreito() { try { return window.matchMedia('(max-width: 1179px)').matches; } catch (e) { return false; } }
+  celular() { try { return window.matchMedia('(max-width: 899px)').matches; } catch (e) { return false; } }
+  resolverFalha() { this.avisar('No app, isto abre Configuração na parte da IA, onde o admin troca a chave ou põe crédito.'); }
+  /* prende o Tab entre o primeiro e o último botão de um diálogo */
+  prender(ev, primeiro, ultimo) {
+    if (ev.key !== 'Tab') return;
+    const at = document.activeElement ? document.activeElement.id : '';
+    if (ev.shiftKey && (at === primeiro || !at || at === 'lb' || at === 'dlg-apagar')) { ev.preventDefault(); this.focar(ultimo, 0); }
+    else if (!ev.shiftKey && at === ultimo) { ev.preventDefault(); this.focar(primeiro, 0); }
+  }
+  focar(id, ms) { this.later(() => { const el = document.getElementById(id); if (el && !el.disabled) el.focus(); }, ms || 40); }
+  avisar(txt) {
+    if (this.toastT) clearTimeout(this.toastT);
+    this.setState({ toast: txt, anuncio: txt });
+    this.toastT = this.later(() => this.setState({ toast: '' }), 4200);
+  }
+
+  /* ---------- dados ---------- */
+  contatos() {
+    const s = this.state;
+    return BASE.filter((c) => !s.apagados[c.id]).map((c) => {
+      const x = Object.assign({}, c, s.over[c.id] || {});
+      const ex = s.extras[c.id] || [];
+      if (ex.length && ex[ex.length - 1].at > x.ultima) x.ultima = ex[ex.length - 1].at;
+      return x;
+    });
+  }
+  atualC() { const s = this.state; return s.vazio ? null : this.contatos().find((x) => x.id === s.sel) || null; }
+  eventos(c, ex) {
+    const s = this.state;
+    const base = BASE.find((b) => b.id === c.id);
+    const extras = ex || s.extras[c.id] || [];
+    return eventosBase(base).concat(extras).map((e) => {
+      const k = c.id + ':' + e.id;
+      return e.id && s.reenvio[k] ? Object.assign({}, e, { st: s.reenvio[k] }) : e;
+    });
+  }
+  filtrar(lista, semEtapa) {
+    const s = this.state;
+    const q = norm(s.busca.trim());
+    const qd = soDig(s.busca);
+    return lista.filter((c) => {
+      if (!semEtapa && s.fEtapa >= 0 && c.etapa !== s.fEtapa) return false;
+      if (s.fAtende !== 'todos' && c.atende !== s.fAtende) return false;
+      if (s.fEntrada !== 'todas') {
+        const d = diasCal(c.entrada, AGORA);
+        const lim = s.fEntrada === 'hoje' ? 0 : s.fEntrada === '7' ? 6 : 29;
+        if (d > lim) return false;
+      }
+      if (q) {
+        const alvo = norm([c.nome, c.wpp, c.empresa, c.email].join(' '));
+        if (alvo.indexOf(q) < 0 && !(qd.length >= 3 && soDig(c.tel).indexOf(qd) >= 0)) return false;
+      }
+      return true;
+    });
+  }
+  ordenar(l) {
+    const o = this.state.ordem;
+    const a = l.slice();
+    if (o === 'nome') a.sort((x, y) => x.nome.localeCompare(y.nome, 'pt-BR'));
+    else if (o === 'entrada') a.sort((x, y) => y.entrada - x.entrada);
+    else a.sort((x, y) => y.ultima - x.ultima);
+    return a;
+  }
+
+  /* ---------- ações ---------- */
+  escolher(id) {
+    const s = this.state;
+    const mudou = id !== s.sel;
+    this.pararAudio();
+    this.setState({
+      sel: id, pane: 'perfil', menuEtapa: false, fichaEd: false, obsEd: false, fichaErro: '', idsAbertos: false,
+      audioKey: null, tocando: false, pos: 0, sec: mudou ? 'historia' : s.sec, resumoAberto: mudou ? false : s.resumoAberto,
+      entrada: mudou ? s.entrada + 1 : s.entrada, alvo: ''
+    });
+    const estreito = this.estreito();
+    this.later(() => {
+      const art = document.getElementById('perfil');
+      /* em qualquer largura: se a pessoa estava no meio de outra história, o novo perfil abre do começo */
+      if (art && (estreito || (mudou && art.getBoundingClientRect().top < 92))) art.scrollIntoView({ block: 'start' });
+      if (estreito) { const el = document.getElementById('perfil-nome'); if (el) el.focus({ preventScroll: true }); }
+    }, estreito ? 90 : 20);
+    if (mudou) this.jornadaAoFim();
+  }
+  /* salta para um capítulo (ou para uma mensagem dentro dele) e marca o ponto com um anel */
+  irCap(i, alvoId) {
+    const c = this.atualC();
+    if (!c) return;
+    const alvo = alvoId || 'cap-' + i;
+    this.setState({ sec: 'historia', filtroHist: alvoId ? 'tudo' : this.state.filtroHist, abertos: Object.assign({}, this.state.abertos, { [c.id + ':' + i]: true }) });
+    this.later(() => {
+      const el = document.getElementById(alvo);
+      if (el) el.scrollIntoView({ behavior: this.mov() ? 'smooth' : 'auto', block: alvoId ? 'center' : 'start' });
+      this.marcarAlvo(alvo);
+    }, 70);
+  }
+  pararAudio() { if (this.tick) { clearInterval(this.tick); this.tick = null; } }
+  tocar(key, dur) {
+    const s = this.state;
+    if (s.audioKey === key && s.tocando) { this.pararAudio(); this.setState({ tocando: false }); return; }
+    this.pararAudio();
+    const inicio = s.audioKey === key && s.pos < 1 ? s.pos : 0;
+    this.setState({ audioKey: key, tocando: true, pos: inicio });
+    const passo = 0.1 / dur;
+    this.tick = setInterval(() => {
+      const p = this.state.pos + passo;
+      if (p >= 1) {
+        this.pararAudio();
+        this.setState({ pos: 1, tocando: false });
+        this.later(() => { if (!this.state.tocando) this.setState({ pos: 0, audioKey: null }); }, 700);
+      } else this.setState({ pos: p });
+    }, 100);
+  }
+  reenviar(cid, id) {
+    const k = cid + ':' + id;
+    this.setState({ reenvio: Object.assign({}, this.state.reenvio, { [k]: 'enviando' }), anuncio: 'Reenviando a mensagem.' });
+    this.later(() => this.setState({ reenvio: Object.assign({}, this.state.reenvio, { [k]: 'entregue' }), anuncio: 'Mensagem entregue.' }), 1200);
+  }
+  mover(para) {
+    const s = this.state;
+    const c = this.atualC();
+    if (!c) return;
+    if (para === c.etapa) { this.setState({ menuEtapa: false }); return; }
+    const rel = s.relogio + 1;
+    const at = new Date(AGORA.getTime() + rel * 60000);
+    const quem = s.papel === 'admin' ? 'Você' : 'Marina (atendente)';
+    const ex = (s.extras[c.id] || []).concat([{ at: at, t: 'etapa', de: c.etapa, para: para, quem: quem }]);
+    const nCaps = montarCaps(c, this.eventos(c, ex)).length;
+    this.setState({
+      extras: Object.assign({}, s.extras, { [c.id]: ex }),
+      over: Object.assign({}, s.over, { [c.id]: Object.assign({}, s.over[c.id], { etapa: para }) }),
+      abertos: Object.assign({}, s.abertos, { [c.id + ':' + (nCaps - 1)]: true }),
+      relogio: rel, menuEtapa: false, sec: 'historia', filtroHist: 'tudo'
+    });
+    this.avisar(primeiro(c.nome) + ' foi para ' + ETAPAS[para] + '. Começou um capítulo novo na história.');
+    this.focar('mover-bt');
+    this.later(() => {
+      const el = document.getElementById('cap-' + (nCaps - 1));
+      if (el) el.scrollIntoView({ behavior: this.mov() ? 'smooth' : 'auto', block: 'nearest' });
+    }, 120);
+  }
+  abrirLb(m, origem) {
+    let o = origem || '';
+    try { if (!o && document.activeElement && document.activeElement.id) o = document.activeElement.id; } catch (e) { o = ''; }
+    this.setState({ lb: m, lbOrigem: o });
+    this.focar('lb-fechar', 60);
+  }
+  fecharLb() { const o = this.state.lbOrigem; this.setState({ lb: null, lbOrigem: '' }); if (o) this.focar(o); }
+  salvarFicha() {
+    const s = this.state;
+    const c = this.atualC();
+    if (!c) return;
+    const nome = s.rNome.trim();
+    const email = s.rEmail.trim();
+    if (!nome) { this.setState({ fichaErro: 'O nome não pode ficar vazio.' }); this.focar('ed-nome'); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ fichaErro: 'Confira o e-mail: falta o @ ou o domínio.' }); this.focar('ed-email'); return; }
+    this.setState({ fichaEd: false, fichaErro: '', over: Object.assign({}, s.over, { [c.id]: Object.assign({}, s.over[c.id], { nome: nome, email: email, empresa: s.rEmpresa.trim() }) }) });
+    this.avisar('Dados de ' + primeiro(nome) + ' salvos.');
+    this.focar('ficha-editar');
+  }
+  apagarDeVez() {
+    const s = this.state;
+    const c = this.atualC();
+    if (!c) return;
+    const ap = Object.assign({}, s.apagados, { [c.id]: true });
+    const resto = this.ordenar(this.filtrar(this.contatos().filter((x) => x.id !== c.id), false));
+    const prox = resto.length ? resto[0].id : (BASE.find((b) => !ap[b.id]) || {}).id || '';
+    this.pararAudio();
+    this.setState({ apagados: ap, confirmarApagar: false, sel: prox, pane: 'lista', sec: 'historia', audioKey: null, tocando: false });
+    this.avisar('Contato apagado: ' + c.nome + ', com a conversa e as mídias.');
+    if (prox) this.focar('lc-' + prox, 80);
+  }
+  abrirNina() {
+    if (this.state.np !== 'fechado') return;
+    this.setState({ np: 'abrindo', novidade: false });
+    this.later(() => { if (this.state.np === 'abrindo') this.setState({ np: 'aberto' }); }, this.mov() ? 540 : 0);
+    this.focar('np-chip-0', 90);
+  }
+  fecharNina() {
+    const np = this.state.np;
+    if (np === 'fechado' || np === 'fechando') return;
+    if (!this.mov()) { this.setState({ np: 'fechado' }); this.focar('nina-gatilho'); return; }
+    this.setState({ np: 'fechando' });
+    this.later(() => { this.setState({ np: 'fechado' }); this.focar('nina-gatilho'); }, 360);
+  }
+  resposta(i) {
+    const l = this.state.vazio ? [] : this.contatos();
+    if (!l.length) return 'Ainda não há contatos. Quando os primeiros leads chegarem, eu respondo por aqui.';
+    if (i === 0) {
+      const esp = l.filter((c) => c.atende === 'aguardando');
+      if (!esp.length) return 'Ninguém está esperando agora.';
+      return esp.length + ' contatos esperam alguém da equipe: ' + esp.map((c) => primeiro(c.nome) + ' (' + MOTIVOS[c.motivo] + ')').join(', ') + '.';
+    }
+    if (i === 1) { const c = this.atualC(); return c ? c.nome + ': ' + c.resumo : 'Abra um contato e eu resumo para você.'; }
+    if (i === 2) {
+      const h = l.filter((c) => diasCal(c.entrada, AGORA) === 0);
+      return h.length ? 'Hoje chegaram ' + h.length + ': ' + h.map((c) => primeiro(c.nome)).join(', ') + '.' : 'Ninguém chegou hoje ainda.';
+    }
+    /* conta pela data em que o contato entrou em Ganho, não pela última atividade */
+    const g = l.filter((c) => {
+      if (c.etapa !== 4) return false;
+      const ganhou = this.eventos(c).filter((e) => e.t === 'etapa' && e.para === 4).sort((a, b) => b.at - a.at)[0];
+      return !!ganhou && ganhou.at.getMonth() === AGORA.getMonth() && ganhou.at.getFullYear() === AGORA.getFullYear();
+    });
+    return g.length ? g.length + ' viraram clientes em ' + MES_L[AGORA.getMonth()] + ': ' + g.map((c) => c.nome + (c.empresa ? ', da ' + c.empresa : '')).join('; ') + '.' : 'Ninguém fechou este mês ainda.';
+  }
+  perguntar(i) {
+    const s = this.state;
+    if (s.npOcupada) return;
+    const r = this.resposta(i);
+    this.setState({ npMsgs: s.npMsgs.concat([{ de: 'eu', texto: ATALHOS[i] }]), npOcupada: true });
+    const k = this.mov() ? 1 : 0.3;
+    this.later(() => this.setState({ npDig: true }), Math.round(350 * k));
+    this.later(() => {
+      this.setState({ npDig: false, npOcupada: false, npMsgs: this.state.npMsgs.concat([{ de: 'nina', texto: r }]) });
+      this.focar('np-chip-' + i, 30);
+    }, Math.round((350 + Math.min(1500, 420 + r.length * 7)) * k));
+  }
+  /* ---------- um item da história ---------- */
+  itemDe(c, e, ci, j, turno, ord) {
+    const s = this.state;
+    const papel = s.papel;
+    const idDom = 'm-' + ci + '-' + j;
+    const it = { estilo: 'animation-delay:' + Math.min(j * 28, 280) + 'ms', idDom: idDom };
+    const hora = hhmm(e.at);
+    if (e.t === 'msg') {
+      const o = e.o;
+      const key = c.id + ':' + ci + ':' + j;
+      Object.assign(it, { ehMsg: true, classe: 'o-' + o + (o === 'lead' ? ' esq' : ' dir') + (turno ? ' turno' : '') + (s.alvo === idDom ? ' alvo' : ''), hora: hora, mostraAutor: turno });
+      if (o === 'lead') Object.assign(it, { avIni: turno, avTexto: iniciais(c.nome), avClasse: '', autor: primeiro(c.nome), autorDet: ' · lead', srQuem: c.nome + ' disse: ' });
+      else if (o === 'nina') Object.assign(it, { avNina: turno, autor: 'Nina', autorDet: ' · IA', srQuem: 'A Nina disse: ' });
+      else if (o === 'tela') {
+        const interno = e.autor || 'Marina';
+        const au = quemVisto(interno, papel);
+        const ini = interno === 'Você' ? iniAtende('voce', papel) : iniAtende('marina', papel);
+        Object.assign(it, { avIni: turno, avTexto: ini, avClasse: interno === 'Você' ? 'navy' : 'menta', autor: au, autorDet: ' · pela tela', srQuem: au + ' disse, pela tela: ' });
+      } else Object.assign(it, { avCel: turno, autor: 'Celular da empresa', autorDet: ' · direto no WhatsApp', srQuem: 'Resposta pelo celular da empresa: ' });
+      if (e.k === 'apagada') it.ehApagada = true;
+      else {
+        it.temBolha = true;
+        if (e.k === 'texto') { it.ehTexto = true; it.texto = e.x; }
+        if (e.k === 'audio') {
+          const atual = s.audioKey === key;
+          const pos = atual ? s.pos : 0;
+          const off = e.onda || 0;
+          it.ehAudio = true;
+          it.barras = ONDA.map((h, b) => ({ classe: atual && b / ONDA.length < pos ? 'on' : '', estilo: 'height:' + ONDA[(b + off) % ONDA.length] + '%' }));
+          it.tocar = () => this.tocar(key, e.dur);
+          it.playIcone = atual && s.tocando ? PAUSA : PIS;
+          it.playAria = atual && s.tocando ? 'Pausar o áudio' : 'Ouvir o áudio de ' + mmss(e.dur);
+          it.audioTempo = atual ? mmss(pos * e.dur) + ' / ' + mmss(e.dur) : mmss(e.dur);
+          it.transAberta = !s.transFechadas[key];
+          it.alternarTrans = () => this.setState({ transFechadas: Object.assign({}, this.state.transFechadas, { [key]: !this.state.transFechadas[key] }) });
+          it.transcricao = e.x || 'Não deu para transcrever este áudio. Por isso a Nina passou a conversa para a equipe.';
+        }
+        if (e.k === 'imagem') {
+          Object.assign(it, { ehImagem: true, planilha: PLAN, midiaId: 'mb-' + ci + '-' + j, abrirAria: 'Ampliar a imagem ' + e.nome, abrir: () => this.abrirLb({ tipo: 'imagem', nome: e.nome, leg: e.leg }, 'mb-' + ci + '-' + j) });
+        }
+        if (e.k === 'video') {
+          Object.assign(it, { ehVideo: true, dur: mmss(e.dur), midiaId: 'mb-' + ci + '-' + j, abrirAria: 'Ampliar o vídeo ' + e.nome + ', de ' + mmss(e.dur), abrir: () => this.abrirLb({ tipo: 'video', nome: e.nome, leg: e.leg, dur: mmss(e.dur) }, 'mb-' + ci + '-' + j) });
+        }
+        if (e.k === 'doc') {
+          Object.assign(it, { ehDoc: true, docNome: e.nome, docInfo: e.info, baixarAria: 'Baixar ' + e.nome, baixar: () => this.avisar('Download simulado de ' + e.nome + '. No app, o arquivo baixa de verdade.') });
+        }
+        if (e.k === 'fig') it.ehFig = true;
+        if (e.leg) { it.temLegenda = true; it.legenda = e.leg; }
+      }
+      it.editada = !!e.ed;
+      if (o !== 'lead' && e.st && ST[e.st]) {
+        const st = ST[e.st];
+        Object.assign(it, { temStatus: true, stIcone: st.ic, stClasse: st.cl, stVis: st.vis, stSr: st.sr, falhou: e.st === 'falhou' });
+        if (it.falhou) it.retentar = () => this.reenviar(c.id, e.id);
+      }
+      return it;
+    }
+    if (e.t === 'criado') return Object.assign(it, { ehSis: true, texto: 'O sistema criou o contato em Novo, na 1ª mensagem · ' + hora, evIcone: IC.pessoa });
+    if (e.t === 'etapa') {
+      const quem = e.quem === 'Nina' ? 'A Nina' : quemVisto(e.quem, papel);
+      return Object.assign(it, {
+        ehEtapa: true, texto: quem + ' moveu para ' + ETAPAS[e.para], motivo: 'Saiu de ' + ETAPAS[e.de] + ' · ' + hora,
+        evClasse: e.para === 4 ? 'ganho' : '', evIcone: e.para === 5 ? IC.x : e.para === 4 ? IC.check : IC.seta
+      });
+    }
+    if (e.t === 'humano') {
+      const falha = ehFalha(e.motivo);
+      const ass = ord.find((x) => x.t === 'assumiu' && x.at >= e.at);
+      const det = ass ? 'Aguardou ' + duracao(ass.at - e.at) + ' até ' + quemObj(ass.quem, papel) + ' assumir.' :'Aguardando alguém da equipe há ' + duracao(AGORA - e.at) + '.';
+      if (falha) {
+        return Object.assign(it, {
+          ehHumano: true, humClasse: 'falha', texto: 'A Nina parou por um problema: ' + MOTIVOS[e.motivo] + ' · ' + hora,
+          detalhe: 'Não foi decisão dela: a conversa ficou parada até alguém resolver. ' + det,
+          temResolver: papel === 'admin' && e.motivo !== 'audio_sem_transcricao', resolver: () => this.resolverFalha()
+        });
+      }
+      return Object.assign(it, { ehHumano: true, humClasse: '', texto: 'A Nina passou para um humano · ' + hora, detalhe: 'Motivo: ' + MOTIVOS[e.motivo] + '. ' + det, temResolver: false });
+    }
+    if (e.t === 'assumiu') return Object.assign(it, { ehSis: true, texto: quemVisto(e.quem, papel) + ' assumiu a conversa · ' + hora, evIcone: IC.pessoa });
+    if (e.t === 'devolveu') return Object.assign(it, { ehSis: true, texto: quemVisto(e.quem, papel) + ' devolveu para a Nina · ' + hora, evIcone: IC.volta });
+    return it;
+  }
+  /* ---------- o perfil: capa, o que a Nina sabe, a jornada e os capítulos ---------- */
+  perfilVals(c, ehAdmin) {
+    const s = this.state;
+    const evs = this.eventos(c);
+    const ord = evs.slice().sort((a, b) => a.at - b.at);
+    const brutos = montarCaps(c, evs);
+    const ultimoIdx = brutos.length - 1;
+    const fechado = c.etapa >= 4;
+    const ehJu = c.id === 'c01';
+    const pn = primeiro(c.nome);
+    let padrao = ultimoIdx;
+    while (padrao > 0 && !brutos[padrao].ev.length) padrao--;
+    const aberto = (i) => { const v = s.abertos[c.id + ':' + i]; return v === undefined ? i === padrao : v; };
+    const ehMidia = (e) => e.t === 'msg' && !!TIPO_MIDIA[e.k];
+    const midiasL = [];
+    brutos.forEach((cp, i) => cp.ev.forEach((e, j) => { if (ehMidia(e)) midiasL.push({ i: i, j: j, e: e }); }));
+    const nMsgs = evs.filter((e) => e.t === 'msg').length;
+    const papel = s.papel;
+    /* quem abriu o capítulo: "movido pela Nina às 09:40" (dado do histórico de etapas) */
+    const movido = (cp) => cp.entrou ? 'movido ' + porQuem(cp.entrou.quem, papel) + ' às ' + hhmm(cp.entrou.at) : '';
+    /* a frase do lead naquele capítulo: a última mensagem dele, que é dado que existe */
+    const fraseLead = (e) => {
+      if (e.k === 'texto') return e.x;
+      if (e.k === 'audio') return e.x || 'Mandou um áudio de ' + mmss(e.dur);
+      if (e.k === 'imagem' || e.k === 'video') return e.leg || 'Mandou ' + e.nome;
+      if (e.k === 'doc') return 'Mandou ' + e.nome;
+      if (e.k === 'fig') return 'Mandou uma figurinha';
+      return '';
+    };
+
+    const caps = brutos.map((cp, i) => {
+      const final = fechado && i === ultimoIdx;
+      const fim = cp.fim;
+      const dur = fim ? duracao(fim - cp.ini) : final ? '' : duracao(AGORA - cp.ini);
+      let periodo;
+      if (fim) periodo = diasCal(cp.ini, fim) === 0 ? dataCurta(cp.ini) : dataCurta(cp.ini) + ' a ' + dataCurta(fim);
+      else if (final) periodo = 'desde ' + dataCurta(cp.ini);
+      else periodo = diasCal(cp.ini, AGORA) === 0 ? 'hoje' : dataCurta(cp.ini) + ' até hoje';
+      const msgs = cp.ev.filter((e) => e.t === 'msg');
+      const nMid = cp.ev.filter(ehMidia).length;
+      const nMidLead = cp.ev.filter((e) => ehMidia(e) && e.o === 'lead').length;
+      const evHum = cp.ev.find((e) => e.t === 'humano');
+      const evAss = cp.ev.find((e) => e.t === 'assumiu');
+      const evDev = cp.ev.find((e) => e.t === 'devolveu');
+      const falhaCap = !!evHum && ehFalha(evHum.motivo);
+      const temHum = !!evHum || !!evAss;
+      const temTela = msgs.some((e) => e.o === 'tela' || e.o === 'cel');
+      /* o título conta o fato do capítulo, montado só com o que o banco guarda; a etapa vai no selo ao lado */
+      let titulo;
+      if (final && cp.etapa === 4) titulo = 'Virou cliente';
+      else if (final && cp.etapa === 5) titulo = 'A conversa terminou sem negócio';
+      else if (falhaCap) titulo = 'A Nina parou por um problema';
+      else if (evAss) titulo = maiusc(quemVisto(evAss.quem, papel).replace(' (atendente)', '')) + ' assumiu a conversa';
+      else if (evHum) titulo = 'Esperando alguém da equipe';
+      else if (evDev) titulo = 'De volta com a Nina';
+      else if (!msgs.length) titulo = 'Passou rápido por esta etapa';
+      else if (i === 0) titulo = 'O primeiro contato';
+      else if (nMidLead) titulo = pn + ' mandou ' + nMidLead + (nMidLead === 1 ? ' arquivo' : ' arquivos');
+      else titulo = msgs.length + (msgs.length === 1 ? ' mensagem com ' : ' mensagens com ') + (temTela ? 'a equipe' : 'a Nina');
+      const doLead = msgs.filter((e) => e.o === 'lead' && e.k !== 'apagada');
+      const ultLead = doLead.length ? doLead[doLead.length - 1] : null;
+      const cita = ultLead ? fraseLead(ultLead) : '';
+      const fatos = [];
+      if (msgs.length) fatos.push({ classe: '', texto: msgs.length + (msgs.length === 1 ? ' mensagem' : ' mensagens') });
+      if (nMid) fatos.push({ classe: '', texto: nMid + (nMid === 1 ? ' mídia' : ' mídias') });
+      if (falhaCap) fatos.push({ classe: 'at', texto: 'Parou por falha' });
+      else if (temHum) fatos.push({ classe: 'at', texto: 'Passou para humano' });
+      if (!msgs.length && cp.entrou && fim) fatos.push({ classe: 'mov', texto: 'Ficou ' + duracao(fim - cp.ini) + ' nesta etapa' });
+      const ab = aberto(i);
+      const itens = [];
+      if (ab) {
+        let ant = null;
+        cp.ev.forEach((e, j) => {
+          const ft = s.filtroHist;
+          const marco = e.t === 'etapa' || e.t === 'criado';
+          if (ft === 'conversa' && e.t !== 'msg' && !marco) return;
+          if (ft === 'decisoes' && e.t === 'msg') return;
+          const dia = diasCal(e.at, AGORA);
+          if (!ant || ant.dia !== dia) itens.push({ ehDia: true, texto: diaLongo(e.at) });
+          const turno = !ant || ant.dia !== dia || ant.t !== 'msg' || e.t !== 'msg' || ant.o !== e.o;
+          itens.push(this.itemDe(c, e, i, j, turno, ord));
+          ant = { t: e.t, o: e.o, dia: dia };
+        });
+      }
+      return {
+        idDom: 'cap-' + i, idCorpo: 'cap-corpo-' + i, marca: String(i + 1),
+        classe: (i === ultimoIdx && !fechado ? 'atual' : '') + (final && cp.etapa === 4 ? ' ganho' : '') + (final && cp.etapa === 5 ? ' perdido' : '') + (s.alvo === 'cap-' + i ? ' alvo' : ''),
+        estilo: 'animation-delay:' + (140 + i * 70) + 'ms',
+        olho: 'Capítulo ' + (i + 1) + ' · ' + periodo + (cp.entrou ? ' · ' + movido(cp) : ''), titulo: titulo, etapa: ETAPAS[cp.etapa], seloClasse: 'e' + cp.etapa,
+        temCita: !!cita, cita: cita, citaIni: iniciais(c.nome), citaQuem: 'Última frase de ' + pn + ' neste capítulo: ',
+        duracao: dur, fatos: fatos,
+        aberto: ab, alternar: () => this.setState({ abertos: Object.assign({}, this.state.abertos, { [c.id + ':' + i]: !ab }) }),
+        itens: itens, semItens: ab && itens.length === 0,
+        semItensTexto: cp.ev.length ? 'Nada deste tipo neste capítulo.' : final ? 'Nenhuma mensagem depois disso.' : 'Nada aconteceu neste capítulo ainda.',
+        corpoAria: 'Mensagens e eventos do capítulo ' + (i + 1)
+      };
+    });
+
+    const jornada = brutos.map((cp, i) => {
+      const final = fechado && i === ultimoIdx;
+      const fim = cp.fim || AGORA;
+      const w = final ? 0.9 : Math.max(0.9, Math.sqrt((fim - cp.ini) / 36e5 + 0.25));
+      const temHum = cp.ev.some((e) => e.t === 'humano' || e.t === 'assumiu');
+      const dur = final ? 'desde ' + dataCurta(cp.ini) : duracao(fim - cp.ini);
+      const mv = cp.entrou ? ', ' + movido(cp) + ' de ' + dataCurta(cp.entrou.at) : ', criado pelo sistema na 1ª mensagem';
+      return {
+        classe: 'e' + cp.etapa + (i === ultimoIdx && !fechado ? ' atual' : '') + (temHum ? ' hum' : ''), estilo: 'flex:' + w.toFixed(2) + ' 1 0',
+        barraEstilo: 'animation-delay:' + (220 + i * 150) + 'ms', nome: ETAPAS[cp.etapa], dur: dur, temHum: temHum,
+        aria: 'Capítulo ' + (i + 1) + ', ' + ETAPAS[cp.etapa] + ', ' + dur + mv + (temHum ? ', passou para humano' : '') + '. Ir para o capítulo.',
+        ir: () => this.irCap(i)
+      };
+    });
+
+    const midias = midiasL.map((m, k) => {
+      const e = m.e;
+      const quem = e.o === 'lead' ? pn : e.o === 'nina' ? 'Nina' : e.o === 'tela' ? quemVisto(e.autor || 'Marina', papel) : 'Celular da empresa';
+      const tipo = TIPO_MIDIA[e.k];
+      const alvo = 'm-' + m.i + '-' + m.j;
+      const thId = 'md-' + k;
+      const abrir = () => {
+        if (e.k === 'imagem') this.abrirLb({ tipo: 'imagem', nome: e.nome, leg: e.leg }, thId);
+        else if (e.k === 'video') this.abrirLb({ tipo: 'video', nome: e.nome, leg: e.leg, dur: mmss(e.dur) }, thId);
+        else if (e.k === 'doc') this.avisar('Download simulado de ' + e.nome + '. No app, o arquivo baixa de verdade.');
+        else this.irCap(m.i, alvo);
+      };
+      return {
+        thId: thId, estilo: 'animation-delay:' + k * 50 + 'ms', ehImagem: e.k === 'imagem', ehVideo: e.k === 'video', ehDoc: e.k === 'doc', ehAudio: e.k === 'audio', ehFig: e.k === 'fig',
+        planilha: PLAN, dur: e.dur ? mmss(e.dur) : '',
+        barras: e.k === 'audio' ? ONDA.map((h, b) => ({ classe: '', estilo: 'height:' + ONDA[(b + (e.onda || 0)) % ONDA.length] + '%' })) : [],
+        nome: e.nome || (tipo + (e.dur ? ' de ' + mmss(e.dur) : ' de ' + pn)), info: tipo + ' · ' + quem + ' · ' + quando(e.at),
+        capTexto: 'Ver no capítulo ' + (m.i + 1), irCap: () => this.irCap(m.i, alvo),
+        aria: e.k === 'imagem' || e.k === 'video' ? 'Ampliar ' + e.nome : e.k === 'doc' ? 'Baixar ' + e.nome : tipo + ': ver no capítulo ' + (m.i + 1),
+        abrir: abrir
+      };
+    });
+
+    const abas = [
+      { k: 'historia', id: 'aba-historia', painel: 'sec-historia', nome: 'História', n: String(brutos.length), temN: true, classe: '' },
+      { k: 'sabe', id: 'aba-sabe', painel: 'sec-sabe', nome: 'Nina sabe', n: '', temN: false, classe: 'so-cel' },
+      { k: 'midias', id: 'aba-midias', painel: 'sec-midias', nome: 'Mídias', n: String(midiasL.length), temN: true, classe: '' },
+      { k: 'ficha', id: 'aba-ficha', painel: 'sec-ficha', nome: 'Ficha', n: '', temN: false, classe: '' }
+    ].filter((t) => t.k !== 'sabe' || this.celular());
+    const abasNav = abas.map((t, i) => Object.assign({}, t, {
+      ativa: s.sec === t.k ? 'true' : 'false', tab: s.sec === t.k ? '0' : '-1',
+      pick: () => this.setState({ sec: t.k, menuEtapa: false }),
+      /* setas trocam de aba e levam o foco junto */
+      tecla: (ev) => {
+        const k = ev.key;
+        let j = -1;
+        if (k === 'ArrowRight') j = (i + 1) % abas.length;
+        else if (k === 'ArrowLeft') j = (i - 1 + abas.length) % abas.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = abas.length - 1;
+        if (j < 0) return;
+        ev.preventDefault();
+        this.setState({ sec: abas[j].k, menuEtapa: false });
+        this.focar(abas[j].id, 20);
+      }
+    }));
+
+    const ultCap = brutos[ultimoIdx];
+    const tudoAberto = brutos.every((cp, i) => aberto(i));
+    const falha = c.atende === 'aguardando' && ehFalha(c.motivo);
+    const p = {
+      ini: iniciais(c.nome), nome: c.nome, primeiro: pn, wpp: c.wpp, tel: c.tel,
+      empresaTxt: c.empresa || 'Empresa ainda não informada',
+      eg: 'e' + c.etapa, etapaNome: ETAPAS[c.etapa], etapaTempo: 'há ' + duracao(AGORA - ultCap.ini),
+      atNina: c.atende === 'nina', atEsp: c.atende === 'aguardando' && !falha, atFalha: falha, falhaAdmin: falha && ehAdmin && c.motivo !== 'audio_sem_transcricao',
+      atHum: c.atende === 'marina' || c.atende === 'voce',
+      espTexto: 'Aguardando humano há ' + duracao(AGORA - c.ultima) + ': ' + (MOTIVOS[c.motivo] || ''),
+      falhaTexto: 'A Nina parou há ' + duracao(AGORA - c.ultima) + ' por um problema: ' + (MOTIVOS[c.motivo] || ''),
+      humIni: iniAtende(c.atende, papel), humTexto: rotAtende(c.atende, papel),
+      resumo: c.resumo, resumoQuando: 'Atualizado ' + quando(c.ultima),
+      temCampos: c.campos.length > 0, semCampos: c.campos.length === 0,
+      campos: c.campos.map((f) => ({ r: f[0], v: f[1] })),
+      obsTexto: c.obs || 'Nenhuma observação ainda.',
+      jornadaResumo: 'Desde ' + dataCurta(c.entrada) + ' · ' + brutos.length + (brutos.length === 1 ? ' capítulo' : ' capítulos') + ' · ' + nMsgs + (nMsgs === 1 ? ' mensagem' : ' mensagens') + ' · largura em escala de tempo comprimida',
+      emailTxt: c.email || 'Não informado', emailClasse: c.email ? '' : 'vazio-t',
+      empresaFicha: c.empresa || 'Não informada', empresaClasse: c.empresa ? '' : 'vazio-t',
+      primeiraTxt: dataCompleta(c.entrada), ultimaTxt: maiusc(quando(c.ultima)),
+      desdeTxt: ETAPAS[c.etapa] + ' desde ' + dataCurta(ultCap.ini) + ' (' + duracao(AGORA - ultCap.ini) + ')',
+      idTel: '55' + soDig(c.tel), bsuid: 'BR.exemplo.' + c.id + '.' + soDig(c.tel).slice(-4), lid: 'exemplo' + soDig(c.tel).slice(-6) + '@lid', zernio: 'zrn_conv_exemplo_' + c.id,
+      custoTxt: brl(c.custo), custoApoio: 'Tudo o que a Nina gastou de IA com ' + pn + ' desde ' + dataCurta(c.entrada) + ': respostas, transcrições e resumos.',
+      temCustoCap: ehJu,
+      custoCaps: ehJu ? JULIANA.custoCaps.map((v, i) => ({ nome: 'Cap. ' + (i + 1) + ' · ' + ETAPAS[i], valor: brl(v), estilo: 'width:' + Math.round(v / 0.75 * 100) + '%' })) : []
+    };
+    /* o menu "Mover para": setas, Home e End movem o foco; Esc e Tab fecham e devolvem o foco ao botão */
+    const opcoesEtapa = ETAPAS.map((nome, i) => ({
+      nome: nome, eg: 'e' + i, idDom: 'mv-' + i, ehAtual: i === c.etapa, atual: i === c.etapa ? 'true' : 'false', pick: () => this.mover(i),
+      tecla: (ev) => {
+        const k = ev.key;
+        let j = -1;
+        if (k === 'ArrowDown') j = (i + 1) % ETAPAS.length;
+        else if (k === 'ArrowUp') j = (i - 1 + ETAPAS.length) % ETAPAS.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = ETAPAS.length - 1;
+        if (j >= 0) { ev.preventDefault(); const el = document.getElementById('mv-' + j); if (el) el.focus(); return; }
+        if (k === 'Escape') { ev.preventDefault(); this.setState({ menuEtapa: false }); this.focar('mover-bt', 0); return; }
+        if (k === 'Tab') this.setState({ menuEtapa: false });
+      }
+    }));
+    return {
+      p: p, caps: caps, jornada: jornada, midias: midias, abas: abasNav, nMsgs: nMsgs, nMid: midiasL.length,
+      opcoesEtapa: opcoesEtapa,
+      temFuturo: !fechado, futuroNum: String(brutos.length + 1),
+      futuroTitulo: brutos.length === 1 && !ultCap.fim && c.etapa === 0 ? 'A história de ' + pn + ' está só começando' : 'O próximo capítulo',
+      futuroTexto: 'Começa quando ' + pn + ' mudar de etapa: pela Nina, por alguém da equipe ou pelo botão Mover para.',
+      tudoAberto: tudoAberto,
+      alternarTodos: () => {
+        const ab = Object.assign({}, this.state.abertos);
+        brutos.forEach((cp, i) => { ab[c.id + ':' + i] = !tudoAberto; });
+        this.setState({ abertos: ab });
+      }
+    };
+  }
+  /* ---------- tudo o que a marcação lê ---------- */
+  renderVals() {
+    const s = this.state;
+    const ehAdmin = s.papel === 'admin';
+    const todos = s.vazio ? [] : this.contatos();
+    const semEtapa = this.filtrar(todos, true);
+    const filtrados = this.ordenar(this.filtrar(todos, false));
+    const c = s.vazio ? null : todos.find((x) => x.id === s.sel) || null;
+    const temFiltro = s.fEtapa >= 0 || s.fAtende !== 'todos' || s.fEntrada !== 'todas' || !!s.busca.trim();
+    const limparTudo = () => { this.setState({ busca: '', fEtapa: -1, fAtende: 'todos', fEntrada: 'todas' }); this.focar('busca-contato'); };
+
+    const area = (a) => ({
+      nome: a.nome, curto: a.curto, icone: a.icone, atual: a.id === 'contatos' ? 'page' : 'false',
+      estilo: 'animation-delay:' + (140 + AREAS.indexOf(a) * 35) + 'ms',
+      pick: () => { if (a.id !== 'contatos') this.avisar('Nesta opção só a área Contatos está desenhada. ' + a.nome + ' segue como está na plataforma.'); }
+    });
+
+    const chipsEtapa = [{ nome: 'Todas', n: String(semEtapa.length), ativo: s.fEtapa === -1, temGlifo: false, eg: '', pick: () => this.setState({ fEtapa: -1 }) }]
+      .concat(ETAPAS.map((nome, i) => ({ nome: nome, n: String(semEtapa.filter((x) => x.etapa === i).length), ativo: s.fEtapa === i, temGlifo: true, eg: 'e' + i, pick: () => this.setState({ fEtapa: this.state.fEtapa === i ? -1 : i }) })));
+
+    const papel = s.papel;
+    const linhas = filtrados.map((x, i) => {
+      const aguarda = x.atende === 'aguardando';
+      const falha = aguarda && ehFalha(x.motivo);
+      const esp = aguarda && !falha;
+      const comPessoa = x.atende === 'marina' || x.atende === 'voce';
+      return {
+        idDom: 'lc-' + x.id, atual: x.id === s.sel ? 'true' : 'false', classe: '',
+        ini: iniciais(x.nome), nome: x.nome, hora: quandoLista(x.ultima), eg: 'e' + x.etapa,
+        bNina: x.atende === 'nina', bEsp: esp, bFalha: falha, bHum: comPessoa, bIni: iniAtende(x.atende, papel),
+        dica: x.atende === 'nina' ? 'Com a Nina' : falha ? 'A Nina parou por um problema' : esp ? 'Aguardando humano' : rotAtende(x.atende, papel),
+        l2Classe: falha ? 'falha' : esp ? 'espera' : '',
+        linha2: falha ? 'Parou: ' + MOTIVOS[x.motivo] : esp ? 'Aguardando humano há ' + duracao(AGORA - x.ultima) : ETAPAS[x.etapa] + ' · ' + (x.empresa || 'Empresa não informada'),
+        srTexto: ', ' + (x.empresa || 'empresa não informada') + ', ' + ETAPAS[x.etapa] + ', ' + atendeTxt(x, papel) + ', última atividade ' + quando(x.ultima),
+        pick: () => this.escolher(x.id),
+        tecla: (ev) => {
+          const k = ev.key;
+          let j = -1;
+          if (k === 'ArrowDown') j = Math.min(filtrados.length - 1, i + 1);
+          else if (k === 'ArrowUp') j = Math.max(0, i - 1);
+          else if (k === 'Home') j = 0;
+          else if (k === 'End') j = filtrados.length - 1;
+          if (j >= 0) { ev.preventDefault(); const el = document.getElementById('lc-' + filtrados[j].id); if (el) el.focus(); }
+        }
+      };
+    });
+
+    const pv = c && !s.carregando ? this.perfilVals(c, ehAdmin) : null;
+    const lb = s.lb;
+    const busca = s.busca.trim();
+    /* os filtros ativos viram chips que se tiram com um toque */
+    const ROT_ENTRADA = { hoje: 'Chegaram hoje', '7': 'Últimos 7 dias', '30': 'Últimos 30 dias' };
+    const rotFiltroAtende = s.fAtende === 'nina' ? 'Com a Nina' : s.fAtende === 'aguardando' ? 'Aguardando humano' : rotAtende(s.fAtende, papel);
+    const ativos = [];
+    if (s.fAtende !== 'todos') ativos.push({ texto: rotFiltroAtende, aria: 'Tirar o filtro ' + rotFiltroAtende, tirar: () => { this.setState({ fAtende: 'todos' }); this.focar('filtros-bt'); } });
+    if (s.fEntrada !== 'todas') ativos.push({ texto: ROT_ENTRADA[s.fEntrada], aria: 'Tirar o filtro ' + ROT_ENTRADA[s.fEntrada], tirar: () => { this.setState({ fEntrada: 'todas' }); this.focar('filtros-bt'); } });
+    const nAtivos = ativos.length + (s.ordem !== 'recente' ? 1 : 0);
+    const ROT_ORDEM = { recente: 'Por atividade recente', nome: 'Por nome, de A a Z', entrada: 'Por data de entrada' };
+    const fecharFiltros = () => { this.setState({ filtrosAbertos: false }); this.focar('filtros-bt', 20); };
+    const npCheio = s.np !== 'fechado' && this.celular();
+
+    return {
+      fundoOculto: lb || s.confirmarApagar || npCheio ? 'true' : 'false',
+      areasAtend: AREAS.filter((a) => a.g === 'a').map(area),
+      areasNina: AREAS.filter((a) => a.g === 'n').map(area),
+      reverTour: () => this.avisar('O tour é o mesmo da plataforma. Nesta opção ele não roda.'),
+      sair: () => this.avisar('Sair é só um exemplo aqui. No app, encerra a sessão.'),
+      contaNome: ehAdmin ? 'Você' : 'Marina', contaPapel: 'Empresa Exemplo', contaIni: ehAdmin ? 'VC' : 'MA',
+      filtrosAbertos: s.filtrosAbertos,
+      filtrosBtTexto: nAtivos ? 'Filtros · ' + nAtivos : 'Filtros',
+      filtrosBtClasse: nAtivos ? 'ativo' : '',
+      alternarFiltros: () => { const abre = !this.state.filtrosAbertos; this.setState({ filtrosAbertos: abre }); if (abre) this.focar('f-atende', 40); },
+      fecharFiltros: fecharFiltros,
+      teclaFiltros: (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); fecharFiltros(); } },
+      rotOptVoce: rotAtende('voce', papel), rotOptMarina: rotAtende('marina', papel),
+      temAtivos: ativos.length > 0, ativos: ativos,
+      ordemTexto: ROT_ORDEM[s.ordem],
+      pane: s.pane,
+      ehAdmin: ehAdmin, ehAtendente: !ehAdmin,
+      verAdmin: () => this.setState({ papel: 'admin' }),
+      verAtendente: () => this.setState({ papel: 'atendente', confirmarApagar: false }),
+      vazio: s.vazio,
+      alternarVazio: () => { this.setState({ vazio: !this.state.vazio, carregando: true, pane: 'lista', menuEtapa: false, filtrosAbertos: false }); this.later(() => { this.setState({ carregando: false }); this.jornadaAoFim(); }, 650); },
+
+      busca: s.busca, temBusca: !!s.busca,
+      digitarBusca: (ev) => this.setState({ busca: ev.target.value }),
+      limparBusca: () => { this.setState({ busca: '' }); this.focar('busca-contato'); },
+      teclaBusca: (ev) => {
+        if (ev.key === 'Escape' && this.state.busca) { ev.preventDefault(); this.setState({ busca: '' }); }
+        else if (ev.key === 'ArrowDown' && filtrados.length) { ev.preventDefault(); this.focar('lc-' + filtrados[0].id, 0); }
+        else if (ev.key === 'Enter' && filtrados.length) { ev.preventDefault(); this.escolher(filtrados[0].id); }
+      },
+      chipsEtapa: chipsEtapa,
+      fAtende: s.fAtende, fEntrada: s.fEntrada, ordem: s.ordem,
+      selAtendeClasse: s.fAtende !== 'todos' ? 'ativo' : '', selEntradaClasse: s.fEntrada !== 'todas' ? 'ativo' : '',
+      mudarAtende: (ev) => this.setState({ fAtende: ev.target.value }),
+      mudarEntrada: (ev) => this.setState({ fEntrada: ev.target.value }),
+      mudarOrdem: (ev) => this.setState({ ordem: ev.target.value }),
+      resumoLista: s.vazio ? 'Nenhum contato' : s.carregando ? 'Carregando' : temFiltro ? filtrados.length + ' de ' + todos.length + ' contatos' : todos.length + ' contatos',
+      carregando: s.carregando, ossos: [1, 2, 3, 4, 5, 6, 7],
+      mostraLinhas: !s.carregando && filtrados.length > 0,
+      linhas: linhas,
+      listaSemNinguem: !s.carregando && todos.length === 0,
+      semResultado: !s.carregando && todos.length > 0 && filtrados.length === 0,
+      semResultadoTexto: busca ? 'Nada com "' + busca + '" nos filtros escolhidos. Tente o telefone, a empresa ou o e-mail.' : 'Nenhum contato combina com os filtros escolhidos.',
+      limparTudo: limparTudo,
+
+      perfilVazio: !c && !s.carregando,
+      perfilCarregando: s.carregando && !s.vazio,
+      temPerfil: !!pv,
+      perfilAnim: s.entrada % 2 ? 'ent-b' : 'ent-a',
+      resolverFalha: () => this.resolverFalha(),
+      sec: s.sec,
+      voltarLista: () => { this.setState({ pane: 'lista', menuEtapa: false }); this.focar('lc-' + this.state.sel, 60); },
+      p: pv ? pv.p : {},
+      abrirChat: () => this.avisar('No app, isto abre a conversa de ' + (c ? primeiro(c.nome) : '') + ' no Chat, com este perfil ao lado.'),
+      verKanban: () => this.avisar('No app, isto abre o Kanban com o cartão de ' + (c ? primeiro(c.nome) : '') + ' em destaque na coluna ' + (c ? ETAPAS[c.etapa] : '') + '.'),
+      menuEtapa: s.menuEtapa,
+      alternarMenu: () => {
+        const abre = !this.state.menuEtapa;
+        this.setState({ menuEtapa: abre });
+        /* ao abrir, o foco vai para a etapa atual */
+        if (abre && c) this.focar('mv-' + c.etapa, 30);
+      },
+      /* clicar ou tabular para fora do "Mover para" fecha o menu */
+      blurMover: (ev) => {
+        const caixa = ev.currentTarget;
+        if (ev.relatedTarget && caixa.contains(ev.relatedTarget)) return;
+        /* espera um instante: no Safari o clique num item não leva o foco junto */
+        this.later(() => {
+          const at = document.activeElement;
+          if (this.state.menuEtapa && !(at && caixa.contains(at))) this.setState({ menuEtapa: false });
+        }, 180);
+      },
+      opcoesEtapa: pv ? pv.opcoesEtapa : [],
+
+      resumoAberto: s.resumoAberto ? 'true' : 'false',
+      resumoLongo: !!c && c.resumo.length > 220,
+      resumoClasse: c && c.resumo.length > 220 && !s.resumoAberto ? 'curto' : '',
+      resumoBotao: s.resumoAberto ? 'Mostrar menos' : 'Ler tudo',
+      alternarResumo: () => this.setState({ resumoAberto: !this.state.resumoAberto }),
+
+      obsLendo: !s.obsEd, obsEditando: s.obsEd, obsCaixaClasse: s.obsEd ? 'editando' : '',
+      obsBotao: c && c.obs ? 'Editar' : 'Escrever', obsClasse: c && c.obs ? '' : 'vazio-t',
+      obsRascunho: s.obsRascunho,
+      editarObs: () => { this.setState({ obsEd: true, obsRascunho: c ? c.obs : '' }); this.focar('obs-campo', 60); },
+      digitarObs: (ev) => this.setState({ obsRascunho: ev.target.value }),
+      cancelarObs: () => { this.setState({ obsEd: false }); this.focar('obs-editar'); },
+      salvarObs: () => {
+        if (!c) return;
+        this.setState({ obsEd: false, over: Object.assign({}, this.state.over, { [c.id]: Object.assign({}, this.state.over[c.id], { obs: this.state.obsRascunho.trim() }) }) });
+        this.avisar('Observação salva. Toda a equipe vê.');
+        this.focar('obs-editar');
+      },
+
+      abas: pv ? pv.abas : [],
+      jornada: pv ? pv.jornada : [],
+      filtrosHist: [['tudo', 'Tudo'], ['conversa', 'Só a conversa'], ['decisoes', 'Decisões e eventos']].map((f) => ({ nome: f[1], ativo: s.filtroHist === f[0], pick: () => this.setState({ filtroHist: f[0] }) })),
+      todosTexto: pv && pv.tudoAberto ? 'Recolher os capítulos' : 'Abrir todos os capítulos',
+      alternarTodos: pv ? pv.alternarTodos : () => {},
+      caps: pv ? pv.caps : [],
+      temFuturo: pv ? pv.temFuturo : false, futuroNum: pv ? pv.futuroNum : '', futuroTitulo: pv ? pv.futuroTitulo : '', futuroTexto: pv ? pv.futuroTexto : '',
+
+      temMidias: !!pv && pv.midias.length > 0, semMidias: !!pv && pv.midias.length === 0,
+      midias: pv ? pv.midias : [],
+      midiasResumo: pv ? pv.midias.length + (pv.midias.length === 1 ? ' mídia trocada' : ' mídias trocadas') + ' na conversa, da mais antiga para a mais nova.' : '',
+      semMidiasTexto: c ? 'Imagens, áudios, vídeos e documentos que ' + primeiro(c.nome) + ' ou a equipe mandarem aparecem aqui, todos juntos.' : '',
+
+      fichaLendo: !s.fichaEd, fichaEditando: s.fichaEd,
+      editarFicha: () => { if (!c) return; this.setState({ fichaEd: true, rNome: c.nome, rEmail: c.email, rEmpresa: c.empresa, fichaErro: '' }); this.focar('ed-nome', 60); },
+      cancelarFicha: () => { this.setState({ fichaEd: false, fichaErro: '' }); this.focar('ficha-editar'); },
+      salvarFicha: () => this.salvarFicha(),
+      rNome: s.rNome, rEmail: s.rEmail, rEmpresa: s.rEmpresa,
+      digNome: (ev) => this.setState({ rNome: ev.target.value }),
+      digEmail: (ev) => this.setState({ rEmail: ev.target.value }),
+      digEmpresa: (ev) => this.setState({ rEmpresa: ev.target.value }),
+      temFichaErro: !!s.fichaErro, fichaErro: s.fichaErro,
+      idsAbertos: s.idsAbertos, idsIcone: s.idsAbertos ? IC.acima : IC.abaixo,
+      alternarIds: () => this.setState({ idsAbertos: !this.state.idsAbertos }),
+      pedirApagar: () => { this.setState({ confirmarApagar: true, menuEtapa: false }); this.focar('dlg-cancelar', 60); },
+
+      confirmarApagar: s.confirmarApagar && ehAdmin && !!c,
+      apagarTitulo: c ? 'Apagar ' + c.nome + '?' : '',
+      apagarMsgs: pv ? pv.nMsgs + (pv.nMsgs === 1 ? ' mensagem da conversa' : ' mensagens da conversa') : '',
+      apagarMidias: pv ? (pv.nMid ? pv.nMid + (pv.nMid === 1 ? ' mídia trocada' : ' mídias trocadas') + ': imagens, áudios, vídeos e documentos' : 'Nenhuma mídia, porque não houve troca de arquivos') : '',
+      cancelarApagar: () => { this.setState({ confirmarApagar: false }); this.focar('apagar-bt'); },
+      apagarDeVez: () => this.apagarDeVez(),
+      teclaDialogo: (ev) => {
+        if (ev.key === 'Escape') { ev.preventDefault(); this.setState({ confirmarApagar: false }); this.focar('apagar-bt'); return; }
+        this.prender(ev, 'dlg-cancelar', 'dlg-apagar-bt');
+      },
+
+      temLb: !!lb, lbImagem: !!lb && lb.tipo === 'imagem', lbVideo: !!lb && lb.tipo === 'video',
+      lbNome: lb ? lb.nome : '', lbLeg: lb ? (lb.leg ? ' ' + lb.leg.replace(/\.$/, '') + '.' : '') + ' Mídia de exemplo, desenhada para esta demonstração.' : '', lbDur: lb && lb.dur ? lb.dur : '',
+      planilha: PLAN,
+      fecharLb: () => this.fecharLb(),
+      teclaLb: (ev) => {
+        if (ev.key === 'Escape') { ev.preventDefault(); this.fecharLb(); return; }
+        this.prender(ev, 'lb-fechar', 'lb-fechar');
+      },
+
+      anuncio: s.anuncio, temToast: !!s.toast, toast: s.toast,
+
+      mostraGatilho: s.np === 'fechado', mostraPainel: s.np !== 'fechado', novidade: s.novidade,
+      gatilhoAria: 'Fale com a Nina',
+      abrirNina: () => this.abrirNina(), fecharNina: () => this.fecharNina(),
+      npClasse: s.np === 'abrindo' ? 'abrindo' : s.np === 'fechando' ? 'fechando' : '', npModal: npCheio ? 'true' : 'false',
+      npAvClasse: s.npDig ? 'fala digita' : 'vive',
+      npEstado: s.npDig ? 'Escrevendo a resposta' : 'Sua vendedora no WhatsApp',
+      npSaudacao: ehAdmin ? 'Oi. Quer saber algo dos seus contatos?' : 'Oi, Marina. Quer saber algo dos contatos?',
+      npMsgs: s.npMsgs.map((m) => ({ dela: m.de === 'nina', classe: m.de === 'nina' ? 'dela' : 'eu', texto: m.texto, quem: m.de === 'nina' ? 'Nina: ' : 'Você: ' })),
+      npDig: s.npDig, npOcupada: s.npOcupada,
+      npChips: ATALHOS.map((t, i) => ({ id: 'np-chip-' + i, texto: t, pick: () => this.perguntar(i) })),
+      teclaPainel: (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); this.fecharNina(); } }
+    };
+  }
+}
+</script>
+</body>
+</html>
