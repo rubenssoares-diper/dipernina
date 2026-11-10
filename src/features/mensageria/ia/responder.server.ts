@@ -64,9 +64,11 @@ import {
   linhaDoAgora,
   MAX_BOLHAS,
   montarInstrucoes,
+  neutralizar,
   type ContatoNina,
   type ContextoNina,
 } from "./instrucoes";
+import { lerConfigFollowup } from "../nucleo/followup.server";
 import { criarModelo, opcoesDoProvedor } from "./modelo.server";
 
 export type Rodada = Database["public"]["Tables"]["rodadas"]["Row"];
@@ -100,6 +102,8 @@ type DadosRodada = {
   contato: (ContatoNina & { etapa_id: string }) | null;
   contexto: ContextoNina | null;
   etapas: { id: string; chave: string | null; nome: string; nina_pode_mover: boolean }[];
+  /** Instrução extra quando a rodada é uma tentativa de follow-up (sem mensagem nova do lead). */
+  followup: string | null;
   entradas: {
     id_externo: string | null;
     tipo: string;
@@ -159,13 +163,44 @@ async function carregarDados(rodada: Rodada): Promise<DadosRodada | null> {
     .order("id", { ascending: true });
   if (entradas.error) throw new Error("banco_entradas");
 
+  const followup =
+    (entradas.data ?? []).length === 0 ? await instrucaoDeFollowup(rodada.conversa_id) : null;
+
   return {
     conversa: conversa.data,
+    followup,
     contato: contato.data ?? null,
     contexto: (contexto.data as ContextoNina | null) ?? null,
     etapas: etapas.data ?? [],
     entradas: entradas.data ?? [],
   };
+}
+
+/**
+ * Rodada sem entrada nova numa conversa cuja tentativa de follow-up acabou de ser reservada
+ * (followup.server.ts): devolve a instrução da tentativa. Senão, null.
+ */
+async function instrucaoDeFollowup(conversaId: string): Promise<string | null> {
+  const { data } = await supabaseAdmin
+    .from("conversas")
+    .select("followup_tentativa, followup_ultimo_em, ultima_do_lead_em, ultima_da_nina_em")
+    .eq("id", conversaId)
+    .maybeSingle();
+  if (!data || data.followup_tentativa < 1 || !data.followup_ultimo_em) return null;
+  const ultimo = Date.parse(data.followup_ultimo_em);
+  if (Date.now() - ultimo > 30 * 60_000) return null;
+  if (data.ultima_do_lead_em && Date.parse(data.ultima_do_lead_em) > ultimo) return null;
+  if (data.ultima_da_nina_em && Date.parse(data.ultima_da_nina_em) > ultimo) return null;
+  const { passos } = await lerConfigFollowup();
+  const n = data.followup_tentativa;
+  const base = passos[n - 1]?.texto?.trim();
+  return [
+    `FOLLOW-UP: o lead não respondeu à sua última mensagem. Esta é a tentativa ${n} de ${passos.length} de retomar a conversa.`,
+    "Mande uma mensagem curta (1 bolha), natural e gentil, sem repetir frases que você já mandou, retomando o assunto de onde parou.",
+    base ? `Use como base este texto (adapte ao contexto, troque {{nome}} pelo nome do lead): "${neutralizar(base)}"` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 // ---------------------------------------------------------------------------
@@ -774,7 +809,7 @@ async function responderComIA(
     contexto: dados.contexto,
     etapasPermitidas: permitidas.map(({ chave: c, nome }) => ({ chave: c, nome })),
     falar: modoFala,
-  });
+  }) + (dados.followup ? `\n\n${dados.followup}` : "");
   const mensagens = await montarHistorico(await carregarHistorico(rodada.conversa_id, rodada.id), {
     // a data e a hora vão aqui, no fim, e não nas instruções: o começo do pedido fica igual
     dadosContato: `${linhaDoAgora(agora)}\n${blocoDoContato(dados.contato, etapaAtual)}`,

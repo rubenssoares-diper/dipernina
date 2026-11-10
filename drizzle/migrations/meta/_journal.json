@@ -8,6 +8,13 @@
       "when": 1794347331886,
       "tag": "0000_followup_automatico",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794347494465,
+      "tag": "0001_followup_gatilhos",
+      "breakpoints": true
     }
   ]
 }

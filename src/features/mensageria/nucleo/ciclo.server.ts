@@ -49,6 +49,7 @@ import {
   type MensagemFila,
 } from "./banco.server";
 import { carregarConexao } from "./conexoes.server";
+import { passarFollowups } from "./followup.server";
 import { dormir } from "./espera";
 import { caminhoMidia, enviarArquivo, garantirBucket, urlAssinada } from "./midia.server";
 import {
@@ -312,6 +313,16 @@ export async function rodarCiclo(opcoes: OpcoesCiclo = {}): Promise<ResumoCiclo>
       }
     } catch (erro) {
       anotar("midias", erro);
+    }
+  }
+
+  // 2b. Follow-up: arma e dispara as tentativas vencidas (antes das rodadas, para a Nina já
+  // escrever as que caem na janela de 24 h nesta mesma passada).
+  if (!somenteEnvios && !semTempo()) {
+    try {
+      await passarFollowups();
+    } catch (erro) {
+      anotar("rodadas", erro);
     }
   }
 

@@ -21,3 +21,5 @@
 - Keep availability selection in a pure module and Calendar calls inside the existing server-only messaging tool, using free/busy only; this makes rules testable without exposing event details or adding public endpoints.
 - Calendar failures must not produce availability, and suggestions must never create or confirm bookings; this prevents false availability and accidental reservations.
 - Content routes define their own head metadata through the shared metadata helper; this keeps page titles and social descriptions specific without duplicating metadata construction.
+
+- Follow-up scheduling rules stay in the pure module `nucleo/followup.ts` and sending runs inside the existing worker cycle; this keeps timing rules testable and reuses the single send path.

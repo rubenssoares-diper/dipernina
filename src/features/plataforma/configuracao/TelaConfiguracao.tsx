@@ -27,6 +27,7 @@ import { usePapel } from "../papel";
 import estilosCfg from "./Configuracao.module.css";
 import { CartaoCerebro } from "./CartaoCerebro";
 import { CartaoEscuta } from "./CartaoEscuta";
+import { CartaoFollowup } from "./CartaoFollowup";
 import { CartaoRitmo, mudarRitmo, type Ritmo } from "./CartaoRitmo";
 import { CartaoVoz } from "./CartaoVoz";
 import { CartaoWhats, type ConsertoW, type TesteW } from "./CartaoWhats";
@@ -1029,6 +1030,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
               saudavel={!parado}
               atrasada={atrasada}
             />
+            {!demo && <CartaoFollowup />}
             {fluxo && admin && (
               <Fluxo
                 key={fluxo.id}

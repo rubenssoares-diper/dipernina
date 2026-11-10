@@ -462,3 +462,6 @@ export const adaptadorZernio: AdaptadorGateway = {
     return { id_externo: accountId, parametros: {}, segredos: { apiKey, webhookSecret } };
   },
 };
+
+/** Chamada crua à API da Zernio (usada pelos modelos de mensagem do follow-up). */
+export { chamar as chamarZernio };

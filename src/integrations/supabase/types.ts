@@ -518,6 +518,7 @@ export type Database = {
           followup_parado_em: string | null
           followup_proximo_em: string | null
           followup_tentativa: number
+          followup_ultimo_em: string | null
           id: string
           modo: Database["public"]["Enums"]["conversa_modo"]
           motivo_humano: Database["public"]["Enums"]["motivo_humano"] | null
@@ -540,6 +541,7 @@ export type Database = {
           followup_parado_em?: string | null
           followup_proximo_em?: string | null
           followup_tentativa?: number
+          followup_ultimo_em?: string | null
           id?: string
           modo?: Database["public"]["Enums"]["conversa_modo"]
           motivo_humano?: Database["public"]["Enums"]["motivo_humano"] | null
@@ -562,6 +564,7 @@ export type Database = {
           followup_parado_em?: string | null
           followup_proximo_em?: string | null
           followup_tentativa?: number
+          followup_ultimo_em?: string | null
           id?: string
           modo?: Database["public"]["Enums"]["conversa_modo"]
           motivo_humano?: Database["public"]["Enums"]["motivo_humano"] | null
