@@ -165,6 +165,8 @@ export type Database = {
           criado_em: string
           espera_lote_max_s: number
           espera_lote_s: number
+          followup_ativo: boolean
+          followup_passos: Json
           id: number
           onboarding_concluido_em: string | null
           voz_erro: string | null
@@ -178,6 +180,8 @@ export type Database = {
           criado_em?: string
           espera_lote_max_s?: number
           espera_lote_s?: number
+          followup_ativo?: boolean
+          followup_passos?: Json
           id?: number
           onboarding_concluido_em?: string | null
           voz_erro?: string | null
@@ -191,6 +195,8 @@ export type Database = {
           criado_em?: string
           espera_lote_max_s?: number
           espera_lote_s?: number
+          followup_ativo?: boolean
+          followup_passos?: Json
           id?: number
           onboarding_concluido_em?: string | null
           voz_erro?: string | null
@@ -509,6 +515,9 @@ export type Database = {
           contato_id: string
           criado_em: string
           devolvida_em: string | null
+          followup_parado_em: string | null
+          followup_proximo_em: string | null
+          followup_tentativa: number
           id: string
           modo: Database["public"]["Enums"]["conversa_modo"]
           motivo_humano: Database["public"]["Enums"]["motivo_humano"] | null
@@ -528,6 +537,9 @@ export type Database = {
           contato_id: string
           criado_em?: string
           devolvida_em?: string | null
+          followup_parado_em?: string | null
+          followup_proximo_em?: string | null
+          followup_tentativa?: number
           id?: string
           modo?: Database["public"]["Enums"]["conversa_modo"]
           motivo_humano?: Database["public"]["Enums"]["motivo_humano"] | null
@@ -547,6 +559,9 @@ export type Database = {
           contato_id?: string
           criado_em?: string
           devolvida_em?: string | null
+          followup_parado_em?: string | null
+          followup_proximo_em?: string | null
+          followup_tentativa?: number
           id?: string
           modo?: Database["public"]["Enums"]["conversa_modo"]
           motivo_humano?: Database["public"]["Enums"]["motivo_humano"] | null
@@ -1147,6 +1162,7 @@ export type Database = {
           criado_em: string
           ferramentas: Json
           foi_para_equipe: boolean
+          followup_tentativa: number | null
           id: string
           iniciada_em: string
           modelo: string | null
@@ -1164,6 +1180,7 @@ export type Database = {
           criado_em?: string
           ferramentas?: Json
           foi_para_equipe?: boolean
+          followup_tentativa?: number | null
           id?: string
           iniciada_em?: string
           modelo?: string | null
@@ -1181,6 +1198,7 @@ export type Database = {
           criado_em?: string
           ferramentas?: Json
           foi_para_equipe?: boolean
+          followup_tentativa?: number | null
           id?: string
           iniciada_em?: string
           modelo?: string | null
@@ -1478,6 +1496,7 @@ export type Database = {
           criado_em: string
           ferramentas: Json
           foi_para_equipe: boolean
+          followup_tentativa: number | null
           id: string
           iniciada_em: string
           modelo: string | null
@@ -1525,6 +1544,7 @@ export type Database = {
           criado_em: string
           ferramentas: Json
           foi_para_equipe: boolean
+          followup_tentativa: number | null
           id: string
           iniciada_em: string
           modelo: string | null
