@@ -1,3 +1,4 @@
+import { metadadosNina } from "@/lib/metadados";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { CarregandoArea, ESPERA_ESQUELETO_MS } from "@/features/plataforma/AreaVazia";
@@ -8,6 +9,7 @@ import { validarBuscaKanban } from "@/features/plataforma/kanban/endereco";
 // vem do arquivo pequeno (endereco.ts), e não do índice da pasta, para a tela não ir junto com a parte da
 // rota que fica fora da divisão do código.
 export const Route = createFileRoute("/app/kanban")({
+  head: () => metadadosNina("Funil de leads", "Acompanhe as etapas dos seus leads no funil da Nina."),
   validateSearch: validarBuscaKanban,
   component: PaginaKanban,
   // 1ª visita, com o código da área ainda baixando: o esqueleto dela no lugar da área anterior.

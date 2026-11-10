@@ -12,11 +12,13 @@ import type { Json } from "@/integrations/supabase/types";
 
 import { MAX_CARACTERES_FALA, MAX_TEXTOS_FALA } from "./fala";
 import { MAX_BOLHAS } from "./instrucoes";
+import { consultarAgenda } from "./agenda.server";
+import { dataValida, type ResultadoAgenda } from "./agenda";
 
 export type EtapaNina = { id: string; chave: string; nome: string };
 
 export type ResultadoFerramenta =
-  { ok: true } | { erro: string; permitidas?: string[]; orientacao?: string };
+  { ok: true } | { erro: string; permitidas?: string[]; orientacao?: string } | ResultadoAgenda;
 
 /**
  * Recusa de nina_mover_etapa (decisão 3): o lead está em Ganho ou Perdido, ou numa etapa que uma
@@ -97,6 +99,7 @@ export function criarFerramentas(p: {
   aoExecutar?: AoExecutar;
   /** Esta resposta vai em áudio: "responder" recebe fala e textos. */
   falar?: boolean;
+  signal?: AbortSignal;
 }) {
   const porChave = new Map(p.etapas.map((e) => [e.chave, e]));
   const chaves = p.etapas.map((e) => e.chave);
@@ -115,6 +118,20 @@ export function criarFerramentas(p: {
   const esquemaResponder: z.ZodType<EntradaResponder> = p.falar ? ESQUEMA_FALA : ESQUEMA_BOLHAS;
 
   return {
+    consultar_agenda: tool({
+      description:
+        "Consulta os horários livres reais no Google Agenda para reuniões de 60 minutos. " +
+        "Retorna até duas opções no primeiro dia disponível, preferindo manhã e tarde, " +
+        "segunda a sexta entre 9h e 19h, com três horas de antecedência e até cinco dias à frente. " +
+        "Se o lead recusar as opções, use data_minima com a data do dia seguinte às opções recusadas. " +
+        "Não cria reunião, não reserva e não confirma agendamento.",
+      inputSchema: z.object({
+        data_minima: z.string().refine(dataValida, "Use AAAA-MM-DD com uma data válida").optional(),
+      }),
+      execute: async (entrada, options): Promise<ResultadoFerramenta> =>
+        avisar("consultar_agenda", entrada, consultarAgenda(entrada, p.signal ?? options.abortSignal)),
+    }),
+
     responder: tool({
       description: p.falar
         ? "Envia a resposta ao lead em áudio: em fala, o que você vai dizer (vira um áudio com a " +

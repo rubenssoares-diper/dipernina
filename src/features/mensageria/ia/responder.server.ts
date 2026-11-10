@@ -812,6 +812,7 @@ async function responderComIA(
         rodadaId: rodada.id,
         etapas: permitidas,
         falar: modoFala,
+        signal: prazo.signal,
         aoExecutar: (ferramenta, entrada, r) => {
           emAndamento.push({ ferramenta, entrada, resultado: r });
         },

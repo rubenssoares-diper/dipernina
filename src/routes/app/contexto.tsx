@@ -1,3 +1,4 @@
+import { metadadosNina } from "@/lib/metadados";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { CarregandoArea, ESPERA_ESQUELETO_MS } from "@/features/plataforma/AreaVazia";
@@ -5,6 +6,7 @@ import { TelaContexto } from "@/features/plataforma/contexto";
 
 // O Contexto com dados de exemplo (docs/spec-contexto.md).
 export const Route = createFileRoute("/app/contexto")({
+  head: () => metadadosNina("Contexto", "Gerencie as informações da empresa usadas no atendimento da Nina."),
   component: TelaContexto,
   // 1ª visita, com o código da área ainda baixando: o esqueleto dela no lugar da área anterior.
   pendingComponent: () => <CarregandoArea area="contexto" />,

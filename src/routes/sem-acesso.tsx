@@ -1,3 +1,4 @@
+import { metadadosNina } from "@/lib/metadados";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -17,6 +18,7 @@ import { exigirSemAcesso } from "./-sessao";
 // Só o Route sai daqui (o code splitting do TanStack separa o componente); os testes usam
 // Route.options.component.
 export const Route = createFileRoute("/sem-acesso")({
+  head: () => metadadosNina("Acesso à equipe", "Confira seu acesso à equipe de atendimento da Nina."),
   ssr: false,
   beforeLoad: ({ context }) => exigirSemAcesso(context.queryClient),
   component: PaginaSemAcesso,

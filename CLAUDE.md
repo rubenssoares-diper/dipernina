@@ -94,7 +94,7 @@ Migration nova com dado inicial, gatilho em `auth.users` ou tabela no tempo real
 
 **Deste projeto** (atualizado em 03/11/2026):
 - Segredos manuais: nenhum.
-- Conectores: nenhum.
+- Conectores: Google Agenda. Depois do remix, conecte a conta do responsável pela agenda no Lovable; a conexão não vem na cópia. Nina consulta a agenda principal dessa conta para sugerir horários livres. Esta etapa não cria nem reserva reuniões. Sem conexão, a disponibilidade precisa ser confirmada pela equipe. Regras e verificação: `docs/spec-agenda-google.md`.
 - Tarefas agendadas: nenhuma a pedir.
   - **O worker da mensageria** (`POST /api/public/cron/mensageria`, que roda ~45 s por chamada) é acordado pelo banco: `acordar_motor`, com `net.http_post` e a chave própria de `public.motor`. Isso acontece quando chega mensagem pelo webhook e quando uma tela pede ou vê atraso. No fim de cada chamada, ele se acorda de novo enquanto houver pendência (`docs/spec-motor-acordado.md`).
   - **O relógio `nina-relogio`** é um pg_cron só de SQL, de hora em hora: `select public.manutencao_nina()`, que apaga os eventos do webhook com mais de 30 dias. O próprio app o instala na `preparar_copia()`, e ele mantém o backend fora da pausa de 7 dias do Lovable.

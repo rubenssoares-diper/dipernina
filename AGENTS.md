@@ -15,3 +15,9 @@
 - As rotas protegidas (`/onboarding` e `/app/*`) conferem a sessão no `beforeLoad` com `exigirSessao`, de `src/routes/-sessao.ts`. A rota `/` não tem tela: `redirecionarDaRaiz` manda para entrar, onboarding ou plataforma.
 - Ouvintes de sessão: o `__root.tsx` avisa o roteador quando alguém entra ou sai, e a plataforma (`src/features/plataforma/Layout.tsx`) acompanha a troca de conta para o nome e o e-mail do topo. Não acrescente outro ouvinte sem necessidade.
 - Toda mensagem de erro de login passa pelo tradutor `traduzirErroConta`, de `src/features/conta/erros.ts`: o backend responde em inglês e o usuário só vê português, com a indicação do campo a corrigir.
+
+## Calendar integration
+
+- Keep availability selection in a pure module and Calendar calls inside the existing server-only messaging tool, using free/busy only; this makes rules testable without exposing event details or adding public endpoints.
+- Calendar failures must not produce availability, and suggestions must never create or confirm bookings; this prevents false availability and accidental reservations.
+- Content routes define their own head metadata through the shared metadata helper; this keeps page titles and social descriptions specific without duplicating metadata construction.

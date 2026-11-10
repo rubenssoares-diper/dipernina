@@ -3,6 +3,7 @@ import { MockLanguageModelV4 } from "ai/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { banco, limparBanco, passoFerramenta, passoTexto } from "./__testes__/dubles";
+import type { ResultadoAgenda } from "./agenda";
 import type { Rodada } from "./responder.server";
 
 // Estado dos dublês dos módulos da F1 e do modelo.
@@ -20,6 +21,11 @@ const estado = vi.hoisted(() => ({
   falharBucket: false,
   /** quando definido, a gravação no bucket chama isto e espera a promessa (Storage lento) */
   segurarBucket: null as null | (() => Promise<void>),
+  agenda: null as ResultadoAgenda | null,
+}));
+
+vi.mock("./agenda.server", () => ({
+  consultarAgenda: async () => estado.agenda ?? { erro: "agenda_nao_conectada", orientacao: "Confirme com a equipe." },
 }));
 
 vi.mock("@/integrations/supabase/client.server", async () => ({
@@ -262,6 +268,7 @@ beforeEach(() => {
   estado.enviados = [];
   estado.falharBucket = false;
   estado.segurarBucket = null;
+  estado.agenda = null;
 });
 
 describe("responderRodada", () => {
@@ -1363,6 +1370,39 @@ describe("responderRodada", () => {
     await responderRodada({ ...rodada, contexto_versao_id: null });
     const prompt = pedidos[0]?.prompt as { role: string; content: unknown }[];
     expect(String(prompt[0]?.content)).toContain("Consultoria de IA");
+  });
+
+  it("consulta a agenda, entrega opções ao modelo e preserva a consulta na auditoria sem reservar", async () => {
+    estado.agenda = {
+      ok: true, reservado: false, fuso: "America/Sao_Paulo", consultado_em: "2026-11-10T09:00:00Z",
+      horarios: [
+        { inicio: "2026-11-10T09:00:00-03:00", fim: "2026-11-10T10:00:00-03:00", data: "2026-11-10", periodo: "manha" },
+        { inicio: "2026-11-10T14:00:00-03:00", fim: "2026-11-10T15:00:00-03:00", data: "2026-11-10", periodo: "tarde" },
+      ],
+    };
+    const { pedidos } = modeloCom([
+      passoFerramenta("consultar_agenda", {}),
+      passoFerramenta("responder", { bolhas: ["Você prefere às 9h ou às 14h do dia 10, no horário de Brasília?"] }),
+    ]);
+    await responderRodada(rodada);
+    expect(JSON.stringify(pedidos[1]?.prompt)).toContain("2026-11-10T09:00:00-03:00");
+    expect(JSON.stringify(pedidos[1]?.prompt)).toContain("2026-11-10T14:00:00-03:00");
+    expect(rpc("concluir_rodada")[0]?.args["p_ferramentas"]).toEqual(expect.arrayContaining([
+      expect.objectContaining({ ferramenta: "consultar_agenda", resultado: estado.agenda }),
+    ]));
+    expect(estado.falhas).toEqual([]);
+  });
+
+  it("falha da consulta chega ao modelo para encaminhar à equipe sem sugerir horários", async () => {
+    const { pedidos } = modeloCom([
+      passoFerramenta("consultar_agenda", {}),
+      passoFerramenta("passar_para_humano", { motivo: "Agenda indisponível" }),
+      passoFerramenta("responder", { bolhas: ["A equipe vai confirmar a disponibilidade com você."] }),
+    ]);
+    await responderRodada(rodada);
+    expect(JSON.stringify(pedidos[1]?.prompt)).toContain("agenda_nao_conectada");
+    expect(rpc("nina_passar_para_humano")).toHaveLength(1);
+    expect(estado.falhas).toEqual([]);
   });
 
   it("mover_etapa com etapa não permitida devolve erro ao modelo e a rodada segue", async () => {
