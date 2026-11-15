@@ -15,6 +15,13 @@
       "when": 1794347494465,
       "tag": "0001_followup_gatilhos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794748877180,
+      "tag": "0002_reenviar_mensagem_so_autor",
+      "breakpoints": true
     }
   ]
 }
