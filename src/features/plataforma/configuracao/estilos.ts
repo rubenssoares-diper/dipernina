@@ -121,4 +121,6 @@ export const c = estilos as Classes<
   | "cfVazioTxt"
   | "cfVerso"
   | "cfVeu"
+  | "cfMenu"
+  | "cfMenuItem"
 >;
