@@ -11,6 +11,7 @@ import { Carregando, ErroLeitura } from "../dados/estados";
 import type { Erro } from "../dados/tipos";
 import { ehAdmin, estaAguardando } from "../exemplo/regras";
 import type { PapelMembro } from "../exemplo/tipos";
+import { CartaoAvisos } from "./CartaoAvisos";
 import { CartaoPessoa, idDoBotao } from "./CartaoPessoa";
 import { ConfirmarEquipe } from "./ConfirmarEquipe";
 import { copiarQuandoChegar } from "./copiar";
@@ -491,6 +492,8 @@ function ConteudoEquipe({
           </div>
         </section>
       </div>
+
+      {podeGerenciar ? <CartaoAvisos /> : null}
 
       {podeGerenciar ? (
         <GavetaConvite aberta={convidando} aoFechar={aoFecharConvite} aoEnviar={aoEnviarConvite} />

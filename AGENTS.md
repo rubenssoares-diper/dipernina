@@ -23,3 +23,4 @@
 - Content routes define their own head metadata through the shared metadata helper; this keeps page titles and social descriptions specific without duplicating metadata construction.
 
 - Follow-up scheduling rules stay in the pure module `nucleo/followup.ts` and sending runs inside the existing worker cycle; this keeps timing rules testable and reuses the single send path.
+- Team handoff alerts run in the worker cycle (src/features/mensageria/avisos/), claimed per conversation via conversas.aviso_equipe_em, and always use the approved Meta template so they arrive outside the 24h window.

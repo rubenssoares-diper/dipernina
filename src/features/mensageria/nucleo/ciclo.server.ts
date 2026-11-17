@@ -50,6 +50,7 @@ import {
 } from "./banco.server";
 import { carregarConexao } from "./conexoes.server";
 import { passarFollowups } from "./followup.server";
+import { passarAvisos } from "../avisos/aviso.server";
 import { dormir } from "./espera";
 import { caminhoMidia, enviarArquivo, garantirBucket, urlAssinada } from "./midia.server";
 import {
@@ -321,6 +322,11 @@ export async function rodarCiclo(opcoes: OpcoesCiclo = {}): Promise<ResumoCiclo>
   if (!somenteEnvios && !semTempo()) {
     try {
       await passarFollowups();
+    } catch (erro) {
+      anotar("rodadas", erro);
+    }
+    try {
+      await passarAvisos();
     } catch (erro) {
       anotar("rodadas", erro);
     }

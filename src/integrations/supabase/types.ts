@@ -52,6 +52,30 @@ export type Database = {
           },
         ]
       }
+      avisos_equipe: {
+        Row: {
+          ativo: boolean
+          criado_em: string
+          id: string
+          nome: string
+          telefone: string
+        }
+        Insert: {
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          nome?: string
+          telefone: string
+        }
+        Update: {
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          nome?: string
+          telefone?: string
+        }
+        Relationships: []
+      }
       conexao_eventos: {
         Row: {
           ativa_de: boolean | null
@@ -162,6 +186,8 @@ export type Database = {
       configuracao: {
         Row: {
           atualizado_em: string
+          aviso_template_nome: string | null
+          aviso_template_status: string | null
           criado_em: string
           espera_lote_max_s: number
           espera_lote_s: number
@@ -177,6 +203,8 @@ export type Database = {
         }
         Insert: {
           atualizado_em?: string
+          aviso_template_nome?: string | null
+          aviso_template_status?: string | null
           criado_em?: string
           espera_lote_max_s?: number
           espera_lote_s?: number
@@ -192,6 +220,8 @@ export type Database = {
         }
         Update: {
           atualizado_em?: string
+          aviso_template_nome?: string | null
+          aviso_template_status?: string | null
           criado_em?: string
           espera_lote_max_s?: number
           espera_lote_s?: number
@@ -511,6 +541,7 @@ export type Database = {
         Row: {
           aguardando_humano_desde: string | null
           atualizado_em: string
+          aviso_equipe_em: string | null
           conexao_id: string | null
           contato_id: string
           criado_em: string
@@ -534,6 +565,7 @@ export type Database = {
         Insert: {
           aguardando_humano_desde?: string | null
           atualizado_em?: string
+          aviso_equipe_em?: string | null
           conexao_id?: string | null
           contato_id: string
           criado_em?: string
@@ -557,6 +589,7 @@ export type Database = {
         Update: {
           aguardando_humano_desde?: string | null
           atualizado_em?: string
+          aviso_equipe_em?: string | null
           conexao_id?: string | null
           contato_id?: string
           criado_em?: string
