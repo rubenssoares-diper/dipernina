@@ -57,7 +57,7 @@ function mesesDoFiltro(hoje: string): { rotulo: string; segunda: string }[] {
 }
 
 export function TelaAgenda() {
-  const papel = usePapel();
+  const { papel } = usePapel();
   const hoje = dataLocal(Date.now());
   const [segunda, setSegunda] = useState(() => segundaDaSemana(hoje));
   const ate = somarDias(segunda, 7);
@@ -316,7 +316,7 @@ function DialogoReuniao({
       if (edicao.tipo === "criar") {
         if (!lead) return setErro("Escolha o lead.");
         const r = await criar({ data: { contatoId: lead.id, inicio: inicioIso, titulo, avisarPorEmail: email } });
-        onFeito(r, { ...lead, empresa: null, etapa: null, resumo: null, conversaId: null, ultimaMensagemEm: null, ...(await conversaDe(lead.id)) });
+        onFeito(r, { ...lead, empresa: null, etapa: null, resumo: null, ultimaMensagemEm: null, ...(await conversaDe(lead.id)) });
       } else {
         const r = await mudar({ data: { eventoId: edicao.item.id, inicio: inicioIso } });
         onFeito(r, edicao.item.lead);

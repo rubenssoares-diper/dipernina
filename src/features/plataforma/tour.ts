@@ -91,7 +91,7 @@ export function paradasDoTour(papel: PapelMembro): readonly Parada[] {
 // título de grupo 36 + 8, item 40 com vão 2, 16 entre grupos. "Atendimento" tem 5 itens
 // (116 a 284, termina em 324); "Sua Nina" começa em 324 + 16 + 44 = 384. A posição de cada item é a
 // do índice da área em AREAS (o menu do atendente só perde o último item).
-export const ITEM_TOP = [116, 158, 200, 242, 284, 384, 426] as const;
+export const ITEM_TOP = [116, 158, 200, 242, 284, 384, 426, 468] as const;
 
 const MOLDURA_MENU_TOPO = 66;
 

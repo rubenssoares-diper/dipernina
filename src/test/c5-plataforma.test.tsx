@@ -174,6 +174,7 @@ describe("casca da plataforma: topo e menu", () => {
     expect(within(suaNina).getAllByRole("link").map((a) => a.getAttribute("aria-label"))).toEqual([
       "Contexto",
       "Configuração",
+      "Agenda",
     ]);
     // a barra de etapas do onboarding não aparece aqui
     expect(screen.queryByRole("navigation", { name: /Etapas/ })).not.toBeInTheDocument();
@@ -435,7 +436,7 @@ describe("casca da plataforma: topo e menu", () => {
     // e o admin vê as 7 áreas no menu (o mesmo <nav> é o dock do celular, com o data-dock)
     const menu = screen.getByRole("navigation", { name: "Áreas da plataforma" });
     expect(menu).toHaveAttribute("data-dock");
-    expect(within(menu).getAllByRole("link")).toHaveLength(7);
+    expect(within(menu).getAllByRole("link")).toHaveLength(8);
     expect(within(menu).getByRole("link", { name: "Configuração" })).toBeInTheDocument();
   });
 

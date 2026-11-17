@@ -5,7 +5,7 @@
 
 import type { PapelMembro } from "./exemplo/tipos";
 
-export type AreaId = "chat" | "contatos" | "kanban" | "dashboard" | "equipe" | "contexto" | "configuracao";
+export type AreaId = "chat" | "contatos" | "kanban" | "dashboard" | "equipe" | "contexto" | "configuracao" | "agenda";
 
 export type GrupoArea = "atendimento" | "nina";
 
@@ -23,7 +23,8 @@ export interface Area {
     | "/app/dashboard"
     | "/app/equipe"
     | "/app/contexto"
-    | "/app/configuracao";
+    | "/app/configuracao"
+    | "/app/agenda";
   grupo: GrupoArea;
   /** `d` do ícone (traço de 24 px, como os do F). */
   icone: string;
@@ -141,6 +142,20 @@ export const AREAS: readonly Area[] = [
       forma: "tabela",
     },
   },
+  {
+    id: "agenda",
+    nome: "Agenda",
+    curto: "Agenda",
+    rota: "/app/agenda",
+    grupo: "nina",
+    icone: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+    descricao: "Suas reuniões com leads, os horários livres e o que está ocupado no Google Agenda.",
+    vazio: {
+      titulo: "Nenhuma reunião ainda",
+      texto: "As reuniões marcadas com leads aparecem aqui, com o link e o cartão do lead.",
+      forma: "lista",
+    },
+  },
 ];
 
 /**
@@ -148,7 +163,7 @@ export const AREAS: readonly Area[] = [
  * Configuração, que some do menu, do dock, dos atalhos da Nina e do tour dele.
  */
 export function areaVisivelPara(id: AreaId, papel: PapelMembro): boolean {
-  return papel === "admin" || id !== "configuracao";
+  return papel === "admin" || (id !== "configuracao" && id !== "agenda");
 }
 
 /** As áreas do menu para o papel, na ordem de sempre (a Configuração é a última: as outras não mudam de lugar). */

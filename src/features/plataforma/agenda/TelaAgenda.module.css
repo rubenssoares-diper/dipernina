@@ -1,11 +1,11 @@
 .barra { display: flex; flex-wrap: wrap; gap: var(--sb-esp-3); justify-content: space-between; align-items: center; }
 .nav { display: flex; flex-wrap: wrap; gap: var(--sb-esp-2); align-items: center; }
-.mes { height: var(--sb-controle-compacto); border: 1px solid var(--sb-borda-campo); border-radius: var(--sb-r-item); padding: 0 var(--sb-esp-3); background: var(--sb-branco); color: var(--sb-tinta); font: inherit; text-transform: capitalize; }
+.mes { height: var(--sb-controle-compacto); border: 1px solid var(--sb-borda-campo); border-radius: var(--sb-r-item); padding: 0 var(--sb-esp-3); background: var(--sb-branco); color: var(--sb-tinta); font: inherit; }
 .nota { margin: 0; color: var(--sb-tinta-2); font-size: var(--sb-fs-meta); }
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--sb-esp-4); }
 .dia { background: var(--sb-branco); border: 1px solid var(--sb-linha); border-radius: var(--sb-r-card); padding: var(--sb-esp-4); display: flex; flex-direction: column; gap: var(--sb-esp-3); min-width: 0; }
 .diaHoje { border-color: var(--sb-azul); box-shadow: var(--sb-sombra-card); }
-.diaCab { margin: 0; font-size: var(--sb-fs-cartao); text-transform: capitalize; color: var(--sb-tinta); }
+.diaCab { margin: 0; font-size: var(--sb-fs-cartao); color: var(--sb-tinta); }
 .lista { display: flex; flex-direction: column; gap: var(--sb-esp-2); }
 .vazio { margin: 0; color: var(--sb-tinta-3); font-size: var(--sb-fs-meta); }
 .ocupado { padding: var(--sb-esp-2) var(--sb-esp-3); border-radius: var(--sb-r-item); background: var(--sb-areia); color: var(--sb-tinta-2); font-size: var(--sb-fs-meta); }

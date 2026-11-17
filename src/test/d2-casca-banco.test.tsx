@@ -252,7 +252,7 @@ describe("casca ligada ao banco", () => {
     montar(p);
     await screen.findByRole("heading", { level: 1, name: "Chat" });
     const menu = screen.getByRole("navigation", { name: "Áreas da plataforma" });
-    expect(within(menu).getAllByRole("link")).toHaveLength(7);
+    expect(within(menu).getAllByRole("link")).toHaveLength(8);
   });
 
   it("o contador do Chat vem de useAguardando e o rodapé, da conexão ativa", async () => {

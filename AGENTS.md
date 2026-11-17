@@ -18,7 +18,7 @@
 
 ## Calendar integration
 
-- Keep availability selection in a pure module and Calendar calls inside the existing server-only messaging tool, using free/busy only; this makes rules testable without exposing event details or adding public endpoints.
+- Nina's lead-facing availability uses free/busy only inside the server-only messaging tool; the admin-only Agenda tab (`src/features/agenda/`) reads events but returns non-lead events only as busy blocks and edits only lead meetings (marked with a private extended property); this keeps personal events private and rules testable in `regras.ts`.
 - Calendar failures must not produce availability, and suggestions must never create or confirm bookings; this prevents false availability and accidental reservations.
 - Content routes define their own head metadata through the shared metadata helper; this keeps page titles and social descriptions specific without duplicating metadata construction.
 

@@ -112,6 +112,7 @@ const OSSO_DA_AREA: Record<AreaId, { forma: FormaCarregando; quantos: number; fr
   equipe: { forma: "cartao", quantos: 3, frase: true },
   contexto: { forma: "cartao", quantos: 3, frase: true },
   configuracao: { forma: "cartao", quantos: 5, frase: true },
+  agenda: { forma: "cartao", quantos: 5, frase: true },
 };
 
 /**

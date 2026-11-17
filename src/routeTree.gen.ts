@@ -18,6 +18,7 @@ import { Route as ContaConviteRouteImport } from './routes/_conta/convite'
 import { Route as ContaCriarContaRouteImport } from './routes/_conta/criar-conta'
 import { Route as ContaEntrarRouteImport } from './routes/_conta/entrar'
 import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppAgendaRouteImport } from './routes/app/agenda'
 import { Route as AppChatRouteImport } from './routes/app/chat'
 import { Route as AppConfiguracaoRouteImport } from './routes/app/configuracao'
 import { Route as AppContatosRouteImport } from './routes/app/contatos'
@@ -70,6 +71,11 @@ const ContaEntrarRoute = ContaEntrarRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAgendaRoute = AppAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
   getParentRoute: () => AppRoute,
 } as any)
 const AppChatRoute = AppChatRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/convite': typeof ContaConviteRoute
   '/criar-conta': typeof ContaCriarContaRoute
   '/entrar': typeof ContaEntrarRoute
+  '/app/agenda': typeof AppAgendaRoute
   '/app/chat': typeof AppChatRoute
   '/app/configuracao': typeof AppConfiguracaoRoute
   '/app/contatos': typeof AppContatosRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/convite': typeof ContaConviteRoute
   '/criar-conta': typeof ContaCriarContaRoute
   '/entrar': typeof ContaEntrarRoute
+  '/app/agenda': typeof AppAgendaRoute
   '/app/chat': typeof AppChatRoute
   '/app/configuracao': typeof AppConfiguracaoRoute
   '/app/contatos': typeof AppContatosRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/_conta/convite': typeof ContaConviteRoute
   '/_conta/criar-conta': typeof ContaCriarContaRoute
   '/_conta/entrar': typeof ContaEntrarRoute
+  '/app/agenda': typeof AppAgendaRoute
   '/app/chat': typeof AppChatRoute
   '/app/configuracao': typeof AppConfiguracaoRoute
   '/app/contatos': typeof AppContatosRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/convite'
     | '/criar-conta'
     | '/entrar'
+    | '/app/agenda'
     | '/app/chat'
     | '/app/configuracao'
     | '/app/contatos'
@@ -205,6 +215,7 @@ export interface FileRouteTypes {
     | '/convite'
     | '/criar-conta'
     | '/entrar'
+    | '/app/agenda'
     | '/app/chat'
     | '/app/configuracao'
     | '/app/contatos'
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/_conta/convite'
     | '/_conta/criar-conta'
     | '/_conta/entrar'
+    | '/app/agenda'
     | '/app/chat'
     | '/app/configuracao'
     | '/app/contatos'
@@ -312,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/agenda': {
+      id: '/app/agenda'
+      path: '/agenda'
+      fullPath: '/app/agenda'
+      preLoaderRoute: typeof AppAgendaRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/chat': {
       id: '/app/chat'
       path: '/chat'
@@ -393,6 +412,7 @@ const ContaRouteChildren: ContaRouteChildren = {
 const ContaRouteWithChildren = ContaRoute._addFileChildren(ContaRouteChildren)
 
 interface AppRouteChildren {
+  AppAgendaRoute: typeof AppAgendaRoute
   AppChatRoute: typeof AppChatRoute
   AppConfiguracaoRoute: typeof AppConfiguracaoRoute
   AppContatosRoute: typeof AppContatosRoute
@@ -404,6 +424,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAgendaRoute: AppAgendaRoute,
   AppChatRoute: AppChatRoute,
   AppConfiguracaoRoute: AppConfiguracaoRoute,
   AppContatosRoute: AppContatosRoute,

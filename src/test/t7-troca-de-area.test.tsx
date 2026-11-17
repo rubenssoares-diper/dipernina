@@ -572,7 +572,7 @@ describe("t7 · o código das áreas desce em segundo plano", () => {
     await passar(4000);
     const ids = baixar.mock.calls.map(([rota]) => rota.id);
     expect(ids).not.toContain("/app/configuracao");
-    expect(ids).toEqual(AREAS.filter((a) => a.id !== "configuracao").map((a) => a.rota));
+    expect(ids).toEqual(AREAS.filter((a) => a.id !== "configuracao" && a.id !== "agenda").map((a) => a.rota));
   });
 
   it("uma falha ao baixar uma área não para a fila", async () => {

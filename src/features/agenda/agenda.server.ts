@@ -72,7 +72,7 @@ async function google(metodo: string, caminho: string, corpo?: unknown): Promise
       "X-Connection-Api-Key": chave,
       ...(corpo ? { "Content-Type": "application/json" } : {}),
     },
-    body: corpo ? JSON.stringify(corpo) : undefined,
+    body: corpo ? JSON.stringify(corpo) : null,
     signal: AbortSignal.timeout(10_000),
   });
   if (!r.ok) {
