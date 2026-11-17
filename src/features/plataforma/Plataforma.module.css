@@ -1139,3 +1139,21 @@
     height: 100% !important;
   }
 }
+
+/* menu lateral azul-marinho com a marca da Diper (só no computador) */
+@media (min-width: 900px) {
+  .lado {
+    background: var(--sb-navy);
+    color: var(--sb-tinta-inversa);
+  }
+  .logoDiper { display: block; height: 28px; width: auto; }
+  .ladoTitulo { color: color-mix(in srgb, var(--sb-tinta-inversa) 55%, transparent); }
+  .lado .item { color: color-mix(in srgb, var(--sb-tinta-inversa) 80%, transparent); }
+  .lado .item .ic { color: color-mix(in srgb, var(--sb-tinta-inversa) 60%, transparent); }
+  .lado .item:hover { background: var(--sb-navy-2); color: var(--sb-tinta-inversa); }
+  .lado .item[aria-current='page'] { color: var(--sb-tinta-inversa); }
+  .lado .item[aria-current='page']::before { background: var(--sb-navy-2); }
+  .lado .item[aria-current='page'] .ic { color: var(--sb-azul-claro); }
+  .ladoPe { border-top-color: color-mix(in srgb, var(--sb-tinta-inversa) 14%, transparent); }
+  .ladoStatus { color: color-mix(in srgb, var(--sb-tinta-inversa) 75%, transparent); }
+}

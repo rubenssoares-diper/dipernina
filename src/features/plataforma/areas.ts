@@ -42,6 +42,35 @@ export const GRUPOS: readonly { id: GrupoArea; titulo: string }[] = [
 /** As 7 áreas, na ordem do menu (spec, decisão 3). */
 export const AREAS: readonly Area[] = [
   {
+    id: "dashboard",
+    nome: "Dashboard",
+    curto: "Dash.",
+    rota: "/app/dashboard",
+    grupo: "atendimento",
+    icone: "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z",
+    descricao: "Os números do atendimento da Nina, num lugar só.",
+    vazio: {
+      titulo: "Nenhum número ainda",
+      texto:
+        "Quando os primeiros leads chegarem, aqui aparecem quantos chegaram, quantos a Nina atendeu e quantos foram para a equipe.",
+      forma: "cartao",
+    },
+  },
+  {
+    id: "kanban",
+    nome: "Pipeline",
+    curto: "Pipeline",
+    rota: "/app/kanban",
+    grupo: "atendimento",
+    icone: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7v7M12 7v4M16 7v9",
+    descricao: "Os leads em colunas, conforme avançam na conversa com a Nina.",
+    vazio: {
+      titulo: "Nenhum lead no quadro ainda",
+      texto: "Cada lead que chegar entra na primeira coluna e anda para a próxima conforme a conversa avança.",
+      forma: "quadro",
+    },
+  },
+  {
     id: "chat",
     nome: "Chat",
     curto: "Chat",
@@ -71,32 +100,17 @@ export const AREAS: readonly Area[] = [
     },
   },
   {
-    id: "kanban",
-    nome: "Kanban",
-    curto: "Kanban",
-    rota: "/app/kanban",
+    id: "agenda",
+    nome: "Agenda",
+    curto: "Agenda",
+    rota: "/app/agenda",
     grupo: "atendimento",
-    icone: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7v7M12 7v4M16 7v9",
-    descricao: "Os leads em colunas, conforme avançam na conversa com a Nina.",
+    icone: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+    descricao: "Suas reuniões com leads, os horários livres e o que está ocupado no Google Agenda.",
     vazio: {
-      titulo: "Nenhum lead no quadro ainda",
-      texto: "Cada lead que chegar entra na primeira coluna e anda para a próxima conforme a conversa avança.",
-      forma: "quadro",
-    },
-  },
-  {
-    id: "dashboard",
-    nome: "Dashboard",
-    curto: "Dash.",
-    rota: "/app/dashboard",
-    grupo: "atendimento",
-    icone: "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z",
-    descricao: "Os números do atendimento da Nina, num lugar só.",
-    vazio: {
-      titulo: "Nenhum número ainda",
-      texto:
-        "Quando os primeiros leads chegarem, aqui aparecem quantos chegaram, quantos a Nina atendeu e quantos foram para a equipe.",
-      forma: "cartao",
+      titulo: "Nenhuma reunião ainda",
+      texto: "As reuniões marcadas com leads aparecem aqui, com o link e o cartão do lead.",
+      forma: "lista",
     },
   },
   {
@@ -140,20 +154,6 @@ export const AREAS: readonly Area[] = [
       titulo: "Nada para configurar aqui ainda",
       texto: "Aqui aparecem o WhatsApp conectado, o cérebro escolhido e o final da chave de API.",
       forma: "tabela",
-    },
-  },
-  {
-    id: "agenda",
-    nome: "Agenda",
-    curto: "Agenda",
-    rota: "/app/agenda",
-    grupo: "nina",
-    icone: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
-    descricao: "Suas reuniões com leads, os horários livres e o que está ocupado no Google Agenda.",
-    vazio: {
-      titulo: "Nenhuma reunião ainda",
-      texto: "As reuniões marcadas com leads aparecem aqui, com o link e o cartão do lead.",
-      forma: "lista",
     },
   },
 ];

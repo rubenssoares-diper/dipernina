@@ -71,6 +71,7 @@ const s = estilos as Classes<
   | "lado"
   | "ladoTopo"
   | "marca"
+  | "logoDiper"
   | "ladoNome"
   | "ladoNav"
   | "ladoGrupo"
@@ -1103,8 +1104,7 @@ function Casca({ identidade }: { identidade: IdentidadeCasca }) {
       <section className={cx(s.plat, st.platRev === "0" && s.rev0, st.platRev === "abre" && s.revAbre)} aria-label="Plataforma da Nina">
         <aside className={s.lado} aria-label="Menu" aria-hidden={fundoOculto} inert={fundoOculto}>
           <div className={s.ladoTopo}>
-            <MarcaNina />
-            <span className={s.ladoNome}>Nina</span>
+            <img src="/logos/diper-branco.webp" alt="Diper" className={s.logoDiper} width={142} height={28} />
           </div>
           {/* data-dock: o marcador estável do menu (no celular, o dock), para quem precisa escondê-lo
               sem depender do texto do aria-label (o fluxo da Configuração em tela cheia). */}

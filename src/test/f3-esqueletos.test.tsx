@@ -110,26 +110,26 @@ describe("Layout da plataforma (esqueleto)", () => {
     const menu = await screen.findByRole("navigation", { name: "Áreas da plataforma" });
     const links = Array.from(menu.querySelectorAll("a"));
     expect(links.map((a) => a.textContent)).toEqual([
+      "Dashboard",
+      "Pipeline",
       "Chat",
       "Contatos",
-      "Kanban",
-      "Dashboard",
+      "Agenda",
       "Equipe",
       "Contexto",
       "Configuração",
-      "Agenda",
     ]);
     expect(links.map((a) => a.getAttribute("href"))).toEqual([
+      "/app/dashboard",
+      "/app/kanban",
       "/app/chat",
       "/app/contatos",
-      "/app/kanban",
-      "/app/dashboard",
+      "/app/agenda",
       "/app/equipe",
       "/app/contexto",
       "/app/configuracao",
-      "/app/agenda",
     ]);
-    expect(await screen.findByRole("heading", { level: 1, name: "Kanban" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Kanban" })).toHaveAttribute("aria-current", "page");
+    expect(await screen.findByRole("heading", { level: 1, name: "Pipeline" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Pipeline" })).toHaveAttribute("aria-current", "page");
   });
 });

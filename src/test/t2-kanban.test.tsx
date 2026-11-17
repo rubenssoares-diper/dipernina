@@ -102,7 +102,7 @@ describe("Kanban 2: o quadro", () => {
   it("mostra as 4 etapas abertas em colunas e Ganho e Perdido em trilhos que abrem e recolhem", () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
     montar();
-    expect(screen.getByRole("heading", { level: 1, name: "Kanban" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Pipeline" })).toBeInTheDocument();
     for (const nome of ["Novo", "Em qualificação", "Qualificado", "Em negociação"]) expect(coluna(nome)).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Ganho" })).not.toBeInTheDocument();
 

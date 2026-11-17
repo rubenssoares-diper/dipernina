@@ -662,7 +662,7 @@ describe("t7 · o código das áreas desce em segundo plano", () => {
     const preCarregar = vi.spyOn(router, "preloadRoute");
     render(<RouterProvider router={router} />);
     await screen.findByRole("heading", { level: 1, name: "Chat" });
-    const link = document.querySelector('nav[data-dock] a[aria-label="Kanban"]');
+    const link = document.querySelector('nav[data-dock] a[aria-label="Pipeline"]');
     if (!link) throw new Error("sem o link do Kanban");
     fireEvent.mouseEnter(link);
     await passar(120);

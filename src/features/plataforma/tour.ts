@@ -15,7 +15,17 @@ export interface Parada {
 export const PARADAS: readonly Parada[] = [
   {
     rotulo: "O menu",
-    texto: "Este é o seu menu. Tudo o que eu faço por você fica nestas sete áreas. Vou mostrar cada uma.",
+    texto: "Este é o seu menu. Tudo o que eu faço por você fica nestas oito áreas. Vou mostrar cada uma.",
+  },
+  {
+    area: "dashboard",
+    rotulo: "Dashboard",
+    texto: "Os números do atendimento: quantos leads chegaram, quantos eu atendi e quantos passei para a equipe.",
+  },
+  {
+    area: "kanban",
+    rotulo: "Pipeline",
+    texto: "Aqui cada lead vira um cartão e anda de coluna conforme a conversa avança. Você vê de relance quem está perto de fechar.",
   },
   {
     area: "chat",
@@ -29,14 +39,9 @@ export const PARADAS: readonly Parada[] = [
     texto: "Cada pessoa que fala comigo vira um contato aqui, com o que eu descobri sobre ela.",
   },
   {
-    area: "kanban",
-    rotulo: "Kanban",
-    texto: "Aqui cada lead vira um cartão e anda de coluna conforme a conversa avança. Você vê de relance quem está perto de fechar.",
-  },
-  {
-    area: "dashboard",
-    rotulo: "Dashboard",
-    texto: "Os números do atendimento: quantos leads chegaram, quantos eu atendi e quantos passei para a equipe.",
+    area: "agenda",
+    rotulo: "Agenda",
+    texto: "Suas reuniões com os leads e os horários livres. Daqui você cria, muda ou cancela uma reunião.",
   },
   {
     area: "equipe",
@@ -63,7 +68,7 @@ export const PARADAS: readonly Parada[] = [
 
 export const ULTIMA_PARADA = PARADAS.length - 1;
 
-const POR_EXTENSO: Record<number, string> = { 6: "seis", 7: "sete" };
+const POR_EXTENSO: Record<number, string> = { 6: "seis", 7: "sete", 8: "oito" };
 
 /** A fala da Equipe para o atendente, que não convida ninguém (spec da Equipe). */
 const EQUIPE_ATENDENTE = "Quem recebe os leads que eu passar. Aqui você vê quem está atendendo agora.";
@@ -80,7 +85,7 @@ export function paradasDoTour(papel: PapelMembro): readonly Parada[] {
   const n = paradas.filter((p) => p.area).length;
   return paradas.map((p, i) =>
     i === 0
-      ? { ...p, texto: p.texto.replace("nestas sete áreas", `nestas ${POR_EXTENSO[n] ?? n} áreas`) }
+      ? { ...p, texto: p.texto.replace("nestas oito áreas", `nestas ${POR_EXTENSO[n] ?? n} áreas`) }
       : p.area === "equipe"
         ? { ...p, texto: EQUIPE_ATENDENTE }
         : p,
@@ -88,24 +93,40 @@ export function paradasDoTour(papel: PapelMembro): readonly Parada[] {
 }
 
 // Geometria da barra lateral (px, a partir do topo da plataforma): recheio 16, marca 40, vão 16,
-// título de grupo 36 + 8, item 40 com vão 2, 16 entre grupos. "Atendimento" tem 5 itens
-// (116 a 284, termina em 324); "Sua Nina" começa em 324 + 16 + 44 = 384. A posição de cada item é a
-// do índice da área em AREAS (o menu do atendente só perde o último item).
-export const ITEM_TOP = [116, 158, 200, 242, 284, 384, 426, 468] as const;
+// título de grupo 36 + 8, item 40 com vão 2, 16 entre grupos. O primeiro item fica em 116; cada
+// item seguinte, 42 abaixo; um grupo novo soma 16 + 44. A posição sai das áreas que o papel vê
+// (as paradas com área, na ordem do menu).
+const PRIMEIRO_TOPO = 116;
+const PASSO_ITEM = 42;
+const ENTRE_GRUPOS = 16 + 44 - 2;
 
 const MOLDURA_MENU_TOPO = 66;
 
+function topos(paradas: readonly Parada[]): Map<AreaId, number> {
+  const mapa = new Map<AreaId, number>();
+  let topo = PRIMEIRO_TOPO;
+  let grupo: string | null = null;
+  for (const a of AREAS) {
+    if (!paradas.some((p) => p.area === a.id)) continue;
+    if (grupo !== null && a.grupo !== grupo) topo += ENTRE_GRUPOS;
+    else if (grupo !== null) topo += 0;
+    mapa.set(a.id, topo);
+    grupo = a.grupo;
+    topo += PASSO_ITEM;
+  }
+  return mapa;
+}
+
 /** A altura da moldura do menu inteiro: até o fim do último item que o papel vê (+ 6). */
 function alturaMolduraMenu(paradas: readonly Parada[]): number {
-  const ultimo = paradas.reduce((m, p) => (p.area ? Math.max(m, AREAS.findIndex((a) => a.id === p.area)) : m), 0);
-  return ITEM_TOP[ultimo]! + 40 + 6 - MOLDURA_MENU_TOPO; // 406 com as 7 áreas
+  const ultimo = Math.max(...topos(paradas).values());
+  return ultimo + 40 + 6 - MOLDURA_MENU_TOPO;
 }
 
 /** O topo do item do menu que a parada mostra, ou `null` (o menu inteiro ou a área aberta). */
-function topoDoItem(p: Parada | undefined): number | null {
+function topoDoItem(p: Parada | undefined, paradas: readonly Parada[]): number | null {
   if (!p?.area) return null;
-  const i = AREAS.findIndex((a) => a.id === p.area);
-  return i >= 0 ? (ITEM_TOP[i] ?? null) : null;
+  return topos(paradas).get(p.area) ?? null;
 }
 
 export type EstadoTour = "ativo" | "casa" | "fora";
@@ -119,7 +140,7 @@ export function posGuia(
 ): { l: string; t: string } {
   if (tour === "casa" || saindo) return { l: "20px", t: "calc(100% - 64px)" };
   if (parada === 0) return { l: "248px", t: `${MOLDURA_MENU_TOPO + alturaMolduraMenu(paradas) / 2 - 22}px` };
-  const topo = topoDoItem(paradas[parada]);
+  const topo = topoDoItem(paradas[parada], paradas);
   if (topo !== null) return { l: "248px", t: `${topo - 2}px` };
   return { l: "calc(240px + (100% - 240px) / 2 - 22px)", t: "24%" };
 }
@@ -132,7 +153,7 @@ export function molduraDe(
   if (parada === 0) {
     return { left: "6px", top: `${MOLDURA_MENU_TOPO}px`, width: "228px", height: `${alturaMolduraMenu(paradas)}px` };
   }
-  const topo = topoDoItem(paradas[parada]);
+  const topo = topoDoItem(paradas[parada], paradas);
   if (topo !== null) {
     return { left: "8px", top: `${topo - 4}px`, width: "224px", height: "48px" };
   }
