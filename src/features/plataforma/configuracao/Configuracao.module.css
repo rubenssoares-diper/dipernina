@@ -1633,3 +1633,36 @@ html:has(.cfFluxo[aria-modal='true']) [data-dock] {
     transition-delay: 0s !important;
   }
 }
+
+/* menu central das seções */
+.cfMenu {
+  position: sticky;
+  top: calc(var(--sb-topo) + 8px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 999px;
+  background: var(--sb-branco);
+  border: 1px solid var(--sb-borda-campo);
+  box-shadow: 0 4px 16px -8px color-mix(in srgb, currentColor 20%, transparent);
+}
+.cfMenuItem {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cfMenuItem:hover,
+.cfMenuItem:focus-visible {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.cfBlocos > section {
+  scroll-margin-top: calc(var(--sb-topo) + 80px);
+}

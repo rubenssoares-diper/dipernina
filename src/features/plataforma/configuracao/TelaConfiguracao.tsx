@@ -72,6 +72,15 @@ const PAINEL_WEBHOOK: Record<GatewayCfg, string> = {
 const lembreteWebhook = (g: GatewayCfg) => `Tire também o webhook no painel ${PAINEL_WEBHOOK[g]}.`;
 
 /** A ordem dos cartões à direita (a do briefing) e o cartão de cada troca. */
+const SECOES = [
+  { id: "whats", rotulo: "WhatsApp" },
+  { id: "cerebro", rotulo: "Cérebro" },
+  { id: "escuta", rotulo: "Escuta" },
+  { id: "voz", rotulo: "Voz" },
+  { id: "ritmo", rotulo: "Ritmo" },
+  { id: "followup", rotulo: "Follow-up" },
+] as const;
+
 const ORDEM_CARTOES: Record<Cartao, number> = { whats: 0, cerebro: 1, escuta: 2, voz: 3, ritmo: 4 };
 const CARTAO_DO_FLUXO: Record<TipoFluxo, Cartao> = {
   whats: "whats",
@@ -920,6 +929,25 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
             aoIr={irPeca}
           />
           <div className={c.cfBlocos}>
+            {!cheia && (
+              <nav className={c.cfMenu} aria-label="Seções da Configuração">
+                {SECOES.filter((x) => !(demo && x.id === "followup")).map((x) => (
+                  <button
+                    key={x.id}
+                    type="button"
+                    className={c.cfMenuItem}
+                    onClick={() =>
+                      document
+                        .getElementById(`cfg-h-${x.id}`)
+                        ?.closest("section")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }
+                  >
+                    {x.rotulo}
+                  </button>
+                ))}
+              </nav>
+            )}
             <CartaoWhats
               admin={admin}
               w={w}
