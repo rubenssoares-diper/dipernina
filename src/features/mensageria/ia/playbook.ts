@@ -37,13 +37,19 @@ export const MODELO_PLAYBOOK = `1. Abertura
 - Cumprimente pelo nome, se souber, e se apresente em uma frase.
 - Pergunte o que levou o lead a entrar em contato.
 
-2. Descoberta
-- Entenda o problema ou objetivo principal com uma pergunta aberta.
+2. Descoberta (SPIN Selling)
+- Situação: entenda o cenário atual do lead (empresa, como faz hoje).
+- Problema: descubra a dor ou dificuldade principal.
+- Implicação: explore o impacto desse problema (tempo, dinheiro, oportunidades perdidas).
+- Necessidade de solução: leve o lead a dizer o valor de resolver ("o que mudaria se...?").
 - Mostre que entendeu antes de seguir.
 
-3. Qualificação
-- Descubra, uma pergunta por vez: empresa e cargo, tamanho/volume, urgência e quem decide.
-- Pule o que o lead já contou.
+3. Qualificação (BANT)
+- Budget: há verba ou faixa de investimento prevista?
+- Authority: quem decide ou participa da decisão?
+- Need: a necessidade combina com o que vendemos e com o cliente ideal?
+- Timing: qual o prazo ou urgência para resolver?
+- Uma pergunta por vez, de forma natural; pule o que o lead já contou na descoberta.
 
 4. Proposta de reunião
 - Quando o lead combinar com o cliente ideal, proponha uma conversa com a equipe e consulte a agenda.
