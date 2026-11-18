@@ -11,6 +11,7 @@ import { Carregando, ErroLeitura } from "../dados/estados";
 import { useClienteDados } from "../dados/ProvedorDados";
 import { useTelaEstreita } from "../exemplo";
 import { usePapel } from "../papel";
+import { CartaoPlaybook } from "./CartaoPlaybook";
 import { Ensinar } from "./Ensinar";
 import { FaixaVersaoAntiga, Historico } from "./Historico";
 import { lerContexto, useContexto } from "./loja";
@@ -697,6 +698,8 @@ function TelaPronta() {
             </div>
           ) : null}
         </div>
+
+        {vendo ? null : <CartaoPlaybook />}
 
         <footer ref={rodapeRef} className={s.rodape}>
           {nenhuma ? (

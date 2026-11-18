@@ -7,6 +7,7 @@
 // no prefixo da Anthropic) também muda. O cache vale entre rodadas do mesmo modo; cada troca entre
 // texto e áudio na conversa paga a escrita do cache de novo.
 import { BLOCO_FALA } from "./fala";
+import { blocoPlaybook } from "./playbook";
 
 export const CAMPOS_CONTEXTO = [
   ["empresa_oferta", "Empresa e oferta"],
@@ -21,7 +22,7 @@ export const CAMPOS_CONTEXTO = [
 
 export type CampoContexto = (typeof CAMPOS_CONTEXTO)[number][0];
 
-export type ContextoNina = Record<CampoContexto, string> & { itens: unknown };
+export type ContextoNina = Record<CampoContexto, string> & { itens: unknown; playbook?: unknown; playbook_regras?: unknown };
 
 export type ContatoNina = {
   nome: string | null;
@@ -281,6 +282,10 @@ export function montarInstrucoes(d: DadosInstrucoes): string {
   const blocos = [
     REGRAS,
     `# Contexto da empresa\n<contexto>\n${blocoContexto(d.contexto)}\n</contexto>`,
+    ...(() => {
+      const pb = blocoPlaybook(d.contexto?.playbook, d.contexto?.playbook_regras);
+      return pb ? [pb] : [];
+    })(),
     `# Etapas para onde você pode mover o lead (use a chave à esquerda)\n${blocoEtapas(
       d.etapasPermitidas,
     )}`,

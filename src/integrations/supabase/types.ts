@@ -423,6 +423,8 @@ export type Database = {
           numero: number | null
           objecoes: string
           origem: Database["public"]["Enums"]["contexto_origem"]
+          playbook: string
+          playbook_regras: Json
           preco: string
           quando_passar_humano: string
           restaurada_de: number | null
@@ -440,6 +442,8 @@ export type Database = {
           numero?: number | null
           objecoes?: string
           origem?: Database["public"]["Enums"]["contexto_origem"]
+          playbook?: string
+          playbook_regras?: Json
           preco?: string
           quando_passar_humano?: string
           restaurada_de?: number | null
@@ -457,6 +461,8 @@ export type Database = {
           numero?: number | null
           objecoes?: string
           origem?: Database["public"]["Enums"]["contexto_origem"]
+          playbook?: string
+          playbook_regras?: Json
           preco?: string
           quando_passar_humano?: string
           restaurada_de?: number | null

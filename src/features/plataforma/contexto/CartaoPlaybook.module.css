@@ -1,0 +1,11 @@
+.cartao { margin: 24px 0 8px; padding: 20px; border: 1px solid var(--sb-linha-forte); border-radius: 16px; display: grid; gap: 14px; }
+.cab { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.titulo { margin: 0; font-size: 1.05rem; font-weight: var(--sb-peso-forte); color: var(--sb-tinta); }
+.ajuda { margin: 4px 0 0; color: var(--sb-tinta-2); font-size: var(--sb-fs-corpo); }
+.texto { width: 100%; min-height: 260px; padding: 12px; border: 1px solid var(--sb-linha-forte); border-radius: 12px; font: inherit; color: var(--sb-tinta); background: transparent; resize: vertical; }
+.regras { display: flex; flex-wrap: wrap; gap: 16px; }
+.regra { display: flex; align-items: center; gap: 8px; color: var(--sb-tinta); font-size: var(--sb-fs-corpo); }
+.num { width: 64px; padding: 6px 8px; border: 1px solid var(--sb-linha-forte); border-radius: 8px; font: inherit; background: transparent; color: var(--sb-tinta); }
+.rodape { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.msg { color: var(--sb-tinta-2); font-size: var(--sb-fs-corpo); }
+.link { background: none; border: 0; padding: 0; color: var(--sb-azul-texto); cursor: pointer; font: inherit; text-decoration: underline; }
