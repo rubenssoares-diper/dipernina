@@ -1,1 +1,489 @@
-<!DOCTYPE html><html><body>placeholder</body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onboarding SDR IA · Diper</title>
+    <style>
+      :root{
+        --navy:#002339; --navy-2:#0a3350; --lime:#C4F31B; --ink:#0b1620; --muted:#5b6b78;
+        --line:#dfe5ea; --bg:#f4f6f8; --card:#fff; --danger:#c0392b;
+        --head: "Monument Extended","Archivo Black","Arial Black",system-ui,sans-serif;
+        --body: "Maxima Nouva",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0}
+      body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+      header{background:var(--navy);color:#fff;padding:20px 24px;position:sticky;top:0;z-index:5}
+      .hwrap{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+      .logo{font-family:var(--head);font-weight:900;font-size:22px;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+      .logo .chev{color:var(--lime)}
+      .htitle{font-size:14px;opacity:.85;margin-left:auto}
+      .progress{max-width:1080px;margin:14px auto 0;height:6px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+      .progress i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+      main{max-width:1080px;margin:0 auto;padding:24px;display:grid;grid-template-columns:260px 1fr;gap:24px}
+      nav.steps{position:sticky;top:110px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+      nav.steps button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:9px 10px;border-radius:9px;font-size:14px;color:var(--muted);box-sizing:border-box}
+      nav.steps button:hover{background:var(--bg)}
+      nav.steps button.on{background:var(--navy);color:#fff}
+      nav.steps .n{width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:11px;flex:none}
+      nav.steps button.done .n{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+      section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+      .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:700}
+      h1,h2{font-family:var(--head);color:var(--navy);margin:.2em 0 .3em;line-height:1.15}
+      h1{font-size:28px} h2{font-size:22px}
+      .lead{color:var(--muted);margin:0 0 22px}
+      .why{background:#f3fbd9;border-left:4px solid var(--lime);padding:10px 14px;border-radius:8px;font-size:14px;color:#33410a;margin:0 0 22px}
+      .field{margin:0 0 22px}
+      .field > label,.field > .lbl{display:block;font-weight:700;margin-bottom:4px}
+      .req{color:var(--danger);margin-left:3px}
+      .help{font-size:13px;color:var(--muted);margin:0 0 8px}
+      input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea,select{
+        width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+      textarea{min-height:96px;resize:vertical}
+      input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(196,243,27,.45)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px}
+      .chip{position:relative}
+      .chip input{position:absolute;opacity:0;pointer-events:none}
+      .chip span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px;background:#fff;user-select:none}
+      .chip input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
+      .chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(196,243,27,.6)}
+      .other{margin-top:8px}
+      .rep-item{border:1px dashed var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fbfcfd}
+      .rep-item .row{display:grid;gap:8px}
+      .rep-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+      .btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 20px;cursor:pointer}
+      .btn.pri{background:var(--lime);color:var(--navy)}
+      .btn.sec{background:var(--navy);color:#fff}
+      .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+      .btn.link{background:none;color:var(--muted);padding:4px 6px;font-weight:600;font-size:13px}
+      .actions{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+      .saved{font-size:12px;color:var(--muted);align-self:center}
+      .err{color:var(--danger);font-size:13px;margin-top:4px;display:none}
+      .field.invalid .err{display:block}
+      .field.invalid input,.field.invalid textarea{border-color:var(--danger)}
+      pre.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;max-height:420px;overflow:auto}
+      .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+      .toast.on{opacity:1}
+      .welcome-list{padding-left:18px;color:var(--muted)} .welcome-list li{margin:4px 0}
+      @media (max-width:820px){ main{grid-template-columns:1fr;padding:14px} nav.steps{position:static;display:flex;overflow-x:auto;gap:4px} nav.steps button{width:auto;white-space:nowrap} nav.steps .t{display:none} section.card{padding:20px} h1{font-size:23px} }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hwrap">
+        <div class="logo"><span class="chev">&gt;&gt;</span>DIPER</div>
+        <div class="htitle" id="htitle">Onboarding · SDR IA</div>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+    </header>
+    <main>
+      <nav class="steps" id="steps" aria-label="Etapas"></nav>
+      <div id="view"></div>
+    </main>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /* ============ CONFIG ============ */
+      // WhatsApp da Diper que recebe as respostas (só números, com DDI). Pode ser sobrescrito por ?wa=55...
+      const DIPER_WHATSAPP = "";
+      // URL do Apps Script publicado como app da Web (planilha de respostas). Vazio = só copiar/colar.
+      const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwi5dmADISTQcNL8ErZA2-eqZPVU0Eyq_OVqJjqnrVT633EALQc99YiGdbnGSmgSSsUgg/exec";
+      const STORE_KEY = "diper-onboarding-sdr-v1";
+
+      /* ============ SCHEMA ============ */
+      // type: text | textarea | email | tel | url | single | multi | repeater
+      // nina: bloco do Contexto da Nina onde a resposta entra no resumo final
+      const SECTIONS = [
+       { id:"empresa", title:"Sua empresa", nina:"Empresa e oferta",
+         lead:"O básico sobre o negócio e quem vai acompanhar a implantação.",
+         why:"É a primeira coisa que a SDR conta quando o lead pergunta \"vocês são de onde? fazem o quê?\".",
+         fields:[
+          {id:"resp_nome",label:"Seu nome",type:"text",req:true},
+          {id:"resp_cargo",label:"Seu cargo / função",type:"text"},
+          {id:"resp_whats",label:"Seu WhatsApp",type:"tel",req:true,ph:"(11) 99999-9999"},
+          {id:"emp_nome",label:"Nome da empresa (como o cliente conhece)",type:"text",req:true},
+          {id:"emp_links",label:"Site e Instagram",type:"textarea",ph:"site.com.br\n@instagram",rows:2},
+          {id:"emp_segmento",label:"Segmento / ramo",type:"text",req:true,ph:"Ex.: espaço de eventos, clínica de estética, móveis planejados"},
+          {id:"emp_tempo",label:"Há quanto tempo a empresa existe?",type:"text"},
+          {id:"emp_local",label:"Cidade e região que vocês atendem",type:"textarea",rows:2,help:"Se tem endereço físico que o lead pode visitar, coloque aqui. Diga também se atende fora da região."},
+          {id:"emp_resumo",label:"Em poucas linhas: o que a empresa faz e para quem?",type:"textarea",req:true,help:"Escreva como você explicaria para um cliente no WhatsApp."},
+          {id:"emp_numeros",label:"Números que dão credibilidade",type:"textarea",rows:2,help:"Ex.: +500 clientes atendidos, 10 anos de mercado, nota 4,9 no Google."}
+         ]},
+       { id:"oferta", title:"O que você vende", nina:"Empresa e oferta",
+         lead:"Produtos, serviços e o que você quer que a SDR destaque.",
+         why:"A SDR só consegue vender o que conhece. Quanto mais concreto, menos ela inventa.",
+         fields:[
+          {id:"of_lista",label:"Produtos / serviços que a SDR vai atender",type:"repeater",req:true,
+            item:[{id:"nome",label:"Nome do produto/serviço",type:"text"},{id:"desc",label:"O que é, para quem e o que inclui",type:"textarea",rows:3}],add:"Adicionar produto/serviço",min:1},
+          {id:"of_carro",label:"Qual é o carro-chefe (o que mais vende ou mais quer vender)?",type:"text"},
+          {id:"of_entrega",label:"Como funciona a entrega / o atendimento depois que o cliente fecha?",type:"textarea",help:"Prazos, etapas, se é presencial ou online, o que o cliente precisa fazer."},
+          {id:"of_nao",label:"O que vocês NÃO fazem (para a SDR não prometer)",type:"textarea",rows:2}
+         ]},
+       { id:"cliente", title:"Cliente ideal", nina:"Cliente ideal",
+         lead:"Quem é o lead que vale a pena e quem não é.",
+         why:"É daqui que sai a qualificação: a SDR faz as perguntas certas e separa curioso de comprador.",
+         fields:[
+          {id:"ci_perfil",label:"Descreva o seu melhor cliente",type:"textarea",req:true,help:"Quem é, que momento está vivendo, o que procura, por que compra de você."},
+          {id:"ci_criterios",label:"O que um lead PRECISA ter para valer uma reunião/visita?",type:"textarea",req:true,help:"Ex.: orçamento mínimo de R$ X, data do evento definida, morar na região, ser o decisor."},
+          {id:"ci_perguntas",label:"Que perguntas você (ou seu vendedor) sempre faz para qualificar?",type:"textarea",help:"Uma por linha. Ex.: Para quando você precisa? Quantas pessoas? Qual o investimento previsto?"},
+          {id:"ci_desqualifica",label:"Quem NÃO é cliente de vocês?",type:"textarea",help:"Ex.: quem busca o mais barato, fora da região, pessoa física (se vende só para empresa)."},
+          {id:"ci_desq_acao",label:"Quando o lead não tem perfil, o que a SDR deve fazer?",type:"single",
+            options:["Encerrar com educação","Oferecer uma opção mais simples/barata","Indicar outro caminho (conteúdo, parceiro)","Passar para a equipe decidir"],other:true}
+         ]},
+       { id:"preco", title:"Preço e pagamento", nina:"Preço",
+         lead:"O que a SDR pode (ou não) falar sobre valores.",
+         why:"\"Quanto custa?\" é a pergunta mais comum. Se a SDR não souber o que responder, o lead esfria.",
+         fields:[
+          {id:"pr_politica",label:"A SDR pode falar de preço?",type:"single",req:true,
+            options:["Sim, pode passar os valores","Só uma faixa (\"a partir de\")","Não, preço só na reunião/orçamento"]},
+          {id:"pr_valores",label:"Valores, faixas ou \"a partir de\"",type:"textarea",help:"Por produto/serviço. Se depende de algo (tamanho, quantidade, data), explique do que depende."},
+          {id:"pr_pagto",label:"Formas de pagamento e condições",type:"textarea",rows:2,ph:"Pix, cartão em até 10x, entrada + parcelas..."},
+          {id:"pr_desconto",label:"Existe desconto, promoção ou condição especial que a SDR pode oferecer?",type:"textarea",rows:2,help:"Se não pode oferecer nada sem aprovação, diga isso."}
+         ]},
+       { id:"diferenciais", title:"Diferenciais", nina:"Diferenciais",
+         lead:"Por que comprar de você e não do concorrente.",
+         why:"É o argumento da SDR quando o lead compara ou acha caro.",
+         fields:[
+          {id:"di_porque",label:"Por que os clientes escolhem vocês?",type:"textarea",req:true,help:"O que eles mais elogiam? O que vocês fazem que os outros não fazem?"},
+          {id:"di_provas",label:"Provas: cases, depoimentos, garantias, prêmios",type:"textarea",rows:3},
+          {id:"di_concorrentes",label:"Quem são os principais concorrentes e qual a diferença para eles?",type:"textarea",rows:3}
+         ]},
+       { id:"processo", title:"Processo comercial", nina:"Funil e etapas",
+         lead:"Como o lead chega hoje e o que acontece até a venda.",
+         why:"Define as etapas do funil dentro da plataforma e qual é o objetivo final da SDR.",
+         fields:[
+          {id:"pc_origem",label:"De onde vêm os leads hoje?",type:"multi",req:true,
+            options:["Anúncio com formulário (Meta)","Anúncio direto para o WhatsApp","Instagram (direct/bio)","Google / site","Indicação","Eventos / palestras"],other:true},
+          {id:"pc_volume",label:"Quantos leads chegam por mês, mais ou menos?",type:"single",
+            options:["Até 50","50 a 200","200 a 500","Mais de 500","Não sei"]},
+          {id:"pc_hoje",label:"Quem atende os leads hoje e quanto tempo leva para responder?",type:"textarea",rows:2},
+          {id:"pc_objetivo",label:"Qual é o objetivo da SDR com um lead qualificado?",type:"single",req:true,
+            help:"A SDR qualifica e agenda; quem fecha a venda é sempre alguém da sua equipe.",
+            options:["Agendar reunião (online)","Agendar visita / avaliação presencial","Agendar ligação","Passar para um vendedor finalizar"],other:true},
+          {id:"pc_etapas",label:"Quais são as etapas do seu funil de vendas?",type:"textarea",
+            help:"Padrão da plataforma: Novo → Em qualificação → Qualificado → Em negociação → Ganho / Perdido. Se o seu processo tem outras etapas (ex.: Visita agendada, Orçamento enviado), escreva aqui.",
+            ph:"Ex.: Novo → Em qualificação → Visita agendada → Orçamento enviado → Ganho / Perdido"},
+          {id:"pc_ciclo",label:"Quanto tempo leva, em média, do primeiro contato até fechar?",type:"text"},
+          {id:"pc_crm",label:"Usa algum CRM ou planilha hoje? Qual?",type:"text"}
+         ]},
+       { id:"agenda", title:"Agendamento", nina:"Agenda",
+         lead:"Como a SDR vai marcar os compromissos direto na sua agenda.",
+         why:"A SDR consulta os horários livres do Google Agenda e marca sozinha. Precisa saber as regras.",
+         fields:[
+          {id:"ag_tipo",label:"O que a SDR vai agendar?",type:"text",ph:"Ex.: reunião online de 30 min, visita ao espaço, avaliação gratuita"},
+          {id:"ag_duracao",label:"Duração do compromisso",type:"single",options:["15 min","30 min","45 min","60 min","90 min"],other:true},
+          {id:"ag_dias",label:"Dias disponíveis para agendamento",type:"multi",options:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"]},
+          {id:"ag_horas",label:"Horários disponíveis",type:"text",ph:"Ex.: 9h às 12h e 14h às 18h"},
+          {id:"ag_antecedencia",label:"Antecedência mínima para marcar",type:"single",options:["Mesmo dia","1 dia","2 dias","Não importa"],other:true},
+          {id:"ag_local",label:"Onde acontece?",type:"textarea",rows:2,help:"Link fixo (Meet/Zoom), endereço completo ou \"a gente liga para o cliente\"."},
+          {id:"ag_quem",label:"Em qual Google Agenda a SDR vai marcar?",type:"textarea",rows:2,help:"Informe o e-mail de UMA agenda do Google, que é onde a SDR vai consultar horários e marcar. Se outras pessoas participam do compromisso, diga quem."},
+          {id:"ag_antes",label:"O lead precisa levar ou enviar algo antes?",type:"textarea",rows:2}
+         ]},
+       { id:"humano", title:"Passar para a equipe", nina:"Passar para humano",
+         lead:"Quando a SDR para e chama uma pessoa da sua equipe.",
+         why:"Evita a SDR insistir onde não deve e garante que ninguém da equipe perca um lead quente.",
+         fields:[
+          {id:"hu_quando",label:"Em quais situações a SDR deve passar para a equipe?",type:"multi",req:true,
+            options:["Lead pediu para falar com uma pessoa","Lead qualificado pronto para fechar","Pedido de desconto / negociação","Reclamação ou cliente insatisfeito","Dúvida que a SDR não sabe responder","Assunto de cliente que já comprou (pós-venda)","Assunto financeiro / cobrança"],other:true},
+          {id:"hu_pessoas",label:"Quem recebe os leads e os avisos no WhatsApp?",type:"repeater",
+            item:[{id:"nome",label:"Nome",type:"text"},{id:"funcao",label:"Função",type:"text"},{id:"whats",label:"WhatsApp",type:"tel"},{id:"email",label:"E-mail (acesso à plataforma)",type:"email"}],add:"Adicionar pessoa",min:1},
+          {id:"hu_horario",label:"Em que horário a equipe consegue assumir uma conversa?",type:"text",ph:"Ex.: seg a sex, 8h às 18h"},
+          {id:"hu_proibido",label:"Assuntos que a SDR NUNCA deve tratar ou prometer",type:"textarea",rows:3,help:"Ex.: prazos de entrega, descontos, garantias de resultado, questões jurídicas."}
+         ]},
+       { id:"voz", title:"Jeito de conversar", nina:"Tom de voz",
+         lead:"A personalidade da sua SDR.",
+         why:"O lead precisa sentir que fala com alguém da sua empresa, não com um robô genérico.",
+         fields:[
+          {id:"vz_nome",label:"Nome da SDR",type:"text",ph:"Ex.: Nina, Ana, Júlia",help:"Deixe em branco se quiser sugestão. Se o lead perguntar se está falando com uma IA, a SDR sempre responde que é uma assistente virtual."},
+          {id:"vz_tom",label:"Como deve ser o tom?",type:"multi",
+            options:["Formal","Descontraído","Acolhedor","Direto ao ponto","Consultivo","Animado","Sofisticado / premium"]},
+          {id:"vz_trat",label:"Como tratar o cliente?",type:"single",options:["Você","Senhor(a)","Pelo primeiro nome"],other:true},
+          {id:"vz_emoji",label:"Uso de emojis",type:"single",options:["Não usar","Pouco","À vontade"]},
+          {id:"vz_audio",label:"A SDR pode responder em áudio quando o lead manda áudio?",type:"single",options:["Sim","Não","Quero decidir depois"]},
+          {id:"vz_voz",label:"Voz da SDR",type:"single",notice:{when:"Clonar a voz de alguém da equipe",text:"A pessoa dona da voz precisará assinar um termo de autorização de uso de voz junto com o contrato."},options:["Voz gerada (feminina)","Voz gerada (masculina)","Clonar a voz de alguém da equipe","Não vai usar áudio"]},
+          {id:"vz_palavras",label:"Palavras/expressões que a empresa usa ou evita",type:"textarea",rows:2,help:"Ex.: falamos \"projeto\", nunca \"orçamento\"; evitar gírias."},
+          {id:"vz_exemplo",label:"Cole aqui uma conversa (ou mensagem) de atendimento que você acha bem feita",type:"textarea",help:"Pode ser de alguém da equipe. Ajuda muito a SDR a pegar o seu jeito."}
+         ]},
+       { id:"objecoes", title:"Objeções", nina:"Objeções",
+         lead:"O que os leads costumam dizer para não comprar e como vocês respondem.",
+         why:"É o que separa uma SDR que só responde de uma que conduz a venda.",
+         fields:[
+          {id:"ob_lista",label:"Principais objeções e a melhor resposta",type:"repeater",req:true,
+            item:[{id:"obj",label:"O que o lead diz",type:"text",ph:"Ex.: Tá caro / Vou pensar / Preciso falar com meu marido"},{id:"resp",label:"Como vocês respondem",type:"textarea",rows:3}],add:"Adicionar objeção",min:3}
+         ]},
+       { id:"horario", title:"Horário e follow-up", nina:"Horário",
+         lead:"Quando a SDR responde e quanto ela pode insistir.",
+         why:"Lead que espera esfria. E lead que recebe mensagem demais bloqueia.",
+         fields:[
+          {id:"ho_atende",label:"Quando a SDR deve responder?",type:"single",req:true,options:["24 horas, todos os dias","Só em horário comercial","Horário comercial + sábado"],other:true},
+          {id:"ho_fora",label:"Se responder fora do horário da equipe, o que dizer sobre o retorno humano?",type:"textarea",rows:2},
+          {id:"ho_follow",label:"Quando o lead para de responder, quantas vezes a SDR pode retomar?",type:"single",options:["Nenhuma","1 a 2 vezes","3 a 4 vezes","Até 7 vezes"]},
+          {id:"ho_follow_tom",label:"Algum gancho para usar nas retomadas?",type:"textarea",rows:2,help:"Ex.: agenda do mês fechando, condição especial, novidade, conteúdo útil."}
+         ]},
+       { id:"faq", title:"Perguntas frequentes", nina:"Perguntas livres",
+         lead:"Dúvidas que sempre aparecem e a resposta certa.",
+         why:"Cada pergunta respondida aqui é uma resposta que a SDR não vai precisar adivinhar.",
+         fields:[
+          {id:"fq_lista",label:"Perguntas e respostas",type:"repeater",
+            item:[{id:"p",label:"Pergunta",type:"text",ph:"Ex.: Vocês atendem aos domingos? Tem estacionamento? Precisa de sinal?"},{id:"r",label:"Resposta",type:"textarea",rows:2}],add:"Adicionar pergunta",min:3}
+         ]},
+       { id:"tecnico", title:"Acessos e implantação", nina:"Setup técnico",
+         lead:"O que precisamos para colocar a SDR no ar.",
+         why:"Tudo fica na conta da sua empresa: você é dono do número, da agenda e da plataforma.",
+         fields:[
+          {id:"tc_numero",label:"Qual número de WhatsApp a SDR vai usar?",type:"single",req:true,
+            options:["Um número novo, só para a SDR","O número que já usamos hoje","Ainda não sei"]},
+          {id:"tc_numero_qual",label:"Número (se já definido)",type:"tel"},
+          {id:"tc_app",label:"Esse número hoje está em qual aplicativo?",type:"single",options:["WhatsApp Business (app)","WhatsApp pessoal","Já usa API oficial / outra plataforma","Número novo, sem WhatsApp"],other:true},
+          {id:"tc_meta",label:"A empresa tem conta no Gerenciador de Negócios da Meta (Business Manager)?",type:"single",options:["Sim, e eu tenho acesso de admin","Sim, mas quem tem acesso é outra pessoa/agência","Não tem","Não sei"]},
+          {id:"tc_google",label:"A agenda é Google Agenda?",type:"single",help:"A SDR integra somente com o Google Agenda.",options:["Sim","Não, usamos outra","Não usamos agenda"],other:true},
+          {id:"tc_dominio",label:"A empresa tem um domínio próprio? Quem cuida dele?",type:"textarea",rows:2,help:"A plataforma fica num endereço seu (ex.: sdr.suaempresa.com.br). Precisamos de quem consegue mexer no DNS."},
+          {id:"tc_financeiro",label:"Quem será o responsável pelo cartão das ferramentas (IA, voz, WhatsApp)?",type:"text",help:"Só o nome e contato. Nunca envie dados de cartão por aqui."},
+          {id:"tc_materiais",label:"Link de materiais (catálogo, tabela de preços, apresentação, fotos, prints de conversas)",type:"url",ph:"Link do Google Drive",help:"Crie uma pasta, coloque tudo lá e libere acesso para quem tiver o link."},
+          {id:"tc_obs",label:"Algo mais que a gente precisa saber?",type:"textarea"}
+         ]}
+      ];
+
+      /* ============ STATE ============ */
+      const params = new URLSearchParams(location.search);
+      const WA = (params.get("wa")||DIPER_WHATSAPP||"").replace(/\D/g,"");
+      const CLIENTE = params.get("cliente")||"";
+      let data = {}; let step = -1; let visited = new Set(); let subId = ""; let sentAt = "";
+      try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(s){ data=s.data||{}; step=s.step??-1; visited=new Set(s.visited||[]); subId=s.subId||""; sentAt=s.sentAt||"";} }catch(e){}
+      if(!subId) subId = (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+      function persist(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({data,step,visited:[...visited],subId,sentAt})); const el=document.getElementById("saved"); if(el) el.textContent="Salvo automaticamente neste navegador"; }catch(e){} }
+
+      /* ============ RENDER ============ */
+      const $ = s=>document.querySelector(s);
+      const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+      const TOTAL = SECTIONS.length;
+
+      function renderNav(){
+        const items = [{t:"Boas-vindas",i:-1},...SECTIONS.map((s,i)=>({t:s.title,i})),{t:"Revisar e enviar",i:TOTAL}];
+        $("#steps").innerHTML = items.map(it=>{
+          const done = it.i>=0 && it.i<TOTAL && visited.has(it.i) && sectionComplete(it.i);
+          const lab = it.i===-1?"★":(it.i===TOTAL?"✓":it.i+1);
+          return `<button class="${it.i===step?'on':''} ${done?'done':''}" data-go="${it.i}"><span class="n">${done&&it.i!==step?'✓':lab}</span><span class="t">${esc(it.t)}</span></button>`;
+        }).join("");
+        $("#steps").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+        const pct = step<0?0:Math.min(100,Math.round((Math.min(step,TOTAL)/TOTAL)*100));
+        $("#bar").style.width = pct+"%";
+      }
+
+      function fieldHTML(f, val, path){
+        const id = path;
+        const req = f.req?'<span class="req">*</span>':'';
+        const help = f.help?`<p class="help">${esc(f.help)}</p>`:'';
+        let inner = "";
+        if(["text","email","tel","url"].includes(f.type)){
+          inner = `<input type="${f.type}" id="${id}" data-path="${id}" value="${esc(val||"")}" placeholder="${esc(f.ph||"")}">`;
+        } else if(f.type==="textarea"){
+          inner = `<textarea id="${id}" data-path="${id}" rows="${f.rows||4}" placeholder="${esc(f.ph||"")}">${esc(val||"")}</textarea>`;
+        } else if(f.type==="single"||f.type==="multi"){
+          const v = val||(f.type==="multi"?{sel:[],other:""}:{sel:"",other:""});
+          const opts = [...f.options, ...(f.other?["Outro"]:[])];
+          const name = id;
+          inner = `<div class="chips" role="group" aria-label="${esc(f.label)}">` + opts.map(o=>{
+            const on = f.type==="multi" ? (v.sel||[]).includes(o) : v.sel===o;
+            return `<label class="chip"><input type="${f.type==="multi"?"checkbox":"radio"}" name="${name}" value="${esc(o)}" data-choice="${id}" ${on?"checked":""}><span>${esc(o)}</span></label>`;
+          }).join("") + `</div>`;
+          if(f.other){
+            const show = f.type==="multi"? (v.sel||[]).includes("Outro") : v.sel==="Outro";
+            inner += `<input class="other" type="text" data-other="${id}" placeholder="Qual?" value="${esc(v.other||"")}" style="display:${show?'block':'none'}">`;
+          }
+          if(f.notice){
+            const showN = f.type==="multi"?(v.sel||[]).includes(f.notice.when):v.sel===f.notice.when;
+            inner += `<div class="why" data-notice="${id}" style="margin:10px 0 0;display:${showN?'block':'none'}"><b>Atenção:</b> ${esc(f.notice.text)}</div>`;
+          }
+          return `<div class="field" data-field="${id}"><div class="lbl">${esc(f.label)}${req}</div>${help}${inner}<div class="err">Escolha uma opção.</div></div>`;
+        } else if(f.type==="repeater"){
+          const list = (Array.isArray(val)&&val.length)?val:Array.from({length:f.min||1},()=>({}));
+          inner = `<div data-rep="${id}">` + list.map((it,k)=>`
+            <div class="rep-item"><div class="rep-head"><span>${k+1}</span>${list.length>1?`<button class="btn link" data-del="${id}" data-k="${k}">Remover</button>`:''}</div>
+            <div class="row">${f.item.map(sub=>{
+              const sid = `${id}.${k}.${sub.id}`, sv = it[sub.id]||"";
+              return `<div><label for="${sid}" class="help" style="display:block;margin:0 0 3px">${esc(sub.label)}</label>` + (sub.type==="textarea"
+                ? `<textarea id="${sid}" data-rpath="${id}" data-k="${k}" data-sub="${sub.id}" rows="${sub.rows||3}" placeholder="${esc(sub.ph||"")}">${esc(sv)}</textarea>`
+                : `<input type="${sub.type}" id="${sid}" data-rpath="${id}" data-k="${k}" data-sub="${sub.id}" value="${esc(sv)}" placeholder="${esc(sub.ph||"")}">`) + `</div>`;
+            }).join("")}</div></div>`).join("") + `<button class="btn ghost" data-add="${id}">+ ${esc(f.add||"Adicionar")}</button></div>`;
+          return `<div class="field" data-field="${id}"><div class="lbl">${esc(f.label)}${req}</div>${help}${inner}<div class="err">Preencha pelo menos um item.</div></div>`;
+        }
+        return `<div class="field" data-field="${id}"><label for="${id}">${esc(f.label)}${req}</label>${help}${inner}<div class="err">Campo obrigatório.</div></div>`;
+      }
+
+      function renderWelcome(){
+        return `<section class="card">
+          <div class="eyebrow">Implantação da SDR IA</div>
+          <h1>${CLIENTE?`Olá, ${esc(CLIENTE)}!`:"Vamos montar a sua SDR"}</h1>
+          <p class="lead">Este formulário reúne tudo o que a sua SDR precisa saber para atender, qualificar e agendar os seus leads no WhatsApp, 24 horas por dia, do jeito da sua empresa.</p>
+          <div class="why">Com essas respostas, chegamos na reunião de onboarding com as informações do seu negócio já organizadas, para revisar com você e tirar as dúvidas.</div>
+          <ul class="welcome-list">
+            <li><b>${TOTAL} etapas</b>, de 20 a 40 minutos no total.</li>
+            <li>Tudo fica salvo automaticamente neste navegador: pode parar e voltar depois.</li>
+            <li>Campos com <span class="req">*</span> são obrigatórios. No resto, responda o que souber. Na dúvida, escreva "não sei" que a gente resolve junto.</li>
+            <li>Escreva como você falaria com um cliente. Não precisa caprichar no texto.</li>
+            <li><b>Prazo:</b> envie o formulário preenchido em até 5 dias úteis após a assinatura do contrato. A reunião de onboarding é agendada depois que recebemos as respostas.</li>
+            <li>As regras do seu comercial (preços, critérios de qualificação, respostas às objeções, etapas do funil) são definidas por você. A gente transforma essas regras na sua SDR.</li>
+          </ul>
+          <div class="actions"><span></span><button class="btn pri" id="next">Começar →</button></div>
+        </section>`;
+      }
+
+      function renderSection(i){
+        const s = SECTIONS[i];
+        return `<section class="card">
+          <div class="eyebrow">Etapa ${i+1} de ${TOTAL}</div>
+          <h2>${esc(s.title)}</h2>
+          <p class="lead">${esc(s.lead)}</p>
+          ${s.why?`<div class="why"><b>Por que isso importa:</b> ${esc(s.why)}</div>`:''}
+          ${s.fields.map(f=>fieldHTML(f, data[f.id], f.id)).join("")}
+          <div class="actions">
+            <button class="btn ghost" id="prev">← Voltar</button>
+            <span class="saved" id="saved"></span>
+            <button class="btn pri" id="next">${i===TOTAL-1?"Revisar respostas →":"Próxima etapa →"}</button>
+          </div>
+        </section>`;
+      }
+
+      function renderReview(){
+        const missing = SECTIONS.map((s,i)=>({s,i,m:missingReq(i)})).filter(x=>x.m.length);
+        const txt = buildSummary();
+        return `<section class="card">
+          <div class="eyebrow">Última etapa</div>
+          <h2>Revisar e enviar</h2>
+          <p class="lead">Confira o resumo abaixo. Depois é só enviar para a equipe da Diper.</p>
+          ${missing.length?`<div class="why" style="background:#fdecea;border-color:#c0392b;color:#7a1f15"><b>Faltam campos obrigatórios em:</b> ${missing.map(x=>`<a href="#" data-go="${x.i}" style="color:inherit">${esc(x.s.title)}</a>`).join(", ")}. Dá para enviar assim mesmo, mas a primeira versão da SDR vai ficar mais incompleta.</div>`:''}
+          ${SHEET_ENDPOINT?`
+          <div class="actions" style="margin:0 0 8px;justify-content:flex-start;align-items:center">
+            <button class="btn pri" id="send">${sentAt?"Enviar de novo (atualizar respostas)":"Enviar respostas para a Diper"}</button>
+            <button class="btn ghost" id="copy">Copiar respostas</button>
+          </div>
+          <div id="sendStatus" class="help" role="status" aria-live="polite">${sentAt?`<b style="color:#1d7a3a">✓ Respostas enviadas em ${esc(sentAt)}.</b> Se mudar alguma coisa, é só enviar de novo: a gente recebe a versão atualizada.`:"Ao enviar, suas respostas chegam direto para a equipe da Diper."}</div>
+          `:`
+          <div class="actions" style="margin:0 0 16px;justify-content:flex-start">
+            <button class="btn pri" id="copy">1. Copiar respostas</button>
+            ${WA?`<a class="btn sec" id="sendWa" href="https://wa.me/${WA}?text=${encodeURIComponent("Olá! Terminei o onboarding da SDR. Seguem as respostas:")}" target="_blank" rel="noopener" style="text-decoration:none">2. Abrir WhatsApp da Diper</a>`:''}
+          </div>
+          <p class="help">${WA?`Copie as respostas, abra o WhatsApp da Diper (+${WA}) e cole na conversa.`:"Copie as respostas e cole na conversa com a equipe da Diper no WhatsApp."}</p>`}
+          <pre class="out" id="out">${esc(txt)}</pre>
+          <div class="actions"><button class="btn ghost" id="prev">← Voltar</button><button class="btn link" id="reset">Apagar respostas deste navegador</button></div>
+        </section>`;
+      }
+
+      function render(){
+        renderNav();
+        const v = $("#view");
+        v.innerHTML = step<0?renderWelcome():(step>=TOTAL?renderReview():renderSection(step));
+        bind();
+        window.scrollTo({top:0,behavior:"smooth"});
+      }
+
+      /* ============ BINDINGS ============ */
+      function bind(){
+        const v = $("#view");
+        v.querySelectorAll("[data-path]").forEach(el=>el.addEventListener("input",()=>{ data[el.dataset.path]=el.value; clearErr(el.dataset.path); persist(); }));
+        v.querySelectorAll("[data-choice]").forEach(el=>el.addEventListener("change",()=>{
+          const id = el.dataset.choice, f = findField(id);
+          const cur = data[id]||(f.type==="multi"?{sel:[],other:""}:{sel:"",other:""});
+          if(f.type==="multi"){ cur.sel = [...v.querySelectorAll(`[data-choice="${id}"]:checked`)].map(x=>x.value); }
+          else cur.sel = el.value;
+          data[id]=cur;
+          const o = v.querySelector(`[data-other="${id}"]`);
+          if(o){ const show = f.type==="multi"?cur.sel.includes("Outro"):cur.sel==="Outro"; o.style.display=show?"block":"none"; if(show) o.focus(); }
+          const nt = v.querySelector(`[data-notice="${id}"]`);
+          if(nt){ const w=f.notice.when; nt.style.display = (f.type==="multi"?cur.sel.includes(w):cur.sel===w)?"block":"none"; }
+          clearErr(id); persist();
+        }));
+        v.querySelectorAll("[data-other]").forEach(el=>el.addEventListener("input",()=>{ const id=el.dataset.other; data[id]=data[id]||{sel:"",other:""}; data[id].other=el.value; persist(); }));
+        v.querySelectorAll("[data-rpath]").forEach(el=>el.addEventListener("input",()=>{
+          const id=el.dataset.rpath, k=+el.dataset.k; const f=findField(id);
+          data[id] = ensureList(id,f); data[id][k] = data[id][k]||{}; data[id][k][el.dataset.sub]=el.value; clearErr(id); persist();
+        }));
+        v.querySelectorAll("[data-add]").forEach(b=>b.onclick=(e)=>{ e.preventDefault(); const id=b.dataset.add; const f=findField(id); data[id]=ensureList(id,f); data[id].push({}); persist(); rerenderKeepScroll(); });
+        v.querySelectorAll("[data-del]").forEach(b=>b.onclick=(e)=>{ e.preventDefault(); const id=b.dataset.del; data[id]=ensureList(id,findField(id)); data[id].splice(+b.dataset.k,1); persist(); rerenderKeepScroll(); });
+        v.querySelectorAll("a[data-go]").forEach(a=>a.onclick=(e)=>{e.preventDefault();go(+a.dataset.go);});
+        const n=$("#next"), p=$("#prev");
+        if(n) n.onclick=()=>{ if(step>=0 && step<TOTAL){ visited.add(step); const m=missingReq(step); if(m.length){ m.forEach(markErr); toast("Faltam campos obrigatórios. Você pode completar depois."); } } go(step+1); };
+        if(p) p.onclick=()=>go(step-1);
+        const c=$("#copy"); if(c) c.onclick=copyOut;
+        const sd=$("#send"); if(sd) sd.onclick=sendSheet;
+        const r=$("#reset"); if(r) r.onclick=()=>{ if(r.dataset.armed){ data={}; visited=new Set(); step=-1; sentAt=""; subId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)); persist(); render(); toast("Respostas apagadas."); } else { r.dataset.armed="1"; r.textContent="Clique de novo para confirmar: apaga tudo"; r.style.color="#c0392b"; setTimeout(()=>{ if(r.isConnected){ delete r.dataset.armed; r.textContent="Apagar respostas deste navegador"; r.style.color=""; } },4000); } };
+      }
+      function rerenderKeepScroll(){ const y=window.scrollY; renderNav(); $("#view").innerHTML=renderSection(step); bind(); window.scrollTo(0,y); }
+      function ensureList(id,f){ let l=data[id]; if(!Array.isArray(l)||!l.length){ l=Array.from({length:f.min||1},()=>({})); } return l; }
+      function go(i){ if(step>=0&&step<TOTAL) visited.add(step); step=Math.max(-1,Math.min(TOTAL,i)); persist(); render(); }
+      function findField(id){ for(const s of SECTIONS) for(const f of s.fields) if(f.id===id) return f; }
+      function clearErr(id){ const el=document.querySelector(`[data-field="${CSS.escape(id)}"]`); if(el) el.classList.remove("invalid"); }
+      function markErr(id){ const el=document.querySelector(`[data-field="${CSS.escape(id)}"]`); if(el) el.classList.add("invalid"); }
+
+      /* ============ VALIDATION ============ */
+      function hasValue(f,v){
+        if(v==null) return false;
+        if(f.type==="single") return !!v.sel;
+        if(f.type==="multi") return (v.sel||[]).length>0;
+        if(f.type==="repeater") return Array.isArray(v)&&v.some(it=>Object.values(it||{}).some(x=>String(x).trim()));
+        return String(v).trim().length>0;
+      }
+      function missingReq(i){ return SECTIONS[i].fields.filter(f=>f.req && !hasValue(f,data[f.id])).map(f=>f.id); }
+      function sectionComplete(i){ return missingReq(i).length===0; }
+
+      /* ============ OUTPUT ============ */
+      function fmt(f,v){
+        if(!hasValue(f,v)) return "";
+        if(f.type==="single"){ return v.sel==="Outro"?(v.other||"Outro"):v.sel; }
+        if(f.type==="multi"){ return v.sel.map(x=>x==="Outro"?(v.other||"Outro"):x).join(", "); }
+        if(f.type==="repeater"){
+          return "\n"+v.filter(it=>Object.values(it||{}).some(x=>String(x).trim())).map((it,k)=>{
+            const parts=f.item.map(sub=>it[sub.id]?`${sub.label}: ${String(it[sub.id]).trim()}`:"").filter(Boolean);
+            return `  ${k+1}. `+parts.join("\n     ");
+          }).join("\n");
+        }
+        return String(v).trim();
+      }
+      function buildSummary(){
+        const nome = fmt({type:"text"},data.emp_nome)||"(empresa)";
+        const when = new Date().toLocaleString("pt-BR");
+        let out = `ONBOARDING SDR IA · ${nome}\nEnviado por: ${fmt({type:"text"},data.resp_nome)||"-"} · ${when}\n`;
+        // agrupa por bloco do Contexto da Nina, na ordem em que aparecem
+        const blocks = [];
+        SECTIONS.forEach(s=>{ let b=blocks.find(x=>x.name===s.nina); if(!b){b={name:s.nina,lines:[]};blocks.push(b);} s.fields.forEach(f=>{ const t=fmt(f,data[f.id]); if(t) b.lines.push(`- ${f.label}: ${t}`); }); });
+        blocks.forEach(b=>{ out += `\n==== ${b.name.toUpperCase()} ====\n` + (b.lines.length?b.lines.join("\n"):"(sem respostas)") + "\n"; });
+        return out;
+      }
+      async function copyOut(){
+        const t=buildSummary();
+        try{ await navigator.clipboard.writeText(t); toast("Respostas copiadas!"); }
+        catch(e){ const r=document.createRange(); r.selectNodeContents($("#out")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selecionado: use Ctrl+C / Cmd+C"); }
+      }
+      async function sendSheet(){
+        const btn=$("#send"), st=$("#sendStatus");
+        const must=["resp_nome","resp_whats","emp_nome"].filter(k=>!hasValue(findField(k),data[k]));
+        if(must.length){ st.innerHTML='<b style="color:#c0392b">Para enviar, preencha pelo menos seu nome, seu WhatsApp e o nome da empresa (etapa "Sua empresa").</b>'; return; }
+        btn.disabled=true; btn.textContent="Enviando…";
+        const body=JSON.stringify({id:subId,data,summary:buildSummary(),sentAt:new Date().toISOString(),ua:navigator.userAgent});
+        let ok=false, unsure=false;
+        try{
+          const r=await fetch(SHEET_ENDPOINT,{method:"POST",body,headers:{"Content-Type":"text/plain;charset=utf-8"}});
+          const j=await r.json().catch(()=>null); ok=!!(j&&j.ok);
+        }catch(e){
+          try{ await fetch(SHEET_ENDPOINT,{method:"POST",body,mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"}}); unsure=true; }catch(e2){}
+        }
+        if(ok||unsure){
+          sentAt=new Date().toLocaleString("pt-BR"); persist();
+          btn.disabled=false; btn.textContent="Enviar de novo (atualizar respostas)";
+          st.innerHTML = ok
+            ? `<b style="color:#1d7a3a">✓ Respostas enviadas em ${esc(sentAt)}.</b> A equipe da Diper já recebeu. Se mudar alguma coisa, é só enviar de novo.`
+            : `<b style="color:#1d7a3a">Respostas enviadas.</b> Não conseguimos confirmar o recebimento por aqui: por garantia, clique em "Copiar respostas" e mande também no WhatsApp da Diper.`;
+        } else {
+          btn.disabled=false; btn.textContent="Tentar enviar de novo";
+          st.innerHTML='<b style="color:#c0392b">Não foi possível enviar agora.</b> Verifique a internet e tente de novo, ou clique em "Copiar respostas" e mande no WhatsApp da Diper. Nada do que você respondeu foi perdido.';
+        }
+      }
+      function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2600); }
+
+      if(CLIENTE) document.getElementById("htitle").textContent = `Onboarding · SDR IA · ${CLIENTE}`;
+      render();
+    </script>
+  </body>
+</html>
