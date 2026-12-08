@@ -139,8 +139,8 @@ export async function regravarConexao(
     .from("conexoes")
     .update({
       nome: dados.nome,
-      parametros: dados.parametros as Json,
-      segredos: cifrados as Json,
+      parametros: dados.parametros as NonNullable<Json>,
+      segredos: cifrados as NonNullable<Json>,
       status: "conectada",
       ultimo_erro: null,
       atualizado_em: new Date().toISOString(),

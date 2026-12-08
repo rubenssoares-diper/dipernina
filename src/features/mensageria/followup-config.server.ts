@@ -25,7 +25,7 @@ async function gravar(campos: { followup_ativo?: boolean; followup_passos?: Pass
     .from("configuracao")
     .update({
       ...(campos.followup_ativo !== undefined ? { followup_ativo: campos.followup_ativo } : {}),
-      ...(campos.followup_passos ? { followup_passos: campos.followup_passos as unknown as Json } : {}),
+      ...(campos.followup_passos ? { followup_passos: campos.followup_passos as unknown as NonNullable<Json> } : {}),
     })
     .eq("id", 1)
     .select("id");

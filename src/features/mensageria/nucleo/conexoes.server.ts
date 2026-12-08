@@ -201,8 +201,8 @@ export async function gravarConexao(
   // (1) a nova, sem tocar em "ativa": a reaproveitada mantém o que tem (inativa, ou já a ativa)
   const campos = {
     nome: nova.nome,
-    parametros: nova.parametros as Json,
-    segredos: segredos as Json,
+    parametros: nova.parametros as NonNullable<Json>,
+    segredos: segredos as NonNullable<Json>,
     status: "conectada" as const,
     ultimo_erro: null,
   };
