@@ -62,6 +62,8 @@
       .err{color:var(--danger);font-size:13px;margin-top:4px;display:none}
       .field.invalid .err{display:block}
       .field.invalid input,.field.invalid textarea{border-color:var(--danger)}
+      input.bad{border-color:var(--danger)!important}
+      .telerr{color:var(--danger);font-size:13px;margin-top:4px}
       pre.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;max-height:420px;overflow:auto}
       .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
       .toast.on{opacity:1}
@@ -136,7 +138,7 @@
          why:"\"Quanto custa?\" é a pergunta mais comum. Se a SDR não souber o que responder, o lead esfria.",
          fields:[
           {id:"pr_politica",label:"A SDR pode falar de preço?",type:"single",req:true,
-            options:["Sim, pode passar os valores","Só uma faixa (\"a partir de\")","Não, preço só na reunião/orçamento"]},
+            options:["Passar os valores completos quando perguntarem","Passar só a faixa (\"a partir de\"), nunca a tabela","Passar a faixa primeiro e a tabela completa só se o lead insistir","Não falar de valores: só na reunião ou avaliação"]},
           {id:"pr_valores",label:"Valores, faixas ou \"a partir de\"",type:"textarea",help:"Por produto/serviço. Se depende de algo (tamanho, quantidade, data), explique do que depende."},
           {id:"pr_pagto",label:"Formas de pagamento e condições",type:"textarea",rows:2,ph:"Pix, cartão em até 10x, entrada + parcelas..."},
           {id:"pr_desconto",label:"Existe desconto, promoção ou condição especial que a SDR pode oferecer?",type:"textarea",rows:2,help:"Se não pode oferecer nada sem aprovação, diga isso."}
@@ -186,7 +188,8 @@
          fields:[
           {id:"hu_quando",label:"Em quais situações a SDR deve passar para a equipe?",type:"multi",req:true,
             options:["Lead pediu para falar com uma pessoa","Lead qualificado pronto para fechar","Pedido de desconto / negociação","Reclamação ou cliente insatisfeito","Dúvida que a SDR não sabe responder","Assunto de cliente que já comprou (pós-venda)","Assunto financeiro / cobrança"],other:true},
-          {id:"hu_pessoas",label:"Quem recebe os leads e os avisos no WhatsApp?",type:"repeater",
+          {id:"hu_pessoas",label:"Quem da equipe vai acompanhar e assumir as conversas que a SDR passar?",type:"repeater",
+            help:"A plataforma não envia aviso: a conversa aparece na aba \"Precisam de você\". Combine quem vai olhar essa aba ao longo do dia.",
             item:[{id:"nome",label:"Nome",type:"text"},{id:"funcao",label:"Função",type:"text"},{id:"whats",label:"WhatsApp",type:"tel"},{id:"email",label:"E-mail (acesso à plataforma)",type:"email"}],add:"Adicionar pessoa",min:1},
           {id:"hu_horario",label:"Em que horário a equipe consegue assumir uma conversa?",type:"text",ph:"Ex.: seg a sex, 8h às 18h"},
           {id:"hu_proibido",label:"Assuntos que a SDR NUNCA deve tratar ou prometer",type:"textarea",rows:3,help:"Ex.: prazos de entrega, descontos, garantias de resultado, questões jurídicas."}
@@ -218,8 +221,10 @@
          fields:[
           {id:"ho_atende",label:"Quando a SDR deve responder?",type:"single",req:true,options:["24 horas, todos os dias","Só em horário comercial","Horário comercial + sábado"],other:true},
           {id:"ho_fora",label:"Se responder fora do horário da equipe, o que dizer sobre o retorno humano?",type:"textarea",rows:2},
-          {id:"ho_follow",label:"Quando o lead para de responder, quantas vezes a SDR pode retomar?",type:"single",options:["Nenhuma","1 a 2 vezes","3 a 4 vezes","Até 7 vezes"]},
-          {id:"ho_follow_tom",label:"Algum gancho para usar nas retomadas?",type:"textarea",rows:2,help:"Ex.: agenda do mês fechando, condição especial, novidade, conteúdo útil."}
+          {id:"ho_follow",label:"Quando o lead para de responder, a SDR manda um lembrete. Depois de quantas horas?",type:"single",
+            help:"É um lembrete só, enviado entre 8h e 20h. Depois de 24h sem resposta do lead, o WhatsApp oficial só aceita mensagens com texto aprovado pela Meta.",
+            options:["1 hora","3 horas (padrão)","6 horas","12 horas","Não mandar lembrete"]},
+          {id:"ho_follow_tom",label:"Que mensagem ou gancho usar nesse lembrete?",type:"textarea",rows:2,help:"Ex.: agenda da semana fechando, condição especial, novidade, conteúdo útil."}
          ]},
        { id:"faq", title:"Perguntas frequentes", nina:"Perguntas livres",
          lead:"Dúvidas que sempre aparecem e a resposta certa.",
@@ -233,10 +238,18 @@
          why:"Tudo fica na conta da sua empresa: você é dono do número, da agenda e da plataforma.",
          fields:[
           {id:"tc_numero",label:"Qual número de WhatsApp a SDR vai usar?",type:"single",req:true,
+            help:"Atenção: no número atual, a SDR vai responder todas as conversas, inclusive de clientes atuais. Se quiser separar, use um número novo só para leads.",
+            notice:{when:"O número que já usamos hoje",text:"Para usar o número atual, ele precisa estar no WhatsApp Business (não no WhatsApp pessoal), com o app atualizado e pelo menos 7 dias de uso. No dia da conexão, tenha o celular desse número em mãos."},
             options:["Um número novo, só para a SDR","O número que já usamos hoje","Ainda não sei"]},
+          {id:"tc_cliente_atual",label:"Como a SDR deve agir quando quem chamar já for cliente?",type:"single",req:true,
+            showIf:{field:"tc_numero",equals:"O número que já usamos hoje"},
+            options:["Passar direto para a equipe","Responder dúvidas simples e passar o resto para a equipe"],other:true},
           {id:"tc_numero_qual",label:"Número (se já definido)",type:"tel"},
           {id:"tc_app",label:"Esse número hoje está em qual aplicativo?",type:"single",options:["WhatsApp Business (app)","WhatsApp pessoal","Já usa API oficial / outra plataforma","Número novo, sem WhatsApp"],other:true},
           {id:"tc_meta",label:"A empresa tem conta no Gerenciador de Negócios da Meta (Business Manager)?",type:"single",options:["Sim, e eu tenho acesso de admin","Sim, mas quem tem acesso é outra pessoa/agência","Não tem","Não sei"]},
+          {id:"tc_meta_admin",label:"Adicione rubens@diper.com.br como administrador no seu Gerenciador de Negócios da Meta",type:"single",req:true,
+            help:"Precisamos desse acesso para conectar o WhatsApp oficial e os anúncios. Passo a passo: 1) Entre em business.facebook.com com o perfil que é admin da empresa. 2) Clique em Configurações (engrenagem) > Pessoas. 3) Clique em Convidar pessoas / Adicionar e digite rubens@diper.com.br. 4) Marque Acesso total (administrador) e envie o convite. Se a sua empresa ainda não tem Gerenciador de Negócios, marque a última opção que a gente resolve junto.",
+            options:["Já adicionei rubens@diper.com.br como administrador","Não consegui, preciso de ajuda","Não temos Gerenciador de Negócios"]},
           {id:"tc_google",label:"A agenda é Google Agenda?",type:"single",help:"A SDR integra somente com o Google Agenda.",options:["Sim","Não, usamos outra","Não usamos agenda"],other:true},
           {id:"tc_dominio",label:"A empresa tem um domínio próprio? Quem cuida dele?",type:"textarea",rows:2,help:"A plataforma fica num endereço seu (ex.: sdr.suaempresa.com.br). Precisamos de quem consegue mexer no DNS."},
           {id:"tc_financeiro",label:"Quem será o responsável pelo cartão das ferramentas (IA, voz, WhatsApp)?",type:"text",help:"Só o nome e contato. Nunca envie dados de cartão por aqui."},
@@ -249,10 +262,10 @@
       const params = new URLSearchParams(location.search);
       const WA = (params.get("wa")||DIPER_WHATSAPP||"").replace(/\D/g,"");
       const CLIENTE = params.get("cliente")||"";
-      let data = {}; let step = -1; let visited = new Set(); let subId = ""; let sentAt = "";
-      try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(s){ data=s.data||{}; step=s.step??-1; visited=new Set(s.visited||[]); subId=s.subId||""; sentAt=s.sentAt||"";} }catch(e){}
+      let data = {}; let step = -1; let visited = new Set(); let subId = ""; let sentAt = ""; let lastSent = "";
+      try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(s){ data=s.data||{}; step=s.step??-1; visited=new Set(s.visited||[]); subId=s.subId||""; sentAt=s.sentAt||""; lastSent=s.lastSent||"";} }catch(e){}
       if(!subId) subId = (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
-      function persist(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({data,step,visited:[...visited],subId,sentAt})); const el=document.getElementById("saved"); if(el) el.textContent="Salvo automaticamente neste navegador"; }catch(e){} }
+      function persist(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({data,step,visited:[...visited],subId,sentAt,lastSent})); const el=document.getElementById("saved"); if(el) el.textContent="Salvo automaticamente neste navegador"; }catch(e){} }
 
       /* ============ RENDER ============ */
       const $ = s=>document.querySelector(s);
@@ -279,7 +292,7 @@
         if(["text","email","tel","url"].includes(f.type)){
           inner = `<input type="${f.type}" id="${id}" data-path="${id}" value="${esc(val||"")}" placeholder="${esc(f.ph||"")}">`;
         } else if(f.type==="textarea"){
-          inner = `<textarea id="${id}" data-path="${id}" rows="${f.rows||4}" placeholder="${esc(f.ph||"")}">${esc(val||"")}</textarea>`;
+          inner = `<textarea id="${id}" data-path="${id}" rows="${f.rows||4}" placeholder="${esc(f.ph||"Tópicos curtos. Não precisa colar textos do site.")}">${esc(val||"")}</textarea>`;
         } else if(f.type==="single"||f.type==="multi"){
           const v = val||(f.type==="multi"?{sel:[],other:""}:{sel:"",other:""});
           const opts = [...f.options, ...(f.other?["Outro"]:[])];
@@ -323,6 +336,7 @@
             <li>Tudo fica salvo automaticamente neste navegador: pode parar e voltar depois.</li>
             <li>Campos com <span class="req">*</span> são obrigatórios. No resto, responda o que souber. Na dúvida, escreva "não sei" que a gente resolve junto.</li>
             <li>Escreva como você falaria com um cliente. Não precisa caprichar no texto.</li>
+            <li><b>Seja objetivo:</b> tópicos curtos valem mais que textos longos. Não precisa colar textos do site ou do Instagram.</li>
             <li><b>Prazo:</b> envie o formulário preenchido em até 5 dias úteis após a assinatura do contrato. A reunião de onboarding é agendada depois que recebemos as respostas.</li>
             <li>As regras do seu comercial (preços, critérios de qualificação, respostas às objeções, etapas do funil) são definidas por você. A gente transforma essas regras na sua SDR.</li>
           </ul>
@@ -337,7 +351,7 @@
           <h2>${esc(s.title)}</h2>
           <p class="lead">${esc(s.lead)}</p>
           ${s.why?`<div class="why"><b>Por que isso importa:</b> ${esc(s.why)}</div>`:''}
-          ${s.fields.map(f=>fieldHTML(f, data[f.id], f.id)).join("")}
+          ${s.fields.filter(isShown).map(f=>fieldHTML(f, data[f.id], f.id)).join("")}
           <div class="actions">
             <button class="btn ghost" id="prev">← Voltar</button>
             <span class="saved" id="saved"></span>
@@ -377,11 +391,16 @@
         v.innerHTML = step<0?renderWelcome():(step>=TOTAL?renderReview():renderSection(step));
         bind();
         window.scrollTo({top:0,behavior:"smooth"});
+        if(step>=TOTAL && SHEET_ENDPOINT && minOk() && dirty()) sendSheet(true);
       }
 
       /* ============ BINDINGS ============ */
       function bind(){
         const v = $("#view");
+        v.querySelectorAll('input[type=tel]').forEach(el=>{
+          el.addEventListener("input",()=>{ const p=el.selectionStart===el.value.length; el.value=maskPhone(el.value); if(p) el.setSelectionRange(el.value.length,el.value.length); if(phoneOk(el.value)) setTelErr(el,false); },true);
+          el.addEventListener("blur",()=>setTelErr(el,!phoneOk(el.value)));
+        });
         v.querySelectorAll("[data-path]").forEach(el=>el.addEventListener("input",()=>{ data[el.dataset.path]=el.value; clearErr(el.dataset.path); persist(); }));
         v.querySelectorAll("[data-choice]").forEach(el=>el.addEventListener("change",()=>{
           const id = el.dataset.choice, f = findField(id);
@@ -394,6 +413,7 @@
           const nt = v.querySelector(`[data-notice="${id}"]`);
           if(nt){ const w=f.notice.when; nt.style.display = (f.type==="multi"?cur.sel.includes(w):cur.sel===w)?"block":"none"; }
           clearErr(id); persist();
+          if(step>=0 && step<TOTAL && SECTIONS[step].fields.some(x=>x.showIf && x.showIf.field===id)) rerenderKeepScroll();
         }));
         v.querySelectorAll("[data-other]").forEach(el=>el.addEventListener("input",()=>{ const id=el.dataset.other; data[id]=data[id]||{sel:"",other:""}; data[id].other=el.value; persist(); }));
         v.querySelectorAll("[data-rpath]").forEach(el=>el.addEventListener("input",()=>{
@@ -404,12 +424,16 @@
         v.querySelectorAll("[data-del]").forEach(b=>b.onclick=(e)=>{ e.preventDefault(); const id=b.dataset.del; data[id]=ensureList(id,findField(id)); data[id].splice(+b.dataset.k,1); persist(); rerenderKeepScroll(); });
         v.querySelectorAll("a[data-go]").forEach(a=>a.onclick=(e)=>{e.preventDefault();go(+a.dataset.go);});
         const n=$("#next"), p=$("#prev");
-        if(n) n.onclick=()=>{ if(step>=0 && step<TOTAL){ visited.add(step); const m=missingReq(step); if(m.length){ m.forEach(markErr); toast("Faltam campos obrigatórios. Você pode completar depois."); } } go(step+1); };
+        if(n) n.onclick=()=>{ const bp=badPhones(); if(bp.length){ bp.forEach(el=>setTelErr(el,true)); bp[0].focus(); toast("Confira o número: falta dígito."); return; } if(step>=0 && step<TOTAL){ visited.add(step); const m=missingReq(step); if(m.length){ m.forEach(markErr); toast("Faltam campos obrigatórios. Você pode completar depois."); } } go(step+1); };
         if(p) p.onclick=()=>go(step-1);
         const c=$("#copy"); if(c) c.onclick=copyOut;
         const sd=$("#send"); if(sd) sd.onclick=sendSheet;
-        const r=$("#reset"); if(r) r.onclick=()=>{ if(r.dataset.armed){ data={}; visited=new Set(); step=-1; sentAt=""; subId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)); persist(); render(); toast("Respostas apagadas."); } else { r.dataset.armed="1"; r.textContent="Clique de novo para confirmar: apaga tudo"; r.style.color="#c0392b"; setTimeout(()=>{ if(r.isConnected){ delete r.dataset.armed; r.textContent="Apagar respostas deste navegador"; r.style.color=""; } },4000); } };
+        const r=$("#reset"); if(r) r.onclick=()=>{ if(r.dataset.armed){ data={}; visited=new Set(); step=-1; sentAt=""; lastSent=""; subId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)); persist(); render(); toast("Respostas apagadas."); } else { r.dataset.armed="1"; r.textContent="Clique de novo para confirmar: apaga tudo"; r.style.color="#c0392b"; setTimeout(()=>{ if(r.isConnected){ delete r.dataset.armed; r.textContent="Apagar respostas deste navegador"; r.style.color=""; } },4000); } };
       }
+      function setTelErr(el,on){ el.classList.toggle("bad",on); let m=el.nextElementSibling; if(!(m&&m.classList.contains("telerr"))){ if(!on) return; m=document.createElement("div"); m.className="telerr"; el.after(m); } m.textContent=on?"Confira o número: falta dígito. Use DDD + número, ex.: (19) 99999-9999.":""; if(!on) m.remove(); }
+      function minOk(){ return ["resp_nome","resp_whats","emp_nome"].every(k=>hasValue(findField(k),data[k])); }
+      function dirty(){ return Object.keys(data).length>0 && JSON.stringify(data)!==lastSent; }
+      window.addEventListener("beforeunload",e=>{ if(SHEET_ENDPOINT && dirty()){ e.preventDefault(); e.returnValue=""; } });
       function rerenderKeepScroll(){ const y=window.scrollY; renderNav(); $("#view").innerHTML=renderSection(step); bind(); window.scrollTo(0,y); }
       function ensureList(id,f){ let l=data[id]; if(!Array.isArray(l)||!l.length){ l=Array.from({length:f.min||1},()=>({})); } return l; }
       function go(i){ if(step>=0&&step<TOTAL) visited.add(step); step=Math.max(-1,Math.min(TOTAL,i)); persist(); render(); }
@@ -425,7 +449,13 @@
         if(f.type==="repeater") return Array.isArray(v)&&v.some(it=>Object.values(it||{}).some(x=>String(x).trim()));
         return String(v).trim().length>0;
       }
-      function missingReq(i){ return SECTIONS[i].fields.filter(f=>f.req && !hasValue(f,data[f.id])).map(f=>f.id); }
+      function isShown(f){ if(!f.showIf) return true; const v=data[f.showIf.field]; return !!v && v.sel===f.showIf.equals; }
+      function missingReq(i){ return SECTIONS[i].fields.filter(f=>isShown(f) && f.req && !hasValue(f,data[f.id])).map(f=>f.id); }
+      // 3: telefone
+      function phoneDigits(v){ return String(v||"").replace(/\D/g,""); }
+      function phoneOk(v){ const d=phoneDigits(v); if(!d) return true; if(d.length===11) return d[2]==="9"; if(d.length===10) return /[2-5]/.test(d[2]); return false; }
+      function maskPhone(v){ const d=phoneDigits(v).slice(0,11); if(d.length<=2) return d.length?`(${d}`:""; if(d.length<=6) return `(${d.slice(0,2)}) ${d.slice(2)}`; if(d.length<=10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`; }
+      function badPhones(){ return [...document.querySelectorAll('#view input[type=tel]')].filter(el=>!phoneOk(el.value)); }
       function sectionComplete(i){ return missingReq(i).length===0; }
 
       /* ============ OUTPUT ============ */
@@ -447,7 +477,7 @@
         let out = `ONBOARDING SDR IA · ${nome}\nEnviado por: ${fmt({type:"text"},data.resp_nome)||"-"} · ${when}\n`;
         // agrupa por bloco do Contexto da Nina, na ordem em que aparecem
         const blocks = [];
-        SECTIONS.forEach(s=>{ let b=blocks.find(x=>x.name===s.nina); if(!b){b={name:s.nina,lines:[]};blocks.push(b);} s.fields.forEach(f=>{ const t=fmt(f,data[f.id]); if(t) b.lines.push(`- ${f.label}: ${t}`); }); });
+        SECTIONS.forEach(s=>{ let b=blocks.find(x=>x.name===s.nina); if(!b){b={name:s.nina,lines:[]};blocks.push(b);} s.fields.filter(isShown).forEach(f=>{ const t=fmt(f,data[f.id]); if(t) b.lines.push(`- ${f.label}: ${t}`); }); });
         blocks.forEach(b=>{ out += `\n==== ${b.name.toUpperCase()} ====\n` + (b.lines.length?b.lines.join("\n"):"(sem respostas)") + "\n"; });
         return out;
       }
@@ -456,10 +486,10 @@
         try{ await navigator.clipboard.writeText(t); toast("Respostas copiadas!"); }
         catch(e){ const r=document.createRange(); r.selectNodeContents($("#out")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selecionado: use Ctrl+C / Cmd+C"); }
       }
-      async function sendSheet(){
+      async function sendSheet(auto){
         const btn=$("#send"), st=$("#sendStatus");
         const must=["resp_nome","resp_whats","emp_nome"].filter(k=>!hasValue(findField(k),data[k]));
-        if(must.length){ st.innerHTML='<b style="color:#c0392b">Para enviar, preencha pelo menos seu nome, seu WhatsApp e o nome da empresa (etapa "Sua empresa").</b>'; return; }
+        if(must.length){ if(auto) return; st.innerHTML='<b style="color:#c0392b">Para enviar, preencha pelo menos seu nome, seu WhatsApp e o nome da empresa (etapa "Sua empresa").</b>'; return; }
         btn.disabled=true; btn.textContent="Enviando…";
         const body=JSON.stringify({id:subId,data,summary:buildSummary(),sentAt:new Date().toISOString(),ua:navigator.userAgent});
         let ok=false, unsure=false;
@@ -470,7 +500,7 @@
           try{ await fetch(SHEET_ENDPOINT,{method:"POST",body,mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"}}); unsure=true; }catch(e2){}
         }
         if(ok||unsure){
-          sentAt=new Date().toLocaleString("pt-BR"); persist();
+          sentAt=new Date().toLocaleString("pt-BR"); lastSent=JSON.stringify(data); persist();
           btn.disabled=false; btn.textContent="Enviar de novo (atualizar respostas)";
           st.innerHTML = ok
             ? `<b style="color:#1d7a3a">✓ Respostas enviadas em ${esc(sentAt)}.</b> A equipe da Diper já recebeu. Se mudar alguma coisa, é só enviar de novo.`
