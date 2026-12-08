@@ -20,16 +20,17 @@ export type Database = {
           alvo: string | null
           ator_membro_id: string | null
           criado_em: string
-          detalhe: Json
+          detalhe: NonNullable<Json>
           id: number
           ultimos4: string | null
         }
+        ComputedFields: never
         Insert: {
           acao: Database["public"]["Enums"]["auditoria_acao"]
           alvo?: string | null
           ator_membro_id?: string | null
           criado_em?: string
-          detalhe?: Json
+          detalhe?: NonNullable<Json>
           id?: never
           ultimos4?: string | null
         }
@@ -38,7 +39,7 @@ export type Database = {
           alvo?: string | null
           ator_membro_id?: string | null
           criado_em?: string
-          detalhe?: Json
+          detalhe?: NonNullable<Json>
           id?: never
           ultimos4?: string | null
         }
@@ -60,6 +61,7 @@ export type Database = {
           nome: string
           telefone: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           criado_em?: string
@@ -88,6 +90,7 @@ export type Database = {
           status_para: Database["public"]["Enums"]["conexao_status"]
           ultimo_erro: string | null
         }
+        ComputedFields: never
         Insert: {
           ativa_de?: boolean | null
           ativa_para: boolean
@@ -138,11 +141,12 @@ export type Database = {
           id_externo: string
           nome: string
           oficial: boolean | null
-          parametros: Json
-          segredos: Json
+          parametros: NonNullable<Json>
+          segredos: NonNullable<Json>
           status: Database["public"]["Enums"]["conexao_status"]
           ultimo_erro: string | null
         }
+        ComputedFields: never
         Insert: {
           ativa?: boolean
           atualizado_em?: string
@@ -152,9 +156,9 @@ export type Database = {
           id?: string
           id_externo: string
           nome: string
-          oficial?: boolean | null
-          parametros?: Json
-          segredos?: Json
+          oficial?: never
+          parametros?: NonNullable<Json>
+          segredos?: NonNullable<Json>
           status?: Database["public"]["Enums"]["conexao_status"]
           ultimo_erro?: string | null
         }
@@ -167,9 +171,9 @@ export type Database = {
           id?: string
           id_externo?: string
           nome?: string
-          oficial?: boolean | null
-          parametros?: Json
-          segredos?: Json
+          oficial?: never
+          parametros?: NonNullable<Json>
+          segredos?: NonNullable<Json>
           status?: Database["public"]["Enums"]["conexao_status"]
           ultimo_erro?: string | null
         }
@@ -192,7 +196,7 @@ export type Database = {
           espera_lote_max_s: number
           espera_lote_s: number
           followup_ativo: boolean
-          followup_passos: Json
+          followup_passos: NonNullable<Json>
           id: number
           onboarding_concluido_em: string | null
           voz_erro: string | null
@@ -201,6 +205,7 @@ export type Database = {
           voz_resposta: string
           worker_visto_em: string | null
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           aviso_template_nome?: string | null
@@ -209,7 +214,7 @@ export type Database = {
           espera_lote_max_s?: number
           espera_lote_s?: number
           followup_ativo?: boolean
-          followup_passos?: Json
+          followup_passos?: NonNullable<Json>
           id?: number
           onboarding_concluido_em?: string | null
           voz_erro?: string | null
@@ -226,7 +231,7 @@ export type Database = {
           espera_lote_max_s?: number
           espera_lote_s?: number
           followup_ativo?: boolean
-          followup_passos?: Json
+          followup_passos?: NonNullable<Json>
           id?: number
           onboarding_concluido_em?: string | null
           voz_erro?: string | null
@@ -248,6 +253,7 @@ export type Database = {
           para_etapa_id: string
           rodada_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ator: Database["public"]["Enums"]["historico_ator"]
           contato_id: string
@@ -315,6 +321,7 @@ export type Database = {
           tipo: Database["public"]["Enums"]["identificador_tipo"]
           valor: string
         }
+        ComputedFields: never
         Insert: {
           conexao_id?: string | null
           contato_id: string
@@ -366,6 +373,7 @@ export type Database = {
           resumo_nina_em: string | null
           telefone: string | null
         }
+        ComputedFields: never
         Insert: {
           anotacoes_nina?: Json | null
           atualizado_em?: string
@@ -419,17 +427,18 @@ export type Database = {
           empresa_oferta: string
           horario: string
           id: number
-          itens: Json
+          itens: NonNullable<Json>
           numero: number | null
           objecoes: string
           origem: Database["public"]["Enums"]["contexto_origem"]
           playbook: string
-          playbook_regras: Json
+          playbook_regras: NonNullable<Json>
           preco: string
           quando_passar_humano: string
           restaurada_de: number | null
           tom_voz: string
         }
+        ComputedFields: never
         Insert: {
           cliente_ideal?: string
           criado_em?: string
@@ -438,12 +447,12 @@ export type Database = {
           empresa_oferta?: string
           horario?: string
           id?: never
-          itens?: Json
+          itens?: NonNullable<Json>
           numero?: number | null
           objecoes?: string
           origem?: Database["public"]["Enums"]["contexto_origem"]
           playbook?: string
-          playbook_regras?: Json
+          playbook_regras?: NonNullable<Json>
           preco?: string
           quando_passar_humano?: string
           restaurada_de?: number | null
@@ -457,12 +466,12 @@ export type Database = {
           empresa_oferta?: string
           horario?: string
           id?: never
-          itens?: Json
+          itens?: NonNullable<Json>
           numero?: number | null
           objecoes?: string
           origem?: Database["public"]["Enums"]["contexto_origem"]
           playbook?: string
-          playbook_regras?: Json
+          playbook_regras?: NonNullable<Json>
           preco?: string
           quando_passar_humano?: string
           restaurada_de?: number | null
@@ -497,6 +506,7 @@ export type Database = {
           por_envio: boolean
           tipo: Database["public"]["Enums"]["conversa_evento_tipo"]
         }
+        ComputedFields: never
         Insert: {
           conversa_id: string
           criado_em?: string
@@ -568,6 +578,7 @@ export type Database = {
           ultima_mensagem_id: string | null
           ultima_mensagem_preview: string | null
         }
+        ComputedFields: never
         Insert: {
           aguardando_humano_desde?: string | null
           atualizado_em?: string
@@ -657,6 +668,7 @@ export type Database = {
           papel: Database["public"]["Enums"]["papel_membro"]
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           convidado_por?: string | null
           criado_em?: string
@@ -697,6 +709,7 @@ export type Database = {
           ordem: number
           tipo: Database["public"]["Enums"]["etapa_tipo"]
         }
+        ComputedFields: never
         Insert: {
           arquivada?: boolean
           chave?: string | null
@@ -729,13 +742,14 @@ export type Database = {
           gateway: Database["public"]["Enums"]["gateway"]
           id: number
           id_evento: string | null
-          payload: Json
+          payload: NonNullable<Json>
           pego_em: string | null
           processado_em: string | null
           recebido_em: string
           tentativas: number
           tipo: string | null
         }
+        ComputedFields: never
         Insert: {
           conexao_id?: string | null
           criado_em?: string
@@ -743,7 +757,7 @@ export type Database = {
           gateway: Database["public"]["Enums"]["gateway"]
           id?: never
           id_evento?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           pego_em?: string | null
           processado_em?: string | null
           recebido_em?: string
@@ -757,7 +771,7 @@ export type Database = {
           gateway?: Database["public"]["Enums"]["gateway"]
           id?: never
           id_evento?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           pego_em?: string | null
           processado_em?: string | null
           recebido_em?: string
@@ -797,6 +811,7 @@ export type Database = {
           tokens_saida: number | null
           uso_bruto: Json | null
         }
+        ComputedFields: never
         Insert: {
           caracteres?: number | null
           conversa_id?: string | null
@@ -881,6 +896,7 @@ export type Database = {
           validada_em: string | null
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           atualizada_em?: string
           atualizada_por?: string | null
@@ -937,6 +953,7 @@ export type Database = {
           saida: number | null
           vigente_desde: string
         }
+        ComputedFields: never
         Insert: {
           a_partir_de_tokens?: number
           audio_por_minuto?: number | null
@@ -979,8 +996,9 @@ export type Database = {
           nome: string
           papel: Database["public"]["Enums"]["papel_membro"]
           user_id: string | null
-          vistos: Json
+          vistos: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           convidado_por?: string | null
@@ -990,7 +1008,7 @@ export type Database = {
           nome: string
           papel?: Database["public"]["Enums"]["papel_membro"]
           user_id?: string | null
-          vistos?: Json
+          vistos?: NonNullable<Json>
         }
         Update: {
           ativo?: boolean
@@ -1001,7 +1019,7 @@ export type Database = {
           nome?: string
           papel?: Database["public"]["Enums"]["papel_membro"]
           user_id?: string | null
-          vistos?: Json
+          vistos?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -1050,6 +1068,7 @@ export type Database = {
           tipo: Database["public"]["Enums"]["mensagem_tipo"]
           transcricao: string | null
         }
+        ComputedFields: never
         Insert: {
           apagada_em?: string | null
           autor_membro_id?: string | null
@@ -1177,6 +1196,7 @@ export type Database = {
           url: string | null
           url_em: string | null
         }
+        ComputedFields: never
         Insert: {
           chave?: string
           id?: boolean
@@ -1202,7 +1222,7 @@ export type Database = {
           contexto_versao_id: number | null
           conversa_id: string
           criado_em: string
-          ferramentas: Json
+          ferramentas: NonNullable<Json>
           foi_para_equipe: boolean
           followup_tentativa: number | null
           id: string
@@ -1216,11 +1236,12 @@ export type Database = {
           tentativa: number
           terminada_em: string | null
         }
+        ComputedFields: never
         Insert: {
           contexto_versao_id?: number | null
           conversa_id: string
           criado_em?: string
-          ferramentas?: Json
+          ferramentas?: NonNullable<Json>
           foi_para_equipe?: boolean
           followup_tentativa?: number | null
           id?: string
@@ -1238,7 +1259,7 @@ export type Database = {
           contexto_versao_id?: number | null
           conversa_id?: string
           criado_em?: string
-          ferramentas?: Json
+          ferramentas?: NonNullable<Json>
           foi_para_equipe?: boolean
           followup_tentativa?: number | null
           id?: string
@@ -1300,7 +1321,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      concluir_onboarding: { Args: never; Returns: string }
+      concluir_onboarding: { Args: Record<PropertyKey, never>; Returns: string }
       concluir_rodada: {
         Args: {
           p_ferramentas: Json
@@ -1314,7 +1335,7 @@ export type Database = {
         Args: { p_conexao: string; p_ids: Json; p_nome_whatsapp: string }
         Returns: string
       }
-      contatos_contadores: { Args: never; Returns: Json }
+      contatos_contadores: { Args: Record<PropertyKey, never>; Returns: Json }
       contatos_lista: {
         Args: {
           p_busca: string
@@ -1350,7 +1371,7 @@ export type Database = {
         }[]
       }
       dashboard: { Args: { p_fim: string; p_inicio: string }; Returns: Json }
-      dashboard_agora: { Args: never; Returns: Json }
+      dashboard_agora: { Args: Record<PropertyKey, never>; Returns: Json }
       dashboard_custo: { Args: { p_ate: string; p_de: string }; Returns: Json }
       dashboard_custo_por_etapa: {
         Args: { p_ate: string; p_de: string; p_estado_em: string }
@@ -1381,8 +1402,8 @@ export type Database = {
         Returns: undefined
       }
       devolver_para_nina: { Args: { p_conversa: string }; Returns: undefined }
-      eh_admin: { Args: never; Returns: boolean }
-      eh_membro: { Args: never; Returns: boolean }
+      eh_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      eh_membro: { Args: Record<PropertyKey, never>; Returns: boolean }
       falhar_envio: {
         Args: { p_definitivo: boolean; p_erro: string; p_msg: string }
         Returns: undefined
@@ -1400,10 +1421,10 @@ export type Database = {
         Returns: undefined
       }
       ids_normalizados: { Args: { p_ids: Json }; Returns: Json }
-      manutencao_nina: { Args: never; Returns: undefined }
+      manutencao_nina: { Args: Record<PropertyKey, never>; Returns: undefined }
       marcar_lida: { Args: { p_conversa: string }; Returns: undefined }
       marcar_visto: { Args: { p_onde: string }; Returns: string }
-      membro_atual: { Args: never; Returns: string }
+      membro_atual: { Args: Record<PropertyKey, never>; Returns: string }
       mensagem_da_conversa: {
         Args: { p_conversa: string; p_msg: string }
         Returns: boolean
@@ -1411,7 +1432,7 @@ export type Database = {
       motor_confere: { Args: { p_chave: string }; Returns: boolean }
       motor_endereco: { Args: { p_url: string }; Returns: boolean }
       motor_pendencias: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           atrasado_desde: string
           proximo_em: string
@@ -1536,7 +1557,7 @@ export type Database = {
           contexto_versao_id: number | null
           conversa_id: string
           criado_em: string
-          ferramentas: Json
+          ferramentas: NonNullable<Json>
           foi_para_equipe: boolean
           followup_tentativa: number | null
           id: string
@@ -1557,7 +1578,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
-      preparar_copia: { Args: never; Returns: string }
+      preparar_copia: { Args: Record<PropertyKey, never>; Returns: string }
       reativar_membro: { Args: { p_membro: string }; Returns: undefined }
       reenviar_mensagem: { Args: { p_msg: string }; Returns: undefined }
       registrar_entrada: {
@@ -1584,7 +1605,7 @@ export type Database = {
           contexto_versao_id: number | null
           conversa_id: string
           criado_em: string
-          ferramentas: Json
+          ferramentas: NonNullable<Json>
           foi_para_equipe: boolean
           followup_tentativa: number | null
           id: string
